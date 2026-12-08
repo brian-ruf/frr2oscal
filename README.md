@@ -1,27 +1,10 @@
 # FedRAMP Rules (FRR) to OSCAL
 
-This parses the [JSON file published by FedRAMP](https://raw.githubusercontent.com/FedRAMP/rules/main/fedramp-consolidated-rules.json) containing the FedRAMP Rules and associated content. It creates an OSCAL Catalog with the FedRAMP Rules and FedRAMP Profiles for 20x Class A, B, C and D as well as Rev 5 Class B, C and D. (FedRAMP does not make Class A available under the Rev 5 path.) A Rev 5 Tailoring profile is also produced; the Rev 5 class profiles import it rather than the NIST catalog directly.
+This parses the [JSON file published by FedRAMP](https://raw.githubusercontent.com/FedRAMP/rules/main/fedramp-consolidated-rules.json) containing the FedRAMP Consolidated Rules for 2026 (schema version 33). It creates an OSCAL Catalog with the FedRAMP Rules and Key Security Indicators, and OSCAL Profiles for 20x Class A, B, and C as well as Rev 5 Class B, C, and D. (Class A is not available under the Rev 5 path; 20x Class D is reserved for future use pending FedRAMP PMO data.) A Rev 5 Tailoring profile is also produced; the Rev 5 class profiles import it rather than the NIST catalog directly.
+
+Each class profile is further split by audience — Provider, Assessor, Agency, FedRAMP, and Advisor — yielding a separate profile file per class-audience combination.
 
 ![Hierarchy Diagram](./docs/assets/CR26_Catalog_Profile_Hierarchy.png)
-
-## WORK IN PROGRESS  
-
-The above description describes the target state. It is a work in progress.
-
-### Working
-- Creates a valid OSCAL Catalog with the FedRAMP Rules
-- Includes opinionated translation of some content to OSCAL
-- Generates 20X class profiles (A, B, C, D) and Rev 5 class profiles (B, C, D)
-- Generates a Rev 5 Tailoring profile with CTL-derived set-parameters and guidance
-
-### Up Next
-
-- Additional refinement of the FRR -> OSCAL content
-- Quality review and revisions
-
-### Roadmap
-
-- Refinement of Class D content when provided by the FedRAMP PMO
 
 ## Data Folder Layout
 
@@ -35,9 +18,14 @@ data/
 │   ├── index.txt
 │   └── unhandled.json
 ├── OSCAL/          Generated OSCAL catalog and profile files
-│   ├── FedRAMP_2026_OSCAL_catalog.{json,xml,yaml}
-│   ├── FedRAMP_2026_OSCAL_profile_20X-{A,B,C,D}.{json,xml,yaml}
-│   ├── FedRAMP_2026_OSCAL_profile_Rev5-{B,C,D}.{json,xml,yaml}
-│   └── FedRAMP_2026_OSCAL_profile_Rev5-Tailoring.{json,xml,yaml}
+│   ├── {json,xml,yaml}/
+│   │   ├── FedRAMP_2026_OSCAL_catalog.{json,xml,yaml}
+│   │   ├── FedRAMP_2026_OSCAL_profile_Rev5-Tailoring.{json,xml,yaml}
+│   │   ├── provider/   FedRAMP_2026_OSCAL_profile_{class}_provider.{fmt}
+│   │   ├── assessor/   FedRAMP_2026_OSCAL_profile_{class}_assessor.{fmt}
+│   │   ├── agency/     FedRAMP_2026_OSCAL_profile_{class}_agency.{fmt}
+│   │   ├── fedramp/    FedRAMP_2026_OSCAL_profile_{class}_fedramp.{fmt}
+│   │   └── advisor/    FedRAMP_2026_OSCAL_profile_{class}_advisor.{fmt}
+│   where {class} is one of: 20X-A, 20X-B, 20X-C, Rev5-B, Rev5-C, Rev5-D
 └── scenarios/      Example CPO and SDR scenario files
 ```
