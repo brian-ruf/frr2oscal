@@ -21,6 +21,7 @@ import frr2oscal
 from unittest.mock import patch
 
 from frr2oscal import (
+    AUDIENCE_FOLDERS,
     CYBERCRAFT_NAMESPACE,
     FRR_NS,
     NIST_800_53_REV5_DOI_URL,
@@ -28,6 +29,7 @@ from frr2oscal import (
     PROFILE_NAMES,
     TAILORING_HREF,
     TAILORING_PROFILE_NAME,
+    _CTRL_AFFECTS,
     _NIST_800_53_REV5_RESOURCE_UUID,
     _PARTY_UUID_FEDRAMP,
     _PARTY_UUID_CSP,
@@ -39,13 +41,16 @@ from frr2oscal import (
     _add_flow_resources,
     _add_following_information,
     _add_following_information_bullets,
+    _add_notification_parts,
     _add_frr_to_profiles,
     _add_nist_to_profiles,
+    _apply_class_alters,
     _apply_ctl_guidance,
     _assert_single_status_prop,
     _apply_ctl_params,
     _apply_ctl_to_profiles,
     _build_frr_subset_groups,
+    _classes_for_path,
     _collect_ctl_param_ids,
     _ctl_id_to_oscal,
     _date_to_datetime,
@@ -63,6 +68,9 @@ from frr2oscal import (
     _set_group_label,
     _track_unhandled,
     _updated_props,
+    applicable_classes_for,
+    load_info,
+    resolve_rule,
 )
 from oscal import Catalog, Profile
 
@@ -318,6 +326,90 @@ class TestAddExtraParts:
         assert self._ctrl_parts(cat) == []
 
 
+# ── _add_notification_parts ───────────────────────────────────────────────────
+
+class TestAddNotificationParts:
+    def _ctrl_parts(self, cat: Catalog, ctrl_id: str = "R-001") -> list:
+        ctrl = _find_control(cat, ctrl_id)
+        return ctrl.get("parts", [])
+
+    def _notif_parts(self, cat: Catalog, ctrl_id: str = "R-001") -> list:
+        return [p for p in self._ctrl_parts(cat, ctrl_id) if p.get("name") == "notification"]
+
+    def test_empty_notification_list_adds_no_parts(self):
+        cat = _catalog_with_control()
+        _add_notification_parts(cat, "R-001", {})
+        assert self._notif_parts(cat) == []
+
+    def test_single_notification_produces_one_part(self):
+        cat = _catalog_with_control()
+        rule = {"notification": [{"party": "FedRAMP", "method": "form",
+                                   "target": "https://help.fedramp.gov/form", "name": "Submit Form"}]}
+        _add_notification_parts(cat, "R-001", rule)
+        assert len(self._notif_parts(cat)) == 1
+
+    def test_notification_part_name_as_prose(self):
+        cat = _catalog_with_control()
+        rule = {"notification": [{"name": "FedRAMP Public Notices", "party": "Everyone",
+                                   "method": "web", "target": "https://fedramp.gov/notices"}]}
+        _add_notification_parts(cat, "R-001", rule)
+        part = self._notif_parts(cat)[0]
+        assert part["prose"] == "FedRAMP Public Notices"
+
+    def test_notification_ns_is_frr_ns(self):
+        cat = _catalog_with_control()
+        rule = {"notification": [{"name": "N", "party": "P", "method": "email", "target": "a@b.c"}]}
+        _add_notification_parts(cat, "R-001", rule)
+        part = self._notif_parts(cat)[0]
+        assert part.get("ns") == FRR_NS
+
+    def test_notification_party_prop(self):
+        cat = _catalog_with_control()
+        rule = {"notification": [{"party": "FedRAMP", "method": "form",
+                                   "target": "https://x.gov", "name": "X"}]}
+        _add_notification_parts(cat, "R-001", rule)
+        part = self._notif_parts(cat)[0]
+        party_props = [p for p in part.get("props", []) if p["name"] == "party"]
+        assert len(party_props) == 1
+        assert party_props[0]["value"] == "FedRAMP"
+
+    def test_notification_method_prop(self):
+        cat = _catalog_with_control()
+        rule = {"notification": [{"party": "FedRAMP", "method": "email",
+                                   "target": "info@fedramp.gov", "name": "Email FedRAMP"}]}
+        _add_notification_parts(cat, "R-001", rule)
+        part = self._notif_parts(cat)[0]
+        method_props = [p for p in part.get("props", []) if p["name"] == "method"]
+        assert method_props[0]["value"] == "email"
+
+    def test_notification_target_as_link(self):
+        cat = _catalog_with_control()
+        rule = {"notification": [{"party": "Everyone", "method": "web",
+                                   "target": "https://fedramp.gov/notices", "name": "Public Notices"}]}
+        _add_notification_parts(cat, "R-001", rule)
+        part = self._notif_parts(cat)[0]
+        links = part.get("links", [])
+        assert any(lk.get("href") == "https://fedramp.gov/notices" and lk.get("rel") == "notification"
+                   for lk in links)
+
+    def test_notification_note_appended_to_prose(self):
+        cat = _catalog_with_control()
+        rule = {"notification": [{"name": "Contact", "party": "FedRAMP", "method": "email",
+                                   "target": "a@b.gov", "note": "Only for urgent issues."}]}
+        _add_notification_parts(cat, "R-001", rule)
+        part = self._notif_parts(cat)[0]
+        assert "Only for urgent issues." in part["prose"]
+
+    def test_multiple_notifications_multiple_parts(self):
+        cat = _catalog_with_control()
+        rule = {"notification": [
+            {"name": "N1", "party": "FedRAMP", "method": "form", "target": "https://a.gov"},
+            {"name": "N2", "party": "Everyone", "method": "web", "target": "https://b.gov"},
+        ]}
+        _add_notification_parts(cat, "R-001", rule)
+        assert len(self._notif_parts(cat)) == 2
+
+
 # ── _add_following_information ────────────────────────────────────────────────
 
 class TestAddFollowingInformation:
@@ -489,6 +581,27 @@ class TestExtensionProps:
         assert "timeframe_type" not in names
         assert "effective_date" not in names
 
+    def test_timeframe_num_min_included(self):
+        props = _extension_props({"timeframe_num_min": 3})
+        names = self._names(props)
+        assert "timeframe_num_min" in names
+        p = next(p for p in props if p["name"] == "timeframe_num_min")
+        assert p["value"] == "3"
+        assert p["ns"] == FRR_NS
+
+    def test_timeframe_num_max_included(self):
+        props = _extension_props({"timeframe_num_max": 10})
+        names = self._names(props)
+        assert "timeframe_num_max" in names
+        assert next(p for p in props if p["name"] == "timeframe_num_max")["value"] == "10"
+
+    def test_min_max_without_num(self):
+        props = _extension_props({"timeframe_type": "bizdays", "timeframe_num_min": 3, "timeframe_num_max": 10})
+        names = self._names(props)
+        assert "timeframe_num_min" in names
+        assert "timeframe_num_max" in names
+        assert "timeframe_num" not in names
+
 
 # ── Catalog-integrated: _build_frr_simple_control ────────────────────────────
 
@@ -637,39 +750,132 @@ class TestBuildFrrSimpleControl:
 # ── Catalog-integrated: _build_frr_varies_control ────────────────────────────
 
 class TestBuildFrrVariesControl:
+    """Tests for the Phase 3 single-control varies_by_class model.
+
+    Each varies_by_class rule produces one catalog control.  Class-specific
+    content is recorded in _CLASS_ALTERS (not nested child controls) for later
+    emission as profile alters by build_profiles().
+    """
+
     def setup_method(self):
         frr2oscal._STATS["groups"] = 0
         frr2oscal._STATS["controls"] = 0
         frr2oscal.UNHANDLED.clear()
         frr2oscal._VERBOSE = False
         _reset_profile_tracking()
+        frr2oscal._PROFILE_CLASSES = {"20x": ["a", "b", "c", "d"], "rev5": ["b", "c", "d"]}
 
     def _get_catalog_json(self, cat: Catalog) -> dict:
         return json.loads(cat.dumps("json"))
 
-    def test_parent_control_created(self):
+    def test_single_control_created(self):
         cat = _catalog_with_group()
-        rule = {
-            "name": "Rule", "varies_by_class": {
-                "a": {"statement": "Class A does this."},
-            },
-        }
+        rule = {"name": "Rule", "varies_by_class": {"a": {"statement": "Class A does this."}}}
         frr2oscal._build_frr_varies_control(cat, "grp", "RULE-01", rule)
         data = self._get_catalog_json(cat)
         ctrl_ids = [c["id"] for c in data["catalog"]["groups"][0].get("controls", [])]
         assert "RULE-01" in ctrl_ids
 
-    def test_parent_statement_is_varies_by_class(self):
+    def test_no_nested_child_controls(self):
         cat = _catalog_with_group()
-        rule = {"name": "Rule", "varies_by_class": {"a": {"statement": "S."}}}
+        rule = {"name": "Rule", "varies_by_class": {"a": {"statement": "S."}, "b": {"statement": "T."}}}
         frr2oscal._build_frr_varies_control(cat, "grp", "RULE-02", rule)
         data = self._get_catalog_json(cat)
-        parent = next(c for c in data["catalog"]["groups"][0]["controls"] if c["id"] == "RULE-02")
-        smt = next((p for p in parent.get("parts", []) if p["name"] == "statement"), None)
-        assert smt is not None
-        assert "Varies by Class" in smt["prose"]
+        ctrl = next(c for c in data["catalog"]["groups"][0]["controls"] if c["id"] == "RULE-02")
+        assert not ctrl.get("controls")
 
-    def test_class_variant_controls_nested(self):
+    def test_top_level_statement_in_catalog_control(self):
+        cat = _catalog_with_group()
+        rule = {
+            "name": "Rule",
+            "statement": "Top statement.",
+            "varies_by_class": {"a": {"statement": "Class A."}},
+        }
+        frr2oscal._build_frr_varies_control(cat, "grp", "RULE-03", rule)
+        data = self._get_catalog_json(cat)
+        ctrl = next(c for c in data["catalog"]["groups"][0]["controls"] if c["id"] == "RULE-03")
+        smt = next((p for p in ctrl.get("parts", []) if p["name"] == "statement"), None)
+        assert smt is not None
+        assert smt["prose"] == "Top statement."
+
+    def test_no_statement_when_top_level_absent(self):
+        cat = _catalog_with_group()
+        rule = {"name": "Rule", "varies_by_class": {"a": {"statement": "S."}}}
+        frr2oscal._build_frr_varies_control(cat, "grp", "RULE-04", rule)
+        data = self._get_catalog_json(cat)
+        ctrl = next(c for c in data["catalog"]["groups"][0]["controls"] if c["id"] == "RULE-04")
+        smt = next((p for p in ctrl.get("parts", []) if p["name"] == "statement"), None)
+        assert smt is None
+
+    def test_path_prop_on_catalog_control(self):
+        cat = _catalog_with_group()
+        rule = {"name": "Rule", "varies_by_class": {"a": {"statement": "S."}}}
+        frr2oscal._build_frr_varies_control(cat, "grp", "RULE-05", rule, path="20x")
+        data = self._get_catalog_json(cat)
+        ctrl = next(c for c in data["catalog"]["groups"][0]["controls"] if c["id"] == "RULE-05")
+        assert _prop_value(ctrl.get("props", []), "path", ns=FRR_NS) == "20x"
+
+    def test_stats_count_one_control(self):
+        cat = _catalog_with_group()
+        rule = {"name": "Rule", "varies_by_class": {"a": {"statement": "A."}, "b": {"statement": "B."}}}
+        frr2oscal._STATS["controls"] = 0
+        frr2oscal._build_frr_varies_control(cat, "grp", "RULE-06", rule)
+        assert frr2oscal._STATS["controls"] == 1
+
+    def test_notes_in_guidance_part(self):
+        cat = _catalog_with_group()
+        rule = {"name": "Rule", "note": "Important note.", "varies_by_class": {"a": {"statement": "S."}}}
+        frr2oscal._build_frr_varies_control(cat, "grp", "RULE-07", rule)
+        data = self._get_catalog_json(cat)
+        ctrl = next(c for c in data["catalog"]["groups"][0]["controls"] if c["id"] == "RULE-07")
+        notes_part = next((p for p in ctrl.get("parts", []) if p.get("title") == "Notes"), None)
+        assert notes_part is not None
+        assert "Important note." in notes_part["prose"]
+        assert ctrl.get("remarks") is None
+
+    def test_affects_prop_on_catalog_control(self):
+        cat = _catalog_with_group()
+        rule = {"name": "Rule", "affects": ["Providers"], "varies_by_class": {"a": {"statement": "A."}}}
+        frr2oscal._build_frr_varies_control(cat, "grp", "RULE-08", rule)
+        data = self._get_catalog_json(cat)
+        ctrl = next(c for c in data["catalog"]["groups"][0]["controls"] if c["id"] == "RULE-08")
+        assert _prop_value(ctrl.get("props", []), "affects", ns=FRR_NS) == "Providers"
+
+    def test_multiple_affects_on_catalog_control(self):
+        cat = _catalog_with_group()
+        rule = {
+            "name": "Rule",
+            "affects": ["Providers", "Assessors"],
+            "varies_by_class": {"a": {"statement": "A."}},
+        }
+        frr2oscal._build_frr_varies_control(cat, "grp", "RULE-09", rule)
+        data = self._get_catalog_json(cat)
+        ctrl = next(c for c in data["catalog"]["groups"][0]["controls"] if c["id"] == "RULE-09")
+        affects_vals = [
+            p["value"] for p in ctrl.get("props", [])
+            if p["name"] == "affects" and p.get("ns") == FRR_NS
+        ]
+        assert "Providers" in affects_vals
+        assert "Assessors" in affects_vals
+
+    def test_no_affects_when_rule_has_none(self):
+        cat = _catalog_with_group()
+        rule = {"name": "Rule", "varies_by_class": {"a": {"statement": "A."}}}
+        frr2oscal._build_frr_varies_control(cat, "grp", "RULE-10", rule)
+        data = self._get_catalog_json(cat)
+        ctrl = next(c for c in data["catalog"]["groups"][0]["controls"] if c["id"] == "RULE-10")
+        affects = [p for p in ctrl.get("props", []) if p["name"] == "affects"]
+        assert affects == []
+
+    def test_force_prop_on_catalog_control(self):
+        cat = _catalog_with_group()
+        rule = {"name": "Rule", "force": "MUST", "varies_by_class": {"a": {"statement": "A."}}}
+        frr2oscal._build_frr_varies_control(cat, "grp", "RULE-11", rule)
+        data = self._get_catalog_json(cat)
+        ctrl = next(c for c in data["catalog"]["groups"][0]["controls"] if c["id"] == "RULE-11")
+        assert _prop_value(ctrl.get("props", []), "force", ns=FRR_NS) == "MUST"
+
+    def test_class_data_with_content_goes_into_class_alters(self):
         cat = _catalog_with_group()
         rule = {
             "name": "Rule",
@@ -678,55 +884,55 @@ class TestBuildFrrVariesControl:
                 "b": {"statement": "Class B."},
             },
         }
-        frr2oscal._build_frr_varies_control(cat, "grp", "RULE-03", rule)
-        data = self._get_catalog_json(cat)
-        parent = next(c for c in data["catalog"]["groups"][0]["controls"] if c["id"] == "RULE-03")
-        child_ids = [c["id"] for c in parent.get("controls", [])]
-        assert "RULE-03-a" in child_ids
-        assert "RULE-03-b" in child_ids
+        frr2oscal._build_frr_varies_control(cat, "grp", "RULE-12", rule)
+        assert "RULE-12" in frr2oscal._CLASS_ALTERS
+        assert "a" in frr2oscal._CLASS_ALTERS["RULE-12"]
+        assert "b" in frr2oscal._CLASS_ALTERS["RULE-12"]
+        assert frr2oscal._CLASS_ALTERS["RULE-12"]["a"]["statement"] == "Class A."
+        assert frr2oscal._CLASS_ALTERS["RULE-12"]["b"]["statement"] == "Class B."
 
-    def test_class_variant_label(self):
-        cat = _catalog_with_group()
-        rule = {"name": "Rule", "varies_by_class": {"a": {"statement": "S."}}}
-        frr2oscal._build_frr_varies_control(cat, "grp", "RULE-04", rule)
-        data = self._get_catalog_json(cat)
-        parent = next(c for c in data["catalog"]["groups"][0]["controls"] if c["id"] == "RULE-04")
-        child = parent["controls"][0]
-        assert _prop_value(child.get("props", []), "label") == "Class A"
-
-    def test_path_prop_on_parent_and_variants(self):
-        cat = _catalog_with_group()
-        rule = {"name": "Rule", "varies_by_class": {"a": {"statement": "S."}}}
-        frr2oscal._build_frr_varies_control(cat, "grp", "RULE-05", rule, path="20x")
-        data = self._get_catalog_json(cat)
-        parent = next(c for c in data["catalog"]["groups"][0]["controls"] if c["id"] == "RULE-05")
-        assert _prop_value(parent.get("props", []), "path", ns=FRR_NS) == "20x"
-        child = parent["controls"][0]
-        assert _prop_value(child.get("props", []), "path", ns=FRR_NS) == "20x"
-
-    def test_stats_count_parent_and_variants(self):
+    def test_applicable_false_excludes_class_from_alters_and_profiles(self):
         cat = _catalog_with_group()
         rule = {
             "name": "Rule",
-            "varies_by_class": {"a": {"statement": "A."}, "b": {"statement": "B."}},
+            "varies_by_class": {
+                "a": {"statement": "A.", "applicable": True},
+                "b": {"statement": "B.", "applicable": False},
+            },
         }
-        frr2oscal._STATS["controls"] = 0
-        frr2oscal._build_frr_varies_control(cat, "grp", "RULE-06", rule)
-        assert frr2oscal._STATS["controls"] == 3  # 1 parent + 2 variants
+        frr2oscal._build_frr_varies_control(cat, "grp", "RULE-13", rule, path="20x")
+        alters = frr2oscal._CLASS_ALTERS.get("RULE-13", {})
+        assert "a" in alters
+        assert "b" not in alters
+        assert "RULE-13" in frr2oscal._PROFILE_FRR["20X-A"]
+        assert "RULE-13" not in frr2oscal._PROFILE_FRR["20X-B"]
 
-    def test_parent_notes_part(self):
+    def test_applicable_key_stripped_from_alter_content(self):
+        cat = _catalog_with_group()
+        rule = {"name": "Rule", "varies_by_class": {"a": {"statement": "A.", "applicable": True}}}
+        frr2oscal._build_frr_varies_control(cat, "grp", "RULE-14", rule)
+        class_data = frr2oscal._CLASS_ALTERS.get("RULE-14", {}).get("a", {})
+        assert "applicable" not in class_data
+
+    def test_rev5_controls_list_stripped_from_alter_content(self):
         cat = _catalog_with_group()
         rule = {
             "name": "Rule",
-            "note": "Important note.",
-            "varies_by_class": {"a": {"statement": "S."}},
+            "varies_by_class": {
+                "b": {"statement": "B.", "rev5_controls_list": {"AC": ["AC-01"]}},
+            },
         }
-        frr2oscal._build_frr_varies_control(cat, "grp", "RULE-07", rule)
-        data = self._get_catalog_json(cat)
-        parent = next(c for c in data["catalog"]["groups"][0]["controls"] if c["id"] == "RULE-07")
-        notes = next((p for p in parent.get("parts", []) if p.get("title") == "Notes"), None)
-        assert notes is not None
-        assert "Important note." in notes["prose"]
+        frr2oscal._build_frr_varies_control(cat, "grp", "RULE-15", rule, path="rev5")
+        class_data = frr2oscal._CLASS_ALTERS.get("RULE-15", {}).get("b", {})
+        assert "rev5_controls_list" not in class_data
+
+    def test_empty_class_data_not_in_class_alters(self):
+        cat = _catalog_with_group()
+        rule = {"name": "Rule", "varies_by_class": {"a": {}, "b": {"statement": "B."}}}
+        frr2oscal._build_frr_varies_control(cat, "grp", "RULE-16", rule)
+        alters = frr2oscal._CLASS_ALTERS.get("RULE-16", {})
+        assert "a" not in alters
+        assert "b" in alters
 
 
 # ── Catalog-integrated: _build_frr_subset + _build_frr_ruleset ───────────────
@@ -737,6 +943,7 @@ class TestBuildFrrSubset:
         frr2oscal._STATS["controls"] = 0
         frr2oscal.UNHANDLED.clear()
         _reset_profile_tracking()
+        frr2oscal._PROFILE_CLASSES = {"20x": ["a", "b", "c", "d"], "rev5": ["b", "c", "d"]}
 
     def _parent_with_subset_group(self, subset_id="FRR-TST-SUB"):
         """Return a catalog with FRR-TST and a pre-created subset group."""
@@ -824,6 +1031,66 @@ class TestBuildFrrSubset:
                                     path="all", existing_groups=existing)
         assert "FRR-TST-SUB" in existing
 
+    def test_applicable_classes_bcd_excludes_20x_a(self):
+        """Simple controls in a B/C/D-only subset are not added to 20X-A."""
+        cat = Catalog.new(title="T", version="0.1")
+        cat.create_control_group(parent_id="[root]", id="FRR-TST", title="Test")
+        frr2oscal._build_frr_subset(
+            cat, "FRR-TST", "TST", "SUB",
+            {"TST-001": {"name": "R", "statement": "S.", "force": "MUST"}},
+            path="all", applicable_classes=["B", "C", "D"],
+        )
+        assert "TST-001" not in frr2oscal._PROFILE_FRR["20X-A"]
+        assert "TST-001" in frr2oscal._PROFILE_FRR["20X-B"]
+        assert "TST-001" in frr2oscal._PROFILE_FRR["20X-C"]
+        assert "TST-001" in frr2oscal._PROFILE_FRR["20X-D"]
+
+    def test_applicable_classes_a_only_in_20x_a(self):
+        """Simple controls in a Class-A-only subset appear only in 20X-A."""
+        cat = Catalog.new(title="T", version="0.1")
+        cat.create_control_group(parent_id="[root]", id="FRR-TST", title="Test")
+        frr2oscal._build_frr_subset(
+            cat, "FRR-TST", "TST", "SUB",
+            {"TST-CLA": {"name": "R", "statement": "S.", "force": "MUST"}},
+            path="all", applicable_classes=["A"],
+        )
+        assert "TST-CLA" in frr2oscal._PROFILE_FRR["20X-A"]
+        for name in ("20X-B", "20X-C", "20X-D", "Rev5-B", "Rev5-C", "Rev5-D"):
+            assert "TST-CLA" not in frr2oscal._PROFILE_FRR[name]
+
+    def test_applicable_classes_none_no_restriction(self):
+        """No applicable_classes means all profiles for the path receive the control."""
+        cat = Catalog.new(title="T", version="0.1")
+        cat.create_control_group(parent_id="[root]", id="FRR-TST", title="Test")
+        frr2oscal._build_frr_subset(
+            cat, "FRR-TST", "TST", "SUB",
+            {"TST-ALL": {"name": "R", "statement": "S.", "force": "MUST"}},
+            path="all", applicable_classes=None,
+        )
+        for name in PROFILE_NAMES:
+            assert "TST-ALL" in frr2oscal._PROFILE_FRR[name]
+
+    def test_varies_by_class_honors_subset_applicable_classes(self):
+        """subset applicable_classes restricts which class variants are included in profiles."""
+        cat = Catalog.new(title="T", version="0.1")
+        cat.create_control_group(parent_id="[root]", id="FRR-TST", title="Test")
+        rule = {
+            "name": "Varies",
+            "varies_by_class": {
+                "a": {"statement": "Class A."},
+                "b": {"statement": "Class B."},
+            },
+        }
+        frr2oscal._build_frr_subset(
+            cat, "FRR-TST", "TST", "SUB",
+            {"TST-VBC": rule},
+            path="all", applicable_classes=["B", "C", "D"],
+        )
+        # Class "a" excluded by subset class list → not in 20X-A
+        assert "TST-VBC" not in frr2oscal._PROFILE_FRR["20X-A"]
+        # Class "b" is in subset list → single control registered for 20X-B
+        assert "TST-VBC" in frr2oscal._PROFILE_FRR["20X-B"]
+
 
 class TestAssertSingleStatusProp:
     def test_empty_props_passes(self):
@@ -857,6 +1124,7 @@ class TestBuildFrrRuleset:
         frr2oscal.UNHANDLED.clear()
         frr2oscal._VERBOSE = False
         _reset_profile_tracking()
+        frr2oscal._PROFILE_CLASSES = {"20x": ["a", "b", "c", "d"], "rev5": ["b", "c", "d"]}
 
     def test_processes_all_three_scopes(self):
         cat = Catalog.new(title="T", version="0.1")
@@ -999,6 +1267,62 @@ class TestBuildFrrRuleset:
         props = top_group.get("props", [])
         assert not any(p.get("name") == "status" for p in props)
 
+    def test_subset_bcd_classes_excludes_20x_a(self):
+        """Controls in a B/C/D-only subset must not appear in the 20X-A profile."""
+        cat = Catalog.new(title="T", version="0.1")
+        frr_val = {
+            "info": {
+                "name": "Test Ruleset",
+                "subsets": {
+                    "SUB": {
+                        "name": "Sub",
+                        "applicability": {"classes": ["B", "C", "D"]},
+                    }
+                },
+            },
+            "data": {
+                "all": {"SUB": {"TST-BCD": {"name": "R", "statement": "S.", "force": "MUST"}}},
+            },
+        }
+        frr2oscal._build_frr_ruleset(cat, "TST", frr_val)
+        assert "TST-BCD" not in frr2oscal._PROFILE_FRR["20X-A"]
+        assert "TST-BCD" in frr2oscal._PROFILE_FRR["20X-B"]
+
+    def test_subset_a_only_classes_only_20x_a(self):
+        """Controls in a Class-A-only subset appear only in 20X-A."""
+        cat = Catalog.new(title="T", version="0.1")
+        frr_val = {
+            "info": {
+                "name": "Test Ruleset",
+                "subsets": {
+                    "CLA": {
+                        "name": "Class A Only",
+                        "applicability": {"classes": ["A"]},
+                    }
+                },
+            },
+            "data": {
+                "all": {"CLA": {"TST-CLA-R": {"name": "R", "statement": "S.", "force": "MUST"}}},
+            },
+        }
+        frr2oscal._build_frr_ruleset(cat, "TST", frr_val)
+        assert "TST-CLA-R" in frr2oscal._PROFILE_FRR["20X-A"]
+        for name in ("20X-B", "20X-C", "20X-D", "Rev5-B", "Rev5-C", "Rev5-D"):
+            assert "TST-CLA-R" not in frr2oscal._PROFILE_FRR[name]
+
+    def test_subset_no_info_entry_no_class_restriction(self):
+        """Subsets absent from info.subsets (e.g. CSX) apply to all classes for the path."""
+        cat = Catalog.new(title="T", version="0.1")
+        frr_val = {
+            "info": {"name": "Test Ruleset", "subsets": {}},
+            "data": {
+                "20x": {"CSX": {"TST-CSX-R": {"name": "R", "statement": "S.", "force": "MUST"}}},
+            },
+        }
+        frr2oscal._build_frr_ruleset(cat, "TST", frr_val)
+        for name in ("20X-A", "20X-B", "20X-C", "20X-D"):
+            assert "TST-CSX-R" in frr2oscal._PROFILE_FRR[name]
+
 
 # ── _rev5_ctrl_to_oscal ───────────────────────────────────────────────────────
 
@@ -1058,6 +1382,38 @@ class TestProfileKeysFor:
         keys = _profile_keys_for("rev5", "a")
         assert keys == []
 
+    # applicable_classes filtering
+    def test_applicable_classes_bcd_excludes_20x_a(self):
+        keys = _profile_keys_for("all", applicable_classes=["B", "C", "D"])
+        assert "20X-A" not in keys
+        assert set(keys) == {"20X-B", "20X-C", "20X-D", "Rev5-B", "Rev5-C", "Rev5-D"}
+
+    def test_applicable_classes_a_only_returns_20x_a(self):
+        keys = _profile_keys_for("all", applicable_classes=["A"])
+        assert keys == ["20X-A"]
+
+    def test_applicable_classes_abcd_no_filtering(self):
+        keys = _profile_keys_for("all", applicable_classes=["A", "B", "C", "D"])
+        assert set(keys) == set(PROFILE_NAMES)
+
+    def test_applicable_classes_empty_list_no_filtering(self):
+        keys = _profile_keys_for("all", applicable_classes=[])
+        assert set(keys) == set(PROFILE_NAMES)
+
+    def test_applicable_classes_none_no_filtering(self):
+        keys = _profile_keys_for("all", applicable_classes=None)
+        assert set(keys) == set(PROFILE_NAMES)
+
+    def test_applicable_classes_bcd_with_20x_path(self):
+        keys = _profile_keys_for("20x", applicable_classes=["B", "C", "D"])
+        assert set(keys) == {"20X-B", "20X-C", "20X-D"}
+        assert "20X-A" not in keys
+
+    def test_applicable_classes_lowercase_accepted(self):
+        keys = _profile_keys_for("all", applicable_classes=["b", "c", "d"])
+        assert "20X-A" not in keys
+        assert "20X-B" in keys
+
 
 # ── _reset_profile_tracking / _add_frr_to_profiles / _add_nist_to_profiles ───
 
@@ -1072,6 +1428,11 @@ class TestProfileTracking:
     def test_reset_clears_all_nist_sets(self):
         for name in ("Rev5-B", "Rev5-C", "Rev5-D"):
             assert frr2oscal._PROFILE_NIST[name] == set()
+
+    def test_reset_clears_class_alters(self):
+        frr2oscal._CLASS_ALTERS["SOME-ID"] = {"a": {"statement": "S."}}
+        _reset_profile_tracking()
+        assert frr2oscal._CLASS_ALTERS == {}
 
     def test_add_frr_all_path_populates_seven_profiles(self):
         _add_frr_to_profiles("CTRL-1", "all")
@@ -1094,6 +1455,23 @@ class TestProfileTracking:
         assert "CTRL-4" in frr2oscal._PROFILE_FRR["Rev5-B"]
         assert "CTRL-4" not in frr2oscal._PROFILE_FRR["20X-A"]
         assert "CTRL-4" not in frr2oscal._PROFILE_FRR["20X-C"]
+
+    def test_add_frr_applicable_classes_bcd_excludes_20x_a(self):
+        _add_frr_to_profiles("CTRL-5", "all", applicable_classes=["B", "C", "D"])
+        assert "CTRL-5" not in frr2oscal._PROFILE_FRR["20X-A"]
+        for name in ("20X-B", "20X-C", "20X-D", "Rev5-B", "Rev5-C", "Rev5-D"):
+            assert "CTRL-5" in frr2oscal._PROFILE_FRR[name]
+
+    def test_add_frr_applicable_classes_a_only(self):
+        _add_frr_to_profiles("CTRL-6", "all", applicable_classes=["A"])
+        assert "CTRL-6" in frr2oscal._PROFILE_FRR["20X-A"]
+        for name in ("20X-B", "20X-C", "20X-D", "Rev5-B", "Rev5-C", "Rev5-D"):
+            assert "CTRL-6" not in frr2oscal._PROFILE_FRR[name]
+
+    def test_add_frr_applicable_classes_empty_no_filtering(self):
+        _add_frr_to_profiles("CTRL-7", "all", applicable_classes=[])
+        for name in PROFILE_NAMES:
+            assert "CTRL-7" in frr2oscal._PROFILE_FRR[name]
 
     def test_add_nist_rev5_no_class_populates_three_rev5_profiles(self):
         _add_nist_to_profiles("AC-06 (01)", "rev5")
@@ -1193,16 +1571,46 @@ class TestBuildKsi:
         for name in ("20X-A", "20X-B", "20X-C", "20X-D"):
             assert "KSI-TST-VBC" in frr2oscal._PROFILE_FRR[name]
 
-    def test_varies_class_b_child_only_in_20x_b(self):
+    def test_varies_class_data_recorded_in_class_alters(self):
+        frr2oscal._PROFILE_CLASSES = {"20x": ["a", "b", "c", "d"], "rev5": ["b", "c", "d"]}
         cat = Catalog.new(title="T", version="0.1")
         frr2oscal._build_ksi(cat, self._make_data(varies=True))
-        assert "KSI-TST-VBC-b" in frr2oscal._PROFILE_FRR["20X-B"]
-        assert "KSI-TST-VBC-b" not in frr2oscal._PROFILE_FRR["20X-A"]
-        assert "KSI-TST-VBC-b" not in frr2oscal._PROFILE_FRR["20X-C"]
+        alters = frr2oscal._CLASS_ALTERS.get("KSI-TST-VBC", {})
+        assert "b" in alters
+        assert alters["b"].get("statement") == "Class B statement."
+        assert "c" in alters
+        assert alters["c"].get("statement") == "Class C statement."
 
     def test_empty_ksi_section_does_not_crash(self):
         cat = Catalog.new(title="T", version="0.1")
         frr2oscal._build_ksi(cat, {})  # no KSI key
+
+    def test_simple_indicator_has_affects_providers(self):
+        cat = Catalog.new(title="T", version="0.1")
+        frr2oscal._build_ksi(cat, self._make_data())
+        data = json.loads(cat.dumps("json"))
+        ksi_group = next(g for g in data["catalog"]["groups"] if g["id"] == "KSI")
+        tst_group = next(g for g in ksi_group["groups"] if g["id"] == "KSI-TST")
+        ctrl = next(c for c in tst_group["controls"] if c["id"] == "KSI-TST-IND")
+        assert _prop_value(ctrl.get("props", []), "affects", ns=FRR_NS) == "Providers"
+
+    def test_varies_parent_has_affects_providers(self):
+        cat = Catalog.new(title="T", version="0.1")
+        frr2oscal._build_ksi(cat, self._make_data(varies=True))
+        data = json.loads(cat.dumps("json"))
+        ksi_group = next(g for g in data["catalog"]["groups"] if g["id"] == "KSI")
+        tst_group = next(g for g in ksi_group["groups"] if g["id"] == "KSI-TST")
+        parent = next(c for c in tst_group["controls"] if c["id"] == "KSI-TST-VBC")
+        assert _prop_value(parent.get("props", []), "affects", ns=FRR_NS) == "Providers"
+
+    def test_varies_indicator_has_no_nested_child_controls(self):
+        cat = Catalog.new(title="T", version="0.1")
+        frr2oscal._build_ksi(cat, self._make_data(varies=True))
+        data = json.loads(cat.dumps("json"))
+        ksi_group = next(g for g in data["catalog"]["groups"] if g["id"] == "KSI")
+        tst_group = next(g for g in ksi_group["groups"] if g["id"] == "KSI-TST")
+        parent = next(c for c in tst_group["controls"] if c["id"] == "KSI-TST-VBC")
+        assert not parent.get("controls")
 
 
 # ── rev5_controls_list inline processing ─────────────────────────────────────
@@ -1215,6 +1623,7 @@ class TestRev5ControlsList:
         frr2oscal._STATS["controls"] = 0
         frr2oscal._VERBOSE = False
         _reset_profile_tracking()
+        frr2oscal._PROFILE_CLASSES = {"20x": ["a", "b", "c", "d"], "rev5": ["b", "c", "d"]}
 
     def _rule_with_rcl(self, *, path="rev5"):
         return {
@@ -1270,8 +1679,177 @@ class TestRev5ControlsList:
         }
         frr2oscal._build_frr_varies_control(cat, "grp", "RCL-04", rule, path="all")
         assert "ac-1" in frr2oscal._PROFILE_NIST["Rev5-B"]
-        # FedRAMP catalog child also registered for both 20X-B and Rev5-B
-        assert "RCL-04-b" in frr2oscal._PROFILE_FRR["20X-B"]
+        # Single catalog control registered for both 20X-B and Rev5-B
+        assert "RCL-04" in frr2oscal._PROFILE_FRR["20X-B"]
+
+
+# ── _apply_class_alters ───────────────────────────────────────────────────────
+
+class TestApplyClassAlters:
+    """Unit tests for _apply_class_alters — profile alter emission."""
+
+    def setup_method(self):
+        _reset_profile_tracking()
+        frr2oscal._PROFILE_CLASSES = {"20x": ["a", "b", "c", "d"], "rev5": ["b", "c", "d"]}
+
+    def _make_profile(self):
+        p = Profile.new(title="Test", version="0.1")
+        p.add_import("catalog.json", title="Catalog")
+        return p
+
+    def _profile_json(self, p):
+        return json.loads(p.dumps("json"))
+
+    def _alters(self, p):
+        pj = self._profile_json(p)
+        return pj.get("profile", {}).get("modify", {}).get("alters", [])
+
+    def _all_removes(self, alters):
+        return [rm for a in alters for rm in a.get("removes", [])]
+
+    def _all_add_parts(self, alters):
+        return [pt for a in alters for add in a.get("adds", []) for pt in add.get("parts", [])]
+
+    def _all_add_props(self, alters):
+        return [pr for a in alters for add in a.get("adds", []) for pr in add.get("props", [])]
+
+    def test_statement_alter_removes_and_adds(self):
+        p = self._make_profile()
+        _apply_class_alters(p, "FRC-TST-01", "b", {"statement": "Class B statement."})
+        alters = self._alters(p)
+        removes = self._all_removes(alters)
+        parts = self._all_add_parts(alters)
+        assert any(rm.get("by-id") == "FRC-TST-01_smt" for rm in removes)
+        assert any(pt.get("prose") == "Class B statement." for pt in parts)
+
+    def test_statement_alter_part_id_is_smt(self):
+        p = self._make_profile()
+        _apply_class_alters(p, "FRC-TST-02", "a", {"statement": "A."})
+        alters = self._alters(p)
+        smt_parts = [pt for pt in self._all_add_parts(alters) if pt.get("name") == "statement"]
+        assert len(smt_parts) == 1
+        assert smt_parts[0].get("id") == "FRC-TST-02_smt"
+
+    def test_force_alter_removes_and_adds(self):
+        p = self._make_profile()
+        _apply_class_alters(p, "FRC-TST-03", "c", {"force": "SHOULD"})
+        alters = self._alters(p)
+        removes = self._all_removes(alters)
+        props = self._all_add_props(alters)
+        assert any(rm.get("by-name") == "force" for rm in removes)
+        force_props = [pr for pr in props if pr.get("name") == "force"]
+        assert any(pr["value"] == "SHOULD" for pr in force_props)
+
+    def test_note_in_class_data_adds_guidance_part(self):
+        p = self._make_profile()
+        _apply_class_alters(p, "FRC-TST-04", "a", {"note": "Class A note."})
+        alters = self._alters(p)
+        notes_parts = [
+            pt for pt in self._all_add_parts(alters)
+            if pt.get("name") == "guidance" and pt.get("title") == "Notes"
+        ]
+        assert len(notes_parts) == 1
+        assert notes_parts[0]["prose"] == "Class A note."
+
+    def test_artifacts_alter_removes_assessment_method(self):
+        p = self._make_profile()
+        _apply_class_alters(p, "FRC-TST-05", "b", {"artifacts": {"all": ["doc1", "doc2"]}})
+        alters = self._alters(p)
+        removes = self._all_removes(alters)
+        assert any(rm.get("by-name") == "assessment-method" for rm in removes)
+
+    def test_corrective_actions_replace_remediation(self):
+        p = self._make_profile()
+        _apply_class_alters(p, "FRC-TST-06", "c", {
+            "corrective_actions": ["Fix step 1.", "Fix step 2."]
+        })
+        alters = self._alters(p)
+        removes = self._all_removes(alters)
+        parts = self._all_add_parts(alters)
+        assert any(rm.get("by-name") == "remediation" for rm in removes)
+        remediation_parts = [pt for pt in parts if pt.get("name") == "remediation"]
+        assert len(remediation_parts) == 1
+        assert "Fix step 1." in remediation_parts[0]["prose"]
+
+    def test_following_information_without_statement(self):
+        p = self._make_profile()
+        _apply_class_alters(p, "FRC-TST-07", "b", {
+            "following_information": ["Item one.", "Item two."]
+        })
+        alters = self._alters(p)
+        removes = self._all_removes(alters)
+        parts = self._all_add_parts(alters)
+        assert any(rm.get("by-name") == "item" for rm in removes)
+        item_parts = [pt for pt in parts if pt.get("name") == "item"]
+        assert len(item_parts) >= 1
+
+    def test_following_information_included_in_statement_alter(self):
+        p = self._make_profile()
+        _apply_class_alters(p, "FRC-TST-08", "a", {
+            "statement": "New statement.",
+            "following_information": ["FI item."],
+        })
+        alters = self._alters(p)
+        smt_parts = [pt for pt in self._all_add_parts(alters) if pt.get("name") == "statement"]
+        assert len(smt_parts) == 1
+        child_parts = smt_parts[0].get("parts", [])
+        assert any(pt.get("name") == "item" for pt in child_parts)
+
+    def test_extension_prop_replaced(self):
+        p = self._make_profile()
+        _apply_class_alters(p, "FRC-TST-09", "b", {"timeframe_num": 30})
+        alters = self._alters(p)
+        removes = self._all_removes(alters)
+        props = self._all_add_props(alters)
+        assert any(rm.get("by-name") == "timeframe_num" for rm in removes)
+        tf_props = [pr for pr in props if pr.get("name") == "timeframe_num"]
+        assert len(tf_props) == 1
+        assert tf_props[0]["value"] == "30"
+
+    def test_no_alters_emitted_for_empty_class_data(self):
+        p = self._make_profile()
+        _apply_class_alters(p, "FRC-TST-10", "a", {})
+        alters = self._alters(p)
+        assert alters == []
+
+    def test_timeframe_num_min_replaced(self):
+        p = self._make_profile()
+        _apply_class_alters(p, "FRC-TST-11", "b", {"timeframe_num_min": 3})
+        alters = self._alters(p)
+        removes = self._all_removes(alters)
+        props = self._all_add_props(alters)
+        assert any(rm.get("by-name") == "timeframe_num_min" for rm in removes)
+        tf_props = [pr for pr in props if pr.get("name") == "timeframe_num_min"]
+        assert tf_props[0]["value"] == "3"
+
+    def test_timeframe_num_max_replaced(self):
+        p = self._make_profile()
+        _apply_class_alters(p, "FRC-TST-12", "c", {"timeframe_num_max": 10})
+        alters = self._alters(p)
+        props = self._all_add_props(alters)
+        tf_props = [pr for pr in props if pr.get("name") == "timeframe_num_max"]
+        assert tf_props[0]["value"] == "10"
+
+    def test_pain_timeframes_serialised_as_json_prop(self):
+        p = self._make_profile()
+        pain = {"1": {"iir": {"timeframe_type": "bizdays", "timeframe_num": 1, "description": "IIR"}}}
+        _apply_class_alters(p, "FRC-TST-13", "a", {"pain_timeframes": pain})
+        alters = self._alters(p)
+        removes = self._all_removes(alters)
+        props = self._all_add_props(alters)
+        assert any(rm.get("by-name") == "pain_timeframes" for rm in removes)
+        pt_props = [pr for pr in props if pr.get("name") == "pain_timeframes"]
+        assert len(pt_props) == 1
+        import json as _j
+        assert _j.loads(pt_props[0]["value"]) == pain
+
+    def test_pain_timeframes_uses_frr_ns(self):
+        p = self._make_profile()
+        _apply_class_alters(p, "FRC-TST-14", "b", {"pain_timeframes": {"1": {}}})
+        alters = self._alters(p)
+        props = self._all_add_props(alters)
+        pt_props = [pr for pr in props if pr.get("name") == "pain_timeframes"]
+        assert pt_props[0]["ns"] == FRR_NS
 
 
 # ── build_profiles ────────────────────────────────────────────────────────────
@@ -1474,6 +2052,82 @@ class TestApplyCtlToProfiles:
         ids = _apply_ctl_to_profiles(self._make_data(), tailoring, rev5)
         assert isinstance(ids, list)
         assert "ac-06.01_odp.02" in ids
+
+    def test_assess_yearly_by_class_prop_in_tailoring(self):
+        tailoring, rev5 = self._make_profiles()
+        data = {
+            "CTL": {
+                "AC": {
+                    "AC-01": {
+                        "assess_yearly_by_class": {"b": True, "c": False, "d": True},
+                    }
+                }
+            }
+        }
+        _apply_ctl_to_profiles(data, tailoring, rev5)
+        raw = json.loads(tailoring.dumps("json"))
+        alters = raw.get("profile", {}).get("modify", {}).get("alters", [])
+        all_props = [pr for a in alters for add in a.get("adds", []) for pr in add.get("props", [])]
+        ay_props = [pr for pr in all_props if pr.get("name") == "assess_yearly"]
+        assert len(ay_props) == 3
+        b_prop = next(pr for pr in ay_props if pr.get("class") == "rev5-b")
+        assert b_prop["value"] == "true"
+        c_prop = next(pr for pr in ay_props if pr.get("class") == "rev5-c")
+        assert c_prop["value"] == "false"
+
+    def test_assess_yearly_uses_frr_ns(self):
+        tailoring, rev5 = self._make_profiles()
+        data = {"CTL": {"AC": {"AC-01": {"assess_yearly_by_class": {"b": True}}}}}
+        _apply_ctl_to_profiles(data, tailoring, rev5)
+        raw = json.loads(tailoring.dumps("json"))
+        alters = raw.get("profile", {}).get("modify", {}).get("alters", [])
+        all_props = [pr for a in alters for add in a.get("adds", []) for pr in add.get("props", [])]
+        ay_props = [pr for pr in all_props if pr.get("name") == "assess_yearly"]
+        assert ay_props[0]["ns"] == FRR_NS
+
+    def test_class_data_force_prop_in_rev5_class_profile(self):
+        tailoring, rev5 = self._make_profiles()
+        data = {
+            "CTL": {
+                "IA": {
+                    "IA-05": {
+                        "varies_by_class": {
+                            "b": {"force": "MUST"},
+                            "c": {"force": "MAY"},
+                        }
+                    }
+                }
+            }
+        }
+        _apply_ctl_to_profiles(data, tailoring, rev5)
+        raw_b = json.loads(rev5["Rev5-B"].dumps("json"))
+        alters_b = raw_b.get("profile", {}).get("modify", {}).get("alters", [])
+        props_b = [pr for a in alters_b for add in a.get("adds", []) for pr in add.get("props", [])]
+        force_b = [pr for pr in props_b if pr.get("name") == "force"]
+        assert len(force_b) == 1
+        assert force_b[0]["value"] == "MUST"
+        assert force_b[0]["ns"] == FRR_NS
+
+        raw_c = json.loads(rev5["Rev5-C"].dumps("json"))
+        alters_c = raw_c.get("profile", {}).get("modify", {}).get("alters", [])
+        props_c = [pr for a in alters_c for add in a.get("adds", []) for pr in add.get("props", [])]
+        force_c = [pr for pr in props_c if pr.get("name") == "force"]
+        assert force_c[0]["value"] == "MAY"
+
+    def test_class_data_force_not_in_tailoring(self):
+        tailoring, rev5 = self._make_profiles()
+        data = {
+            "CTL": {
+                "IA": {
+                    "IA-05": {"varies_by_class": {"b": {"force": "MUST"}}}
+                }
+            }
+        }
+        _apply_ctl_to_profiles(data, tailoring, rev5)
+        raw = json.loads(tailoring.dumps("json"))
+        alters = raw.get("profile", {}).get("modify", {}).get("alters", [])
+        all_props = [pr for a in alters for add in a.get("adds", []) for pr in add.get("props", [])]
+        assert not any(pr.get("name") == "force" for pr in all_props)
 
 
 class TestCollectCtlParamIds:
@@ -2131,7 +2785,14 @@ class TestBuildProfiles:
 
     def _make_data(self):
         return {
-            "info": {"version": "2026.1", "last_updated": "2026-01-01"},
+            "info": {
+                "version": "2026.1",
+                "last_updated": "2026-01-01",
+                "meta": {
+                    "baseline": "CR26",
+                    "profiles": {"20x": ["a", "b", "c", "d"], "rev5": ["b", "c", "d"]},
+                },
+            },
             "CTL": {},
         }
 
@@ -2227,6 +2888,121 @@ class TestBuildProfiles:
             assert alternate, f"No alternate link in metadata of profile '{name}'"
             assert alternate[0]["href"] == frr2oscal.ALTERNATE_URL
 
+    def test_audience_filter_excludes_non_matching_controls(self):
+        frr2oscal._CTRL_AFFECTS["CTRL-1"] = ["Providers"]
+        frr2oscal._CTRL_AFFECTS["KSI-X"] = ["Providers"]
+        profiles = frr2oscal.build_profiles(self._make_data(), audience="Assessors")
+        raw = json.loads(profiles["20X-A"].dumps("json"))
+        imports = raw.get("profile", {}).get("imports", [])
+        # With no matching Assessors controls, include_all should be used (empty frr_ids)
+        for imp in imports:
+            selection = imp.get("include-controls", [])
+            if selection:
+                ids = selection[0].get("with-ids", [])
+                assert "CTRL-1" not in ids
+                assert "KSI-X" not in ids
+
+    def test_audience_filter_includes_matching_controls(self):
+        frr2oscal._CTRL_AFFECTS["CTRL-1"] = ["Providers"]
+        frr2oscal._CTRL_AFFECTS["KSI-X"] = ["Providers"]
+        profiles = frr2oscal.build_profiles(self._make_data(), audience="Providers")
+        raw = json.loads(profiles["20X-A"].dumps("json"))
+        imports = raw.get("profile", {}).get("imports", [])
+        all_ids = []
+        for imp in imports:
+            for sel in imp.get("include-controls", []):
+                all_ids.extend(sel.get("with-ids", []))
+        assert "CTRL-1" in all_ids
+
+    def test_catalog_href_override_in_import(self):
+        frr2oscal._CTRL_AFFECTS["CTRL-1"] = ["Providers"]
+        profiles = frr2oscal.build_profiles(
+            self._make_data(),
+            catalog_href="../FedRAMP_2026_OSCAL_catalog.json",
+        )
+        raw = json.loads(profiles["20X-A"].dumps("json"))
+        bm_hrefs = self._back_matter_hrefs(raw)
+        assert any("../FedRAMP_2026_OSCAL_catalog.json" in h for h in bm_hrefs)
+
+    def test_tailoring_href_override_in_rev5_import(self):
+        frr2oscal._CTRL_AFFECTS["CTRL-1"] = ["Providers"]
+        profiles = frr2oscal.build_profiles(
+            self._make_data(),
+            tailoring_href="../FedRAMP_2026_OSCAL_profile_Rev5-Tailoring.json",
+        )
+        raw = json.loads(profiles["Rev5-B"].dumps("json"))
+        bm_hrefs = self._back_matter_hrefs(raw)
+        assert any("../FedRAMP_2026_OSCAL_profile_Rev5-Tailoring.json" in h for h in bm_hrefs)
+
+
+class TestCtrlAffectsTracking:
+    """Tests for _CTRL_AFFECTS population during catalog build."""
+
+    def setup_method(self):
+        frr2oscal._STATS["groups"] = 0
+        frr2oscal._STATS["controls"] = 0
+        frr2oscal._VERBOSE = False
+        _reset_profile_tracking()
+
+    def test_simple_control_records_affects(self):
+        cat = _catalog_with_group()
+        rule = {"name": "R", "statement": "S.", "force": "MUST", "affects": ["Providers"]}
+        frr2oscal._build_frr_simple_control(cat, "grp", "CTRL-01", rule)
+        assert frr2oscal._CTRL_AFFECTS.get("CTRL-01") == ["Providers"]
+
+    def test_simple_control_multiple_affects(self):
+        cat = _catalog_with_group()
+        rule = {"name": "R", "statement": "S.", "force": "MUST", "affects": ["Providers", "Assessors"]}
+        frr2oscal._build_frr_simple_control(cat, "grp", "CTRL-02", rule)
+        assert frr2oscal._CTRL_AFFECTS.get("CTRL-02") == ["Providers", "Assessors"]
+
+    def test_simple_control_no_affects_records_empty(self):
+        cat = _catalog_with_group()
+        rule = {"name": "R", "statement": "S.", "force": "MUST"}
+        frr2oscal._build_frr_simple_control(cat, "grp", "CTRL-03", rule)
+        assert frr2oscal._CTRL_AFFECTS.get("CTRL-03") == []
+
+    def test_varies_parent_records_affects(self):
+        cat = _catalog_with_group()
+        rule = {"name": "R", "varies_by_class": {"a": {"statement": "A."}}, "affects": ["Agencies"]}
+        frr2oscal._build_frr_varies_control(cat, "grp", "CTRL-04", rule)
+        assert frr2oscal._CTRL_AFFECTS.get("CTRL-04") == ["Agencies"]
+
+    def test_varies_single_control_records_affects(self):
+        cat = _catalog_with_group()
+        rule = {"name": "R", "varies_by_class": {"a": {"statement": "A."}, "b": {"statement": "B."}}, "affects": ["Providers"]}
+        frr2oscal._build_frr_varies_control(cat, "grp", "CTRL-05", rule)
+        assert frr2oscal._CTRL_AFFECTS.get("CTRL-05") == ["Providers"]
+        assert "CTRL-05-a" not in frr2oscal._CTRL_AFFECTS
+        assert "CTRL-05-b" not in frr2oscal._CTRL_AFFECTS
+
+    def test_ksi_simple_indicator_records_providers(self):
+        cat = Catalog.new(title="T", version="0.1")
+        frr2oscal._build_ksi(cat, {
+            "KSI": {"TST": {"id": "KSI-TST", "name": "T", "indicators": {
+                "KSI-TST-X": {"name": "X", "statement": "S.", "controls": [], "updated": []}
+            }}}
+        })
+        assert frr2oscal._CTRL_AFFECTS.get("KSI-TST-X") == ["Providers"]
+
+    def test_reset_clears_ctrl_affects(self):
+        frr2oscal._CTRL_AFFECTS["SOME-ID"] = ["Providers"]
+        _reset_profile_tracking()
+        assert frr2oscal._CTRL_AFFECTS == {}
+
+
+class TestAudienceFolders:
+    def test_all_expected_audiences_present(self):
+        assert "Providers" in AUDIENCE_FOLDERS
+        assert "Assessors" in AUDIENCE_FOLDERS
+        assert "Agencies" in AUDIENCE_FOLDERS
+        assert "FedRAMP" in AUDIENCE_FOLDERS
+        assert "Advisors" in AUDIENCE_FOLDERS
+
+    def test_folder_names_are_lowercase(self):
+        for folder in AUDIENCE_FOLDERS.values():
+            assert folder == folder.lower()
+
 
 class TestBuildCatalogCanonicalLink:
     def setup_method(self):
@@ -2242,6 +3018,10 @@ class TestBuildCatalogCanonicalLink:
                 "version": "0.1",
                 "description": "",
                 "last_updated": "2026-01-01",
+                "meta": {
+                    "baseline": "CR26",
+                    "profiles": {"20x": ["a", "b", "c", "d"], "rev5": ["b", "c", "d"]},
+                },
             },
             "FRR": {},
             "KSI": {},
@@ -2538,7 +3318,13 @@ class TestAddCatalogContacts:
 
     def test_contacts_present_in_build_catalog_output(self):
         data = {
-            "info": {"title": "T", "version": "0.1", "description": "", "last_updated": "2026-01-01"},
+            "info": {
+                "title": "T", "version": "0.1", "description": "", "last_updated": "2026-01-01",
+                "meta": {
+                    "baseline": "CR26",
+                    "profiles": {"20x": ["a", "b", "c", "d"], "rev5": ["b", "c", "d"]},
+                },
+            },
             "FRR": {}, "KSI": {},
         }
         frr2oscal._STATS["groups"] = 0
@@ -2666,7 +3452,13 @@ class TestCatalogNistResource:
 
     def _minimal_data(self):
         return {
-            "info": {"title": "T", "version": "0.1", "description": "", "last_updated": "2026-01-01"},
+            "info": {
+                "title": "T", "version": "0.1", "description": "", "last_updated": "2026-01-01",
+                "meta": {
+                    "baseline": "CR26",
+                    "profiles": {"20x": ["a", "b", "c", "d"], "rev5": ["b", "c", "d"]},
+                },
+            },
             "FRR": {}, "KSI": {},
         }
 
@@ -2714,7 +3506,13 @@ class TestCybercraftExtension:
 
     def _minimal_data(self):
         return {
-            "info": {"title": "T", "version": "0.1", "description": "", "last_updated": "2026-01-01"},
+            "info": {
+                "title": "T", "version": "0.1", "description": "", "last_updated": "2026-01-01",
+                "meta": {
+                    "baseline": "CR26",
+                    "profiles": {"20x": ["a", "b", "c", "d"], "rev5": ["b", "c", "d"]},
+                },
+            },
             "FRR": {}, "KSI": {}, "CTL": {},
         }
 
@@ -2900,6 +3698,10 @@ class TestBuildCatalogProvenance:
                 "version": "0.1",
                 "description": "Base description.",
                 "last_updated": "2026-01-01",
+                "meta": {
+                    "baseline": "CR26",
+                    "profiles": {"20x": ["a", "b", "c", "d"], "rev5": ["b", "c", "d"]},
+                },
             },
             "FRR": {},
             "KSI": {},
@@ -2955,7 +3757,13 @@ class TestBuildProfilesProvenance:
 
     def _minimal_data(self):
         return {
-            "info": {"title": "T", "version": "0.1", "description": "", "last_updated": "2026-01-01"},
+            "info": {
+                "title": "T", "version": "0.1", "description": "", "last_updated": "2026-01-01",
+                "meta": {
+                    "baseline": "CR26",
+                    "profiles": {"20x": ["a", "b", "c", "d"], "rev5": ["b", "c", "d"]},
+                },
+            },
             "FRR": {},
             "KSI": {},
             "CTL": {},
@@ -3073,7 +3881,13 @@ class TestSubsetGroupLabelInference:
 
     def _make_data(self):
         return {
-            "info": {"title": "T", "version": "0.1", "description": "", "last_updated": "2026-01-01"},
+            "info": {
+                "title": "T", "version": "0.1", "description": "", "last_updated": "2026-01-01",
+                "meta": {
+                    "baseline": "CR26",
+                    "profiles": {"20x": ["a", "b", "c", "d"], "rev5": ["b", "c", "d"]},
+                },
+            },
             "FRR": {
                 "CDM": {
                     "info": {
@@ -3127,3 +3941,378 @@ class TestSubsetGroupLabelInference:
         _reset_profile_tracking()
         cat = frr2oscal.build_catalog(self._make_data())
         assert self._get_group_label(cat, "FRR-CDM") == "CCM"
+
+
+# ── load_info ─────────────────────────────────────────────────────────────────
+
+class TestLoadInfo:
+    """Unit tests for load_info() metadata extraction and validation."""
+
+    def _valid_data(self):
+        return {
+            "info": {
+                "title": "FedRAMP Rules",
+                "version": "33",
+                "description": "Test description.",
+                "last_updated": "2026-11-15",
+                "meta": {
+                    "baseline": "CR26",
+                    "profiles": {"20x": ["a", "b", "c"], "rev5": ["b", "c"]},
+                },
+            }
+        }
+
+    def test_accepts_valid_data(self):
+        result = load_info(self._valid_data())
+        assert result["release_label"] == "CR26.v33"
+
+    def test_raises_if_version_absent(self):
+        data = self._valid_data()
+        del data["info"]["version"]
+        with pytest.raises(ValueError, match="version"):
+            load_info(data)
+
+    def test_raises_if_version_empty(self):
+        data = self._valid_data()
+        data["info"]["version"] = ""
+        with pytest.raises(ValueError, match="version"):
+            load_info(data)
+
+    def test_raises_if_meta_absent(self):
+        data = self._valid_data()
+        del data["info"]["meta"]
+        with pytest.raises(ValueError, match="meta"):
+            load_info(data)
+
+    def test_raises_if_baseline_absent(self):
+        data = self._valid_data()
+        del data["info"]["meta"]["baseline"]
+        with pytest.raises(ValueError, match="baseline"):
+            load_info(data)
+
+    def test_raises_if_baseline_empty(self):
+        data = self._valid_data()
+        data["info"]["meta"]["baseline"] = ""
+        with pytest.raises(ValueError, match="baseline"):
+            load_info(data)
+
+    def test_raises_if_profiles_absent(self):
+        data = self._valid_data()
+        del data["info"]["meta"]["profiles"]
+        with pytest.raises(ValueError, match="profiles"):
+            load_info(data)
+
+    def test_release_label_format(self):
+        result = load_info(self._valid_data())
+        assert result["release_label"] == "CR26.v33"
+
+    def test_release_label_uses_baseline_and_version(self):
+        data = self._valid_data()
+        data["info"]["version"] = "99"
+        data["info"]["meta"]["baseline"] = "FRR"
+        result = load_info(data)
+        assert result["release_label"] == "FRR.v99"
+
+    def test_raw_version_preserved(self):
+        result = load_info(self._valid_data())
+        assert result["version"] == "33"
+
+    def test_profile_classes_passthrough(self):
+        result = load_info(self._valid_data())
+        assert result["profile_classes"] == {"20x": ["a", "b", "c"], "rev5": ["b", "c"]}
+
+    def test_last_updated_passthrough(self):
+        result = load_info(self._valid_data())
+        assert result["last_updated"] == "2026-11-15"
+
+    def test_title_passthrough(self):
+        result = load_info(self._valid_data())
+        assert result["title"] == "FedRAMP Rules"
+
+    def test_description_passthrough(self):
+        result = load_info(self._valid_data())
+        assert result["description"] == "Test description."
+
+    def test_title_defaults_when_absent(self):
+        data = self._valid_data()
+        del data["info"]["title"]
+        result = load_info(data)
+        assert result["title"] == "FedRAMP Consolidated Rules"
+
+
+# ── Phase 1: profile class gating ────────────────────────────────────────────
+
+class TestBuildProfilesGating:
+    """Tests that build_profiles() only generates profiles for classes in info.meta.profiles."""
+
+    def setup_method(self):
+        _reset_profile_tracking()
+        _add_frr_to_profiles("CTRL-1", "all")
+        _add_nist_to_profiles("AC-20", "rev5")
+
+    def _make_data(self, twenty_x_classes: list, rev5_classes: list) -> dict:
+        return {
+            "info": {
+                "title": "T", "version": "33", "description": "", "last_updated": "2026-01-01",
+                "meta": {
+                    "baseline": "CR26",
+                    "profiles": {"20x": twenty_x_classes, "rev5": rev5_classes},
+                },
+            },
+            "CTL": {},
+        }
+
+    def test_all_classes_generates_eight_profiles(self):
+        profiles = frr2oscal.build_profiles(
+            self._make_data(["a", "b", "c", "d"], ["b", "c", "d"])
+        )
+        assert len(profiles) == 8
+
+    def test_absent_20x_d_not_in_output(self):
+        profiles = frr2oscal.build_profiles(
+            self._make_data(["a", "b", "c"], ["b", "c", "d"])
+        )
+        assert "20X-D" not in profiles
+
+    def test_absent_rev5_d_not_in_output(self):
+        profiles = frr2oscal.build_profiles(
+            self._make_data(["a", "b", "c", "d"], ["b", "c"])
+        )
+        assert "Rev5-D" not in profiles
+
+    def test_absent_20x_d_and_rev5_d_gives_six_profiles(self):
+        profiles = frr2oscal.build_profiles(
+            self._make_data(["a", "b", "c"], ["b", "c"])
+        )
+        # 20X-A/B/C + Rev5-B/C + Rev5-Tailoring = 6
+        assert len(profiles) == 6
+        assert "20X-D" not in profiles
+        assert "Rev5-D" not in profiles
+        assert frr2oscal.TAILORING_PROFILE_NAME in profiles
+
+    def test_tailoring_always_generated(self):
+        profiles = frr2oscal.build_profiles(
+            self._make_data(["a", "b", "c"], ["b", "c"])
+        )
+        assert frr2oscal.TAILORING_PROFILE_NAME in profiles
+
+    def test_release_label_in_profile_version(self):
+        profiles = frr2oscal.build_profiles(
+            self._make_data(["a", "b", "c"], ["b", "c"])
+        )
+        raw = json.loads(profiles["20X-A"].dumps("json"))
+        assert raw["profile"]["metadata"]["version"] == "CR26.v33"
+
+    def test_release_label_in_catalog_version(self):
+        frr2oscal._STATS["groups"] = 0
+        frr2oscal._STATS["controls"] = 0
+        frr2oscal.UNHANDLED.clear()
+        data = {
+            "info": {
+                "title": "T", "version": "33", "description": "", "last_updated": "2026-01-01",
+                "meta": {
+                    "baseline": "CR26",
+                    "profiles": {"20x": ["a", "b", "c"], "rev5": ["b", "c"]},
+                },
+            },
+            "FRR": {}, "KSI": {},
+        }
+        catalog = frr2oscal.build_catalog(data)
+        raw = json.loads(catalog.dumps("json"))
+        assert raw["catalog"]["metadata"]["version"] == "CR26.v33"
+
+    def test_uppercase_class_letters_accepted(self):
+        profiles = frr2oscal.build_profiles(
+            self._make_data(["A", "B", "C"], ["B", "C"])
+        )
+        assert "20X-A" in profiles
+        assert "20X-D" not in profiles
+
+
+# ── resolve_rule ──────────────────────────────────────────────────────────────
+
+class TestResolveRule:
+    """Unit tests for resolve_rule()."""
+
+    def _varies_rule(self):
+        return {
+            "name": "Test Rule",
+            "statement": "Top-level statement.",
+            "force": "MUST",
+            "timeframe_type": "days",
+            "varies_by_class": {
+                "a": {"statement": "Class A statement.", "force": "MAY"},
+                "b": {"force": "SHOULD"},
+                "c": {},
+            },
+        }
+
+    def test_simple_rule_returned_unchanged(self):
+        rule = {"name": "R", "statement": "S.", "force": "MUST"}
+        result = resolve_rule(rule, "a")
+        assert result["statement"] == "S."
+        assert result["force"] == "MUST"
+
+    def test_varies_by_class_key_excluded(self):
+        result = resolve_rule(self._varies_rule(), "a")
+        assert "varies_by_class" not in result
+
+    def test_class_specific_statement_overrides_top(self):
+        result = resolve_rule(self._varies_rule(), "a")
+        assert result["statement"] == "Class A statement."
+
+    def test_class_specific_force_overrides_top(self):
+        result = resolve_rule(self._varies_rule(), "a")
+        assert result["force"] == "MAY"
+
+    def test_partial_override_inherits_top_level_field(self):
+        # class 'b' overrides force but not statement
+        result = resolve_rule(self._varies_rule(), "b")
+        assert result["statement"] == "Top-level statement."
+        assert result["force"] == "SHOULD"
+
+    def test_missing_class_returns_top_level(self):
+        # class 'd' has no varies_by_class entry
+        result = resolve_rule(self._varies_rule(), "d")
+        assert result["statement"] == "Top-level statement."
+        assert result["force"] == "MUST"
+
+    def test_empty_class_entry_returns_all_top_level(self):
+        # class 'c' has an empty entry
+        result = resolve_rule(self._varies_rule(), "c")
+        assert result["statement"] == "Top-level statement."
+        assert result["force"] == "MUST"
+        assert result["timeframe_type"] == "days"
+
+    def test_top_level_field_absent_in_class_stays_absent(self):
+        rule = {
+            "name": "R",
+            "statement": "S.",
+            "varies_by_class": {"a": {"force": "MUST"}},
+        }
+        result = resolve_rule(rule, "a")
+        assert "timeframe_type" not in result
+
+    def test_applicable_flag_included_in_result(self):
+        rule = {
+            "name": "R", "statement": "S.",
+            "varies_by_class": {"a": {"applicable": False, "force": "MAY"}},
+        }
+        result = resolve_rule(rule, "a")
+        assert result.get("applicable") is False
+
+    def test_whole_field_replacement_not_merge(self):
+        rule = {
+            "name": "R",
+            "notes": ["Top note 1", "Top note 2"],
+            "varies_by_class": {"a": {"notes": ["Class A note"]}},
+        }
+        result = resolve_rule(rule, "a")
+        assert result["notes"] == ["Class A note"]
+
+    def test_no_varies_by_class_key_still_works(self):
+        rule = {"name": "R", "statement": "S."}
+        result = resolve_rule(rule, "a")
+        assert result == {"name": "R", "statement": "S."}
+
+
+# ── applicable_classes_for ────────────────────────────────────────────────────
+
+class TestApplicableClassesFor:
+    """Unit tests for applicable_classes_for()."""
+
+    def _vbc_rule(self, vbc: dict) -> dict:
+        return {"name": "R", "statement": "S.", "varies_by_class": vbc}
+
+    def test_explicit_true_includes_class(self):
+        rule = self._vbc_rule({"a": {"applicable": True, "statement": "A."}})
+        result = applicable_classes_for(rule, "20x", None, ["a", "b", "c"])
+        assert "a" in result
+
+    def test_explicit_false_excludes_class(self):
+        rule = self._vbc_rule({"b": {"applicable": False}})
+        result = applicable_classes_for(rule, "20x", None, ["a", "b", "c"])
+        assert "b" not in result
+
+    def test_explicit_flag_beats_subset_classes(self):
+        # applicable: false overrides subset_classes membership
+        rule = self._vbc_rule({"a": {"applicable": False}})
+        result = applicable_classes_for(rule, "20x", ["a", "b"], ["a", "b", "c"])
+        assert "a" not in result
+
+    def test_explicit_true_beats_absent_from_subset(self):
+        # applicable: true overrides non-membership in subset_classes
+        rule = self._vbc_rule({"c": {"applicable": True}})
+        result = applicable_classes_for(rule, "20x", ["a", "b"], ["a", "b", "c"])
+        assert "c" in result
+
+    def test_subset_includes_member(self):
+        rule = self._vbc_rule({"a": {"statement": "A."}, "b": {}})
+        result = applicable_classes_for(rule, "20x", ["a", "b"], ["a", "b", "c"])
+        assert "a" in result
+        assert "b" in result
+        assert "c" not in result
+
+    def test_subset_excludes_non_member(self):
+        rule = self._vbc_rule({})
+        result = applicable_classes_for(rule, "20x", ["a"], ["a", "b", "c"])
+        assert "b" not in result
+        assert "c" not in result
+
+    def test_no_guidance_includes_all(self):
+        rule = self._vbc_rule({})
+        result = applicable_classes_for(rule, "20x", None, ["a", "b", "c"])
+        assert result == ["a", "b", "c"]
+
+    def test_empty_all_classes_returns_empty(self):
+        rule = self._vbc_rule({"a": {"applicable": True}})
+        result = applicable_classes_for(rule, "20x", None, [])
+        assert result == []
+
+    def test_class_not_in_all_classes_ignored(self):
+        # 'd' is in varies_by_class but not in all_classes_for_path
+        rule = self._vbc_rule({"a": {"applicable": True}, "d": {"applicable": True}})
+        result = applicable_classes_for(rule, "20x", None, ["a", "b", "c"])
+        assert "d" not in result
+        assert "a" in result
+
+    def test_uppercase_all_classes_normalised(self):
+        rule = self._vbc_rule({"a": {"applicable": True}})
+        result = applicable_classes_for(rule, "20x", None, ["A", "B", "C"])
+        assert "a" in result
+
+    def test_uppercase_subset_normalised(self):
+        rule = self._vbc_rule({})
+        result = applicable_classes_for(rule, "20x", ["A", "B"], ["a", "b", "c"])
+        assert "a" in result
+        assert "b" in result
+        assert "c" not in result
+
+    def test_result_always_lower_case(self):
+        rule = self._vbc_rule({})
+        result = applicable_classes_for(rule, "20x", None, ["A", "B", "C"])
+        assert all(c == c.lower() for c in result)
+
+    def test_order_matches_all_classes_for_path(self):
+        rule = self._vbc_rule({})
+        result = applicable_classes_for(rule, "20x", None, ["c", "a", "b"])
+        assert result == ["c", "a", "b"]
+
+    def test_no_varies_by_class_all_included_no_subset(self):
+        rule = {"name": "R", "statement": "S."}
+        result = applicable_classes_for(rule, "20x", None, ["a", "b", "c"])
+        assert result == ["a", "b", "c"]
+
+    def test_no_varies_by_class_subset_respected(self):
+        rule = {"name": "R", "statement": "S."}
+        result = applicable_classes_for(rule, "20x", ["b"], ["a", "b", "c"])
+        assert result == ["b"]
+
+    def test_mixed_explicit_and_default(self):
+        # 'a' has applicable: false; 'b' has applicable: true; 'c' has no entry → default include
+        rule = self._vbc_rule({"a": {"applicable": False}, "b": {"applicable": True}})
+        result = applicable_classes_for(rule, "20x", None, ["a", "b", "c"])
+        assert "a" not in result
+        assert "b" in result
+        assert "c" in result
+

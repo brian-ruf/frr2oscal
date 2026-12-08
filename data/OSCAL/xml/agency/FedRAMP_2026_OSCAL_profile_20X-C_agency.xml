@@ -1,0 +1,53 @@
+<profile xmlns="http://csrc.nist.gov/ns/oscal/1.0" uuid="adc484f6-18a8-4cd0-b184-ef7e354999fa">
+  <metadata>
+    <title>FedRAMP 20X — Class C</title>
+    <published>2026-12-03T00:00:00Z</published>
+    <last-modified>2026-12-08T05:55:59Z</last-modified>
+    <version>CR26.v33</version>
+    <oscal-version>1.2.3</oscal-version>
+    <prop name="presentation-id" ns="http://cybercraft.app/ns/oscal" value="fedramp-cr26" />
+    <link href="https://raw.githubusercontent.com/FedRAMP/rules/main/fedramp-consolidated-rules.json" rel="canonical" />
+    <link href="https://www.fedramp.gov/2026/" rel="alternate" />
+    <remarks>
+      <p>Acquired 2026-12-08T05:46:38Z</p>
+    </remarks>
+  </metadata>
+  <import href="#b762d101-62ed-4226-aa85-bf416d6da8b6">
+    <include-controls>
+      <with-id>AGU-AGC-AIP</with-id>
+      <with-id>AGU-AGC-GRC</with-id>
+      <with-id>AGU-AGC-LIA</with-id>
+      <with-id>AGU-AGC-NAA</with-id>
+      <with-id>AGU-AGC-NAI</with-id>
+      <with-id>AGU-AGC-NAR</with-id>
+      <with-id>AGU-AGC-SIN</with-id>
+      <with-id>AGU-AGC-TPP</with-id>
+      <with-id>AGU-AGC-WKG</with-id>
+      <with-id>AGU-SPN-MRC</with-id>
+      <with-id>AGU-USE-ABU</with-id>
+      <with-id>AGU-USE-AFR</with-id>
+      <with-id>AGU-USE-CLA</with-id>
+      <with-id>AGU-USE-DSO</with-id>
+      <with-id>AGU-USE-NFC</with-id>
+      <with-id>AGU-USE-NPC</with-id>
+      <with-id>AGU-USE-RCF</with-id>
+      <with-id>AGU-USE-RIR</with-id>
+      <with-id>AGU-USE-ROR</with-id>
+      <with-id>AGU-USE-RSG</with-id>
+      <with-id>CCM-AGM-CSC</with-id>
+      <with-id>CCM-AGM-ROR</with-id>
+      <with-id>VER-AGM-MAP</with-id>
+      <with-id>VER-AGM-RVR</with-id>
+    </include-controls>
+  </import>
+  <merge>
+    <combine method="use-first" />
+    <as-is>true</as-is>
+  </merge>
+  <back-matter>
+    <resource uuid="b762d101-62ed-4226-aa85-bf416d6da8b6">
+      <title>FedRAMP Consolidated Rules OSCAL Catalog</title>
+      <rlink href="../FedRAMP_2026_OSCAL_catalog.xml" media-type="application/xml" />
+    </resource>
+  </back-matter>
+</profile>

@@ -1,0 +1,52 @@
+profile:
+  uuid: 3f452fbb-5cf6-47ee-88ba-58f53b60fe20
+  metadata:
+    title: "FedRAMP 20X \u2014 Class A"
+    published: '2026-12-03T00:00:00Z'
+    last-modified: '2026-12-08T05:56:03Z'
+    version: CR26.v33
+    oscal-version: 1.2.3
+    props:
+    - name: presentation-id
+      ns: http://cybercraft.app/ns/oscal
+      value: fedramp-cr26
+    links:
+    - href: https://raw.githubusercontent.com/FedRAMP/rules/main/fedramp-consolidated-rules.json
+      rel: canonical
+    - href: https://www.fedramp.gov/2026/
+      rel: alternate
+    remarks: Acquired 2026-12-08T05:46:38Z
+  imports:
+  - href: '#e6cf3c71-411b-4443-b955-0945cdd7395d'
+    include-controls:
+    - with-ids:
+      - AGU-AGC-AIP
+      - AGU-AGC-GRC
+      - AGU-AGC-LIA
+      - AGU-AGC-NAA
+      - AGU-AGC-NAI
+      - AGU-AGC-NAR
+      - AGU-AGC-SIN
+      - AGU-AGC-TPP
+      - AGU-AGC-WKG
+      - AGU-USE-ABU
+      - AGU-USE-AFR
+      - AGU-USE-CLA
+      - AGU-USE-DSO
+      - AGU-USE-NFC
+      - AGU-USE-NPC
+      - AGU-USE-RCF
+      - AGU-USE-RIR
+      - AGU-USE-ROR
+      - AGU-USE-RSG
+  merge:
+    combine:
+      method: use-first
+    as-is: true
+  back-matter:
+    resources:
+    - uuid: e6cf3c71-411b-4443-b955-0945cdd7395d
+      title: FedRAMP Consolidated Rules OSCAL Catalog
+      rlinks:
+      - href: ../FedRAMP_2026_OSCAL_catalog.yaml
+        media-type: application/yaml

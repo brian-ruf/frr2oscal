@@ -1,0 +1,45 @@
+<profile xmlns="http://csrc.nist.gov/ns/oscal/1.0" uuid="3a9b5623-30bf-4af9-b8db-bf461c7e12e2">
+  <metadata>
+    <title>FedRAMP 20X — Class A</title>
+    <published>2026-12-03T00:00:00Z</published>
+    <last-modified>2026-12-08T05:55:58Z</last-modified>
+    <version>CR26.v33</version>
+    <oscal-version>1.2.3</oscal-version>
+    <prop name="presentation-id" ns="http://cybercraft.app/ns/oscal" value="fedramp-cr26" />
+    <link href="https://raw.githubusercontent.com/FedRAMP/rules/main/fedramp-consolidated-rules.json" rel="canonical" />
+    <link href="https://www.fedramp.gov/2026/" rel="alternate" />
+    <remarks>
+      <p>Acquired 2026-12-08T05:46:38Z</p>
+    </remarks>
+  </metadata>
+  <import href="#539e4cd6-b693-4f67-82f2-df26326c42a8">
+    <include-controls>
+      <with-id>MKT-IAS-LRQ</with-id>
+      <with-id>MKT-IAS-OFR</with-id>
+      <with-id>MKT-IAS-WEB</with-id>
+      <with-id>REC-IAS-ACC</with-id>
+      <with-id>REC-IAS-ADA</with-id>
+      <with-id>REC-IAS-AFI</with-id>
+      <with-id>REC-IAS-ANR</with-id>
+      <with-id>REC-IAS-CAP</with-id>
+      <with-id>REC-IAS-CFI</with-id>
+      <with-id>REC-IAS-INV</with-id>
+      <with-id>REC-IAS-PSC</with-id>
+      <with-id>REC-IAS-PST</with-id>
+      <with-id>REC-IAS-RAR</with-id>
+      <with-id>REC-IAS-RAS</with-id>
+      <with-id>REC-IAS-RQU</with-id>
+      <with-id>REC-IAS-SEP</with-id>
+    </include-controls>
+  </import>
+  <merge>
+    <combine method="use-first" />
+    <as-is>true</as-is>
+  </merge>
+  <back-matter>
+    <resource uuid="539e4cd6-b693-4f67-82f2-df26326c42a8">
+      <title>FedRAMP Consolidated Rules OSCAL Catalog</title>
+      <rlink href="../FedRAMP_2026_OSCAL_catalog.xml" media-type="application/xml" />
+    </resource>
+  </back-matter>
+</profile>

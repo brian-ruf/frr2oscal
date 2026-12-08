@@ -1,0 +1,32 @@
+<profile xmlns="http://csrc.nist.gov/ns/oscal/1.0" uuid="2768f853-53ce-4633-94a7-8037b12dcf7a">
+  <metadata>
+    <title>FedRAMP 20X — Class B</title>
+    <published>2026-12-03T00:00:00Z</published>
+    <last-modified>2026-12-08T05:56:00Z</last-modified>
+    <version>CR26.v33</version>
+    <oscal-version>1.2.3</oscal-version>
+    <prop name="presentation-id" ns="http://cybercraft.app/ns/oscal" value="fedramp-cr26" />
+    <link href="https://raw.githubusercontent.com/FedRAMP/rules/main/fedramp-consolidated-rules.json" rel="canonical" />
+    <link href="https://www.fedramp.gov/2026/" rel="alternate" />
+    <remarks>
+      <p>Acquired 2026-12-08T05:46:38Z</p>
+    </remarks>
+  </metadata>
+  <import href="#9ce6df71-9401-4175-b085-4760d81dc4d0">
+    <include-controls>
+      <with-id>MKT-CAS-LRQ</with-id>
+      <with-id>MKT-CAS-RFR</with-id>
+      <with-id>MKT-CAS-WEB</with-id>
+    </include-controls>
+  </import>
+  <merge>
+    <combine method="use-first" />
+    <as-is>true</as-is>
+  </merge>
+  <back-matter>
+    <resource uuid="9ce6df71-9401-4175-b085-4760d81dc4d0">
+      <title>FedRAMP Consolidated Rules OSCAL Catalog</title>
+      <rlink href="../FedRAMP_2026_OSCAL_catalog.xml" media-type="application/xml" />
+    </resource>
+  </back-matter>
+</profile>

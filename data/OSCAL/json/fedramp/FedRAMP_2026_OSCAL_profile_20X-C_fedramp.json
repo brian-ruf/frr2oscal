@@ -1,0 +1,77 @@
+{
+  "profile": {
+    "uuid": "e3b5e8c6-0f00-431a-82ae-0e733202f104",
+    "metadata": {
+      "title": "FedRAMP 20X \u2014 Class C",
+      "published": "2026-12-03T00:00:00Z",
+      "last-modified": "2026-12-08T05:55:56Z",
+      "version": "CR26.v33",
+      "oscal-version": "1.2.3",
+      "props": [
+        {
+          "name": "presentation-id",
+          "ns": "http://cybercraft.app/ns/oscal",
+          "value": "fedramp-cr26"
+        }
+      ],
+      "links": [
+        {
+          "href": "https://raw.githubusercontent.com/FedRAMP/rules/main/fedramp-consolidated-rules.json",
+          "rel": "canonical"
+        },
+        {
+          "href": "https://www.fedramp.gov/2026/",
+          "rel": "alternate"
+        }
+      ],
+      "remarks": "Acquired 2026-12-08T05:46:38Z"
+    },
+    "imports": [
+      {
+        "href": "#baa83d32-ef0b-4842-be7d-84ac4225109c",
+        "include-controls": [
+          {
+            "with-ids": [
+              "AFC-FRP-CDS",
+              "AFC-FRP-COR",
+              "AFC-FRP-ERT",
+              "AFC-FRP-PNT",
+              "AFC-FRP-RPM",
+              "AFC-FRP-RQA",
+              "AFC-FRP-UFS",
+              "AFC-FRP-VRE",
+              "IEC-FRP-ORV",
+              "MKT-FRP-SOF",
+              "REC-FRP-DRD",
+              "REC-FRP-FOC",
+              "REC-FRP-RAO",
+              "SCN-FRP-CAP",
+              "VER-FRP-ADV",
+              "VER-FRP-ARP"
+            ]
+          }
+        ]
+      }
+    ],
+    "merge": {
+      "combine": {
+        "method": "use-first"
+      },
+      "as-is": true
+    },
+    "back-matter": {
+      "resources": [
+        {
+          "uuid": "baa83d32-ef0b-4842-be7d-84ac4225109c",
+          "title": "FedRAMP Consolidated Rules OSCAL Catalog",
+          "rlinks": [
+            {
+              "href": "../FedRAMP_2026_OSCAL_catalog.json",
+              "media-type": "application/json"
+            }
+          ]
+        }
+      ]
+    }
+  }
+}

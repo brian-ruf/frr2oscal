@@ -1,0 +1,42 @@
+<profile xmlns="http://csrc.nist.gov/ns/oscal/1.0" uuid="cdc8eb49-8e27-4fdc-87ca-d6d7e6bd6f45">
+  <metadata>
+    <title>FedRAMP 20X — Class A</title>
+    <published>2026-12-03T00:00:00Z</published>
+    <last-modified>2026-12-08T05:55:59Z</last-modified>
+    <version>CR26.v33</version>
+    <oscal-version>1.2.3</oscal-version>
+    <prop name="presentation-id" ns="http://cybercraft.app/ns/oscal" value="fedramp-cr26" />
+    <link href="https://raw.githubusercontent.com/FedRAMP/rules/main/fedramp-consolidated-rules.json" rel="canonical" />
+    <link href="https://www.fedramp.gov/2026/" rel="alternate" />
+    <remarks>
+      <p>Acquired 2026-12-08T05:46:38Z</p>
+    </remarks>
+  </metadata>
+  <import href="#de44051b-893e-4c3d-9561-736403c6041d">
+    <include-controls>
+      <with-id>AFC-FRP-CDS</with-id>
+      <with-id>AFC-FRP-COR</with-id>
+      <with-id>AFC-FRP-ERT</with-id>
+      <with-id>AFC-FRP-PNT</with-id>
+      <with-id>AFC-FRP-RPM</with-id>
+      <with-id>AFC-FRP-RQA</with-id>
+      <with-id>AFC-FRP-UFS</with-id>
+      <with-id>AFC-FRP-VRE</with-id>
+      <with-id>IEC-FRP-ORV</with-id>
+      <with-id>MKT-FRP-SOF</with-id>
+      <with-id>REC-FRP-DRD</with-id>
+      <with-id>REC-FRP-FOC</with-id>
+      <with-id>REC-FRP-RAO</with-id>
+    </include-controls>
+  </import>
+  <merge>
+    <combine method="use-first" />
+    <as-is>true</as-is>
+  </merge>
+  <back-matter>
+    <resource uuid="de44051b-893e-4c3d-9561-736403c6041d">
+      <title>FedRAMP Consolidated Rules OSCAL Catalog</title>
+      <rlink href="../FedRAMP_2026_OSCAL_catalog.xml" media-type="application/xml" />
+    </resource>
+  </back-matter>
+</profile>

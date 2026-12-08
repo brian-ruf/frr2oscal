@@ -1,0 +1,46 @@
+profile:
+  uuid: 79df6038-0c69-4a03-a5ef-e457d22827fe
+  metadata:
+    title: "FedRAMP 20X \u2014 Class A"
+    published: '2026-12-03T00:00:00Z'
+    last-modified: '2026-12-08T05:56:04Z'
+    version: CR26.v33
+    oscal-version: 1.2.3
+    props:
+    - name: presentation-id
+      ns: http://cybercraft.app/ns/oscal
+      value: fedramp-cr26
+    links:
+    - href: https://raw.githubusercontent.com/FedRAMP/rules/main/fedramp-consolidated-rules.json
+      rel: canonical
+    - href: https://www.fedramp.gov/2026/
+      rel: alternate
+    remarks: Acquired 2026-12-08T05:46:38Z
+  imports:
+  - href: '#c924e2ef-0aa9-41e8-b8cb-d0604f3377f9'
+    include-controls:
+    - with-ids:
+      - AFC-FRP-CDS
+      - AFC-FRP-COR
+      - AFC-FRP-ERT
+      - AFC-FRP-PNT
+      - AFC-FRP-RPM
+      - AFC-FRP-RQA
+      - AFC-FRP-UFS
+      - AFC-FRP-VRE
+      - IEC-FRP-ORV
+      - MKT-FRP-SOF
+      - REC-FRP-DRD
+      - REC-FRP-FOC
+      - REC-FRP-RAO
+  merge:
+    combine:
+      method: use-first
+    as-is: true
+  back-matter:
+    resources:
+    - uuid: c924e2ef-0aa9-41e8-b8cb-d0604f3377f9
+      title: FedRAMP Consolidated Rules OSCAL Catalog
+      rlinks:
+      - href: ../FedRAMP_2026_OSCAL_catalog.yaml
+        media-type: application/yaml
