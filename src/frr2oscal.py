@@ -131,14 +131,19 @@ _HANDLED_RULE_KEYS = frozenset({
     "corrective_actions", "examples", "schema", "following_information", "updated",
     "following_information_bullets", "reference", "reference_url",
     "effective_date", "timeframe_type", "timeframe_num",
+    "timeframe_num_min", "timeframe_num_max",
+    "notification", "terms",
     "controls",
 })
 _HANDLED_VARIES_RULE_KEYS = frozenset({
     "name", "related", "affects", "varies_by_class",
     "note", "notes",
+    "statement", "force", "artifacts", "danger",
     "corrective_actions", "examples", "schema", "following_information", "updated",
     "following_information_bullets", "reference", "reference_url",
     "effective_date", "timeframe_type", "timeframe_num",
+    "timeframe_num_min", "timeframe_num_max",
+    "notification", "terms",
     "controls",
 })
 _HANDLED_CLASS_KEYS = frozenset({
@@ -147,6 +152,9 @@ _HANDLED_CLASS_KEYS = frozenset({
     "rev5_controls_list",
     "following_information_bullets",
     "effective_date", "timeframe_type", "timeframe_num",
+    "timeframe_num_min", "timeframe_num_max",
+    "pain_timeframes",
+    "applicable",
 })
 
 _VERBOSE: bool = True
@@ -160,6 +168,13 @@ _STATS: dict = {"groups": 0, "controls": 0}
 _PROFILE_FRR: dict = {}
 _PROFILE_NIST: dict = {}
 _CTRL_AFFECTS: dict = {}
+
+# Class-specific alter data accumulated during catalog build; consumed by
+# build_profiles() to emit alter.removes / alter.adds per class profile.
+# _CLASS_ALTERS:    control_id → {class_key → class_data dict}
+# _PROFILE_CLASSES: profile_classes dict from info.meta.profiles
+_CLASS_ALTERS: dict = {}
+_PROFILE_CLASSES: dict = {}
 
 
 # =============================================================================
@@ -494,7 +509,8 @@ def _extension_props(rule: dict) -> list:
     """Return FedRAMP-namespace props for extension fields in a rule or class-variant dict.
 
     Handles: effective_date (serialised as JSON when it is an object),
-    timeframe_type (string), timeframe_num (number converted to string).
+    timeframe_type (string), timeframe_num / timeframe_num_min / timeframe_num_max
+    (numbers converted to string).
     Only fields present and non-None in rule are included.
 
     Args:
@@ -504,7 +520,10 @@ def _extension_props(rule: dict) -> list:
         list: List of OSCAL prop dicts in the FedRAMP namespace (may be empty).
     """
     result = []
-    for key in ("effective_date", "timeframe_type", "timeframe_num"):
+    for key in (
+        "effective_date", "timeframe_type",
+        "timeframe_num", "timeframe_num_min", "timeframe_num_max",
+    ):
         val = rule.get(key)
         if val is not None:
             str_val = json.dumps(val, ensure_ascii=False) if isinstance(val, dict) else str(val)
@@ -629,6 +648,37 @@ def _add_extra_parts(catalog: Catalog, ctrl_id: str, rule: dict) -> None:
             )
 
 
+def _add_notification_parts(catalog: Catalog, ctrl_id: str, rule: dict) -> None:
+    """Add notification parts to a control for each entry in the rule's notification list.
+
+    Each notification entry becomes an FRR-namespaced 'notification' part with
+    the channel name as prose, party and method as FRR-namespace props, and the
+    target URL/email as a link with rel='notification'. An optional 'note' field
+    is appended to the part's prose.
+
+    Args:
+        catalog (Catalog, required): The OSCAL catalog being built.
+        ctrl_id (str, required): ID of the control to add notification parts to.
+        rule (dict, required): Rule dict from the FRR JSON source.
+    """
+    for notif in (rule.get("notification") or []):
+        name = notif.get("name", "")
+        note = notif.get("note", "")
+        prose = f"{name}\n\n{note}".strip() if note else name
+        props = []
+        if notif.get("party"):
+            props.append({"name": "party", "value": notif["party"], "ns": FRR_NS})
+        if notif.get("method"):
+            props.append({"name": "method", "value": notif["method"], "ns": FRR_NS})
+        links = []
+        if notif.get("target"):
+            links.append({"rel": "notification", "href": notif["target"]})
+        catalog.add_part(
+            ctrl_id, "notification", ns=FRR_NS, prose=prose,
+            props=props, links=links,
+        )
+
+
 # =============================================================================
 # Profile tracking helpers
 # =============================================================================
@@ -640,10 +690,11 @@ def _reset_profile_tracking() -> None:
     _CTRL_AFFECTS dicts so that repeated calls to build_catalog() start from a
     clean state.
     """
-    global _PROFILE_FRR, _PROFILE_NIST, _CTRL_AFFECTS
+    global _PROFILE_FRR, _PROFILE_NIST, _CTRL_AFFECTS, _CLASS_ALTERS
     _PROFILE_FRR = {name: set() for name in PROFILE_NAMES}
     _PROFILE_NIST = {"Rev5-B": set(), "Rev5-C": set(), "Rev5-D": set()}
     _CTRL_AFFECTS = {}
+    _CLASS_ALTERS = {}
 
 
 def _rev5_ctrl_to_oscal(ctrl_id: str) -> str:
@@ -827,6 +878,118 @@ def _add_nist_to_profiles(ctrl_id: str, path: str, class_key: str = None) -> Non
             _PROFILE_NIST[profile_key].add(oscal_id)
 
 
+def _classes_for_path(path: str) -> list:
+    """Return active class keys for a given path, sourced from _PROFILE_CLASSES.
+
+    For '20x' returns the classes listed in info.meta.profiles['20x'].
+    For 'rev5' returns the classes listed in info.meta.profiles['rev5'].
+    For 'all' returns the union, in order (20x first then rev5), deduped.
+
+    Args:
+        path (str, required): Data scope: 'all', '20x', or 'rev5'.
+
+    Returns:
+        list: Lowercase class letter strings (e.g. ['a', 'b', 'c', 'd']).
+    """
+    if path == "20x":
+        return [c.lower() for c in (_PROFILE_CLASSES.get("20x") or [])]
+    if path == "rev5":
+        return [c.lower() for c in (_PROFILE_CLASSES.get("rev5") or [])]
+    seen: set = set()
+    result: list = []
+    for c in (
+        [c.lower() for c in (_PROFILE_CLASSES.get("20x") or [])]
+        + [c.lower() for c in (_PROFILE_CLASSES.get("rev5") or [])]
+    ):
+        if c not in seen:
+            seen.add(c)
+            result.append(c)
+    return result
+
+
+# =============================================================================
+# Resolver helpers
+# =============================================================================
+
+def resolve_rule(rule: dict, cls: str) -> dict:
+    """Return the effective rule dict for a specific class.
+
+    Starts from a copy of *rule* (excluding the ``varies_by_class`` key),
+    then applies a whole-field overlay from ``varies_by_class.get(cls, {})``.
+    Each field present in the class entry completely replaces the top-level
+    value; absent fields inherit from the top level.
+
+    For rules without a ``varies_by_class`` key the rule is returned as-is
+    (minus any ``varies_by_class`` key, though none is present).
+
+    Args:
+        rule (dict, required): Full rule dict from the FRR JSON source.
+        cls (str, required): Class key to resolve for (e.g. ``"a"``, ``"b"``).
+
+    Returns:
+        dict: Effective rule dict for the given class.
+    """
+    base = {k: v for k, v in rule.items() if k != "varies_by_class"}
+    override = (rule.get("varies_by_class") or {}).get(cls, {})
+    base.update(override)
+    return base
+
+
+def applicable_classes_for(
+    rule: dict,
+    path: str,
+    subset_classes: list | None,
+    all_classes_for_path: list,
+) -> list:
+    """Return the list of class keys for which a varies_by_class rule applies.
+
+    Applicability is determined per class using the following priority:
+
+    1. **Explicit flag**: if ``varies_by_class[cls]`` contains an ``applicable``
+       key, its boolean value is used directly.
+    2. **Subset restriction**: if *subset_classes* is a non-empty list, only
+       classes present in that list are included.
+    3. **Default**: if neither source provides guidance, the class is included.
+
+    Only classes present in *all_classes_for_path* are considered; classes
+    not in that list are silently ignored even if they appear in
+    ``varies_by_class``.
+
+    Args:
+        rule (dict, required): Full rule dict (may contain ``varies_by_class``).
+        path (str, required): Data scope: ``"all"``, ``"20x"``, or ``"rev5"``.
+            Informational only; not used in the calculation.
+        subset_classes (list | None, required): Class restriction from
+            ``info.subsets[key].applicability.classes`` (e.g. ``["B", "C"]``).
+            Pass ``None`` or an empty list when there is no subset restriction.
+        all_classes_for_path (list, required): All class keys that have profiles
+            for this path (e.g. ``["a", "b", "c"]`` for 20x).  Comparison is
+            case-insensitive; elements are returned in lower case.
+
+    Returns:
+        list: Applicable class keys in lower case, in the same order as
+        *all_classes_for_path*.
+    """
+    vbc = rule.get("varies_by_class") or {}
+    subset_set = {c.lower() for c in (subset_classes or [])}
+
+    result = []
+    for cls in (all_classes_for_path or []):
+        cls_lower = cls.lower()
+        class_data = vbc.get(cls_lower, {})
+
+        if "applicable" in class_data:
+            if class_data["applicable"]:
+                result.append(cls_lower)
+        elif subset_set:
+            if cls_lower in subset_set:
+                result.append(cls_lower)
+        else:
+            result.append(cls_lower)
+
+    return result
+
+
 # =============================================================================
 # CTL modify helpers (set-parameters and alter-adds for Rev5 profiles)
 # =============================================================================
@@ -879,8 +1042,15 @@ def _apply_ctl_to_profiles(
 
     Non-varies controls write set-parameters and guidance alters to the tailoring
     profile. varies_by_class controls write to the matching Rev5 class profile
-    (Rev5-B, Rev5-C, or Rev5-D). Returns a sorted list of all parameterId values
-    encountered for external validation.
+    (Rev5-B, Rev5-C, or Rev5-D).
+
+    assess_yearly_by_class (dict of cls→bool) is always written to the tailoring
+    profile as an assess_yearly prop with a class attribute indicating the Rev5
+    class letter (e.g. 'rev5-b'). classData.force (string enum) is written to
+    the matching Rev5 class profile as a force prop in the FRR namespace.
+
+    Returns a sorted list of all parameterId values encountered for external
+    validation.
 
     Args:
         data (dict, required): The full parsed FedRAMP consolidated-rules JSON.
@@ -900,6 +1070,19 @@ def _apply_ctl_to_profiles(
                 continue
             oscal_id = _ctl_id_to_oscal(ctl_id)
             vbc = ctrl_data.get("varies_by_class")
+
+            # assess_yearly_by_class: per-class bool → prop in tailoring profile
+            for cls, val in (ctrl_data.get("assess_yearly_by_class") or {}).items():
+                tailoring.add_alter_adds(
+                    oscal_id,
+                    props=[{
+                        "name": "assess_yearly",
+                        "ns": FRR_NS,
+                        "value": "true" if val else "false",
+                        "class": f"rev5-{cls.lower()}",
+                    }],
+                )
+
             if vbc:
                 for class_key, class_data in vbc.items():
                     target = rev5_class.get(f"Rev5-{class_key.upper()}")
@@ -911,6 +1094,13 @@ def _apply_ctl_to_profiles(
                             param_ids.add(pid)
                     _apply_ctl_params(target, oscal_id, class_data)
                     _apply_ctl_guidance(target, oscal_id, class_data)
+                    # classData.force → prop in Rev5 class profile
+                    force_val = class_data.get("force")
+                    if force_val:
+                        target.add_alter_adds(
+                            oscal_id,
+                            props=[{"name": "force", "value": force_val, "ns": FRR_NS}],
+                        )
             else:
                 for param in (ctrl_data.get("parameters") or []):
                     pid = (param.get("parameterId") or "").strip()
@@ -1091,28 +1281,34 @@ def _build_frr_simple_control(
 
     _add_artifact_parts(catalog, ctrl_id, rule.get("artifacts") or {})
     _add_extra_parts(catalog, ctrl_id, rule)
+    _add_notification_parts(catalog, ctrl_id, rule)
 
     _track_unhandled(rule, _HANDLED_RULE_KEYS)
 
 
 def _build_frr_varies_control(
-    catalog: Catalog, parent_id: str, rule_id: str, rule: dict, path: str = "all"
+    catalog: "Catalog", parent_id: str, rule_id: str, rule: dict,
+    path: str = "all", subset_classes: "list | None" = None,
 ) -> None:
-    """Create a parent control for a varies_by_class rule with class-variant child controls.
+    """Create a single catalog control for a varies_by_class FRR rule.
 
-    The parent control carries 'Varies by Class' as its statement prose. Each
-    class variant is created as a nested child control via catalog.create_control()
-    with parent_id=rule_id, so all mutations persist in the catalog's internal state.
-    Each successfully created class-variant child is registered in the appropriate
-    profiles via _add_frr_to_profiles. Child controls inherit ``affects`` props
-    from the parent rule.
+    The catalog control carries the top-level content (statement, force, etc.).
+    Class-specific differences are deferred to profile alters, recorded in
+    _CLASS_ALTERS for consumption by build_profiles().
+
+    Per-class applicability is determined via applicable_classes_for():
+    explicit 'applicable' flags in varies_by_class take priority, followed by
+    subset_classes restriction, then default-include.
 
     Args:
         catalog (Catalog, required): The OSCAL catalog being built.
         parent_id (str, required): ID of the parent subset group.
-        rule_id (str, required): Identifier used as the parent control's id and label.
+        rule_id (str, required): Identifier used as the control's id and label.
         rule (dict, required): Rule dict containing a 'varies_by_class' mapping.
         path (str, optional): Data scope ('all', '20x', or 'rev5'). Defaults to 'all'.
+        subset_classes (list | None, optional): Subset-level class restriction from
+            info.subsets[key].applicability.classes, passed to applicable_classes_for().
+            Defaults to None.
     """
     links = [
         {"rel": "related", "href": f"#{rid}"}
@@ -1120,29 +1316,38 @@ def _build_frr_varies_control(
     ]
     links.extend(_reference_link(rule))
     links.extend(_nist_control_links(rule))
+
     props = [{"name": "path", "value": path, "ns": FRR_NS}]
     for affect in (rule.get("affects") or []):
         props.append({"name": "affects", "value": affect, "ns": FRR_NS})
     props.extend(_updated_props(rule))
     props.extend(_extension_props(rule))
+    if rule.get("force"):
+        props.append({"name": "force", "value": rule["force"], "ns": FRR_NS})
 
-    parent_ctrl = catalog.create_control(
+    statement = rule.get("statement", "")
+    notes = _notes_text(rule)
+    danger = rule.get("danger", "")
+
+    ctrl = catalog.create_control(
         parent_id=parent_id,
         id=rule_id,
         title=rule.get("name", rule_id),
         label=rule_id,
-        statements=["Varies by Class"],
-        links=links,
+        statements=[statement] if statement else [],
         props=props,
+        links=links,
     )
-    if parent_ctrl is None:
+    if ctrl is None:
         return
 
     _STATS["controls"] += 1
     _emit_dot()
     _CTRL_AFFECTS[rule_id] = list(rule.get("affects") or [])
 
-    notes = _notes_text(rule)
+    if danger:
+        catalog.add_part(rule_id, "guidance", title="Danger", prose=danger)
+
     if notes:
         catalog.add_part(rule_id, "guidance", title="Notes", prose=notes)
 
@@ -1154,59 +1359,23 @@ def _build_frr_varies_control(
     if fib:
         _add_following_information_bullets(catalog, rule_id, fib)
 
+    _add_artifact_parts(catalog, rule_id, rule.get("artifacts") or {})
     _add_extra_parts(catalog, rule_id, rule)
+    _add_notification_parts(catalog, rule_id, rule)
 
-    for class_key, class_data in rule["varies_by_class"].items():
-        child_id = f"{rule_id}-{class_key}"
-        class_label = f"Class {class_key.upper()}"
+    applicable = applicable_classes_for(
+        rule, path, subset_classes, _classes_for_path(path)
+    )
+    _add_frr_to_profiles(rule_id, path, applicable_classes=applicable)
 
-        child_props = [{"name": "path", "value": path, "ns": FRR_NS}]
-        if class_data.get("force"):
-            child_props.append({"name": "force", "value": class_data["force"], "ns": FRR_NS})
-        for affect in (rule.get("affects") or []):
-            child_props.append({"name": "affects", "value": affect, "ns": FRR_NS})
-        child_props.extend(_extension_props(class_data))
-        child_links = [
-            {"rel": "related", "href": f"#{rid}"}
-            for rid in (class_data.get("related") or [])
-        ]
-
-        child_ctrl = catalog.create_control(
-            parent_id=rule_id,
-            id=child_id,
-            title=class_label,
-            label=class_label,
-            statements=[class_data["statement"]] if class_data.get("statement") else [],
-            props=child_props,
-            links=child_links,
-        )
-        if child_ctrl is None:
-            continue
-
-        _STATS["controls"] += 1
-        _emit_dot()
-        _CTRL_AFFECTS[child_id] = list(rule.get("affects") or [])
-        _add_frr_to_profiles(child_id, path, class_key)
-
-        child_notes = _notes_text(class_data)
-        if child_notes:
-            catalog.add_part(child_id, "guidance", title="Notes", prose=child_notes)
-
-        child_fi = class_data.get("following_information")
-        if child_fi:
-            _add_following_information(catalog, child_id, child_fi)
-
-        child_fib = class_data.get("following_information_bullets")
-        if child_fib:
-            _add_following_information_bullets(catalog, child_id, child_fib)
-
-        _add_artifact_parts(catalog, child_id, class_data.get("artifacts") or {})
-        _add_extra_parts(catalog, child_id, class_data)
-
+    for cls in applicable:
+        class_data = (rule.get("varies_by_class") or {}).get(cls, {})
         for fam_ids in (class_data.get("rev5_controls_list") or {}).values():
             for raw_id in fam_ids:
-                _add_nist_to_profiles(raw_id, path, class_key)
-
+                _add_nist_to_profiles(raw_id, path, cls)
+        content = {k: v for k, v in class_data.items() if k not in ("applicable", "rev5_controls_list")}
+        if content:
+            _CLASS_ALTERS.setdefault(rule_id, {})[cls] = content
         _track_unhandled(class_data, _HANDLED_CLASS_KEYS)
 
     _track_unhandled(rule, _HANDLED_VARIES_RULE_KEYS)
@@ -1232,12 +1401,15 @@ def _build_frr_control(
         rule (dict, required): Rule data dict from the FRR JSON source.
         path (str, optional): Data scope ('all', '20x', or 'rev5'). Defaults to 'all'.
         applicable_classes (list, optional): Subset-level class restriction from
-            info.subsets[key].applicability.classes.  Passed through to
-            _build_frr_simple_control; ignored for varies_by_class rules.
-            Defaults to None (no restriction).
+            info.subsets[key].applicability.classes.  Passed through to both
+            _build_frr_varies_control (as subset_classes) and
+            _build_frr_simple_control. Defaults to None (no restriction).
     """
     if rule.get("varies_by_class"):
-        _build_frr_varies_control(catalog, parent_id, rule_id, rule, path=path)
+        _build_frr_varies_control(
+            catalog, parent_id, rule_id, rule, path=path,
+            subset_classes=applicable_classes,
+        )
     else:
         _build_frr_simple_control(
             catalog, parent_id, rule_id, rule, path=path,
@@ -1784,15 +1956,17 @@ def _build_frr(catalog: Catalog, data: dict) -> None:
 # =============================================================================
 
 def _build_ksi_indicator(
-    catalog: Catalog, parent_id: str, ind_id: str, ind_data: dict
+    catalog: "Catalog", parent_id: str, ind_id: str, ind_data: dict
 ) -> None:
     """Create an OSCAL control for a single KSI indicator.
 
-    Simple indicators become a single control added to all four 20X profiles.
-    Indicators with varies_by_class become a parent control (added to all four
-    20X profiles) whose class-variant children are added only to the matching
-    20X profile (e.g. class 'b' → 20X-B). All KSI controls and their
-    class-variant children carry an ``affects: Providers`` prop.
+    Both simple and varies_by_class indicators produce a SINGLE catalog control
+    added to all active 20X profiles.  For varies_by_class indicators, class-
+    specific content is recorded in _CLASS_ALTERS for emission as profile alters
+    by build_profiles().  All KSI controls carry an ``affects: Providers`` prop.
+
+    If the indicator has a top-level ``force`` value it is included in the
+    catalog control props; class-specific force overrides are deferred to alters.
 
     Args:
         catalog (Catalog, required): The OSCAL catalog being built.
@@ -1804,61 +1978,40 @@ def _build_ksi_indicator(
     statement = ind_data.get("statement", "")
     props = _updated_props(ind_data)
     props.append({"name": "affects", "value": "Providers", "ns": FRR_NS})
+    top_force = ind_data.get("force")
+    if top_force:
+        props.append({"name": "force", "value": top_force, "ns": FRR_NS})
     vbc = ind_data.get("varies_by_class")
 
+    ctrl = catalog.create_control(
+        parent_id=parent_id,
+        id=ind_id,
+        title=name,
+        label=ind_id,
+        statements=[statement] if statement else [],
+        props=props,
+    )
+    if ctrl is None:
+        return
+
+    _STATS["controls"] += 1
+    _emit_dot()
+    _CTRL_AFFECTS[ind_id] = ["Providers"]
+    _add_frr_to_profiles(ind_id, "20x")
+
     if vbc:
-        parent_ctrl = catalog.create_control(
-            parent_id=parent_id,
-            id=ind_id,
-            title=name,
-            label=ind_id,
-            statements=["Varies by Class"],
-            props=props,
-        )
-        if parent_ctrl is None:
-            return
-
-        _STATS["controls"] += 1
-        _emit_dot()
-        _CTRL_AFFECTS[ind_id] = ["Providers"]
-        _add_frr_to_profiles(ind_id, "20x")
-
-        for class_key, class_data in vbc.items():
-            child_id = f"{ind_id}-{class_key}"
-            class_label = f"Class {class_key.upper()}"
-            child_stmt = class_data.get("statement", "")
-
-            child_ctrl = catalog.create_control(
-                parent_id=ind_id,
-                id=child_id,
-                title=class_label,
-                label=class_label,
-                statements=[child_stmt] if child_stmt else [],
-                props=[{"name": "affects", "value": "Providers", "ns": FRR_NS}],
-            )
-            if child_ctrl is None:
-                continue
-
-            _STATS["controls"] += 1
-            _emit_dot()
-            _CTRL_AFFECTS[child_id] = ["Providers"]
-            _add_frr_to_profiles(child_id, "20x", class_key)
-    else:
-        ctrl = catalog.create_control(
-            parent_id=parent_id,
-            id=ind_id,
-            title=name,
-            label=ind_id,
-            statements=[statement] if statement else [],
-            props=props,
-        )
-        if ctrl is None:
-            return
-
-        _STATS["controls"] += 1
-        _emit_dot()
-        _CTRL_AFFECTS[ind_id] = ["Providers"]
-        _add_frr_to_profiles(ind_id, "20x")
+        all_20x = _classes_for_path("20x")
+        for cls in all_20x:
+            class_data = vbc.get(cls, {})
+            if not class_data and not statement:
+                print(
+                    f"WARNING: KSI {ind_id} has no content for class '{cls}' "
+                    f"and no top-level statement",
+                    file=sys.stderr,
+                )
+            content = {k: v for k, v in class_data.items() if k not in ("applicable", "rev5_controls_list")}
+            if content:
+                _CLASS_ALTERS.setdefault(ind_id, {})[cls] = content
 
 
 def _build_ksi(catalog: Catalog, data: dict) -> None:
@@ -1911,6 +2064,72 @@ def _build_ksi(catalog: Catalog, data: dict) -> None:
 
 
 # =============================================================================
+# Metadata extraction
+# =============================================================================
+
+def load_info(data: dict) -> dict:
+    """Validate and extract metadata from the top-level info block.
+
+    Requires ``info.version`` and ``info.meta`` to be present. Derives a
+    ``release_label`` from ``info.meta.baseline`` and ``info.version``, and
+    exposes the per-path class lists from ``info.meta.profiles``.
+
+    Raises ValueError if any required field is absent or empty.
+
+    Args:
+        data (dict, required): The full parsed FedRAMP consolidated-rules JSON.
+
+    Returns:
+        dict: Extracted and derived metadata with keys:
+
+            version (str): Raw version string from info.version.
+
+            baseline (str): From info.meta.baseline (e.g. "CR26").
+
+            release_label (str): Derived as meta.baseline + ".v" + version
+                (e.g. "CR26.v33").
+
+            profile_classes (dict): Per-path class lists from info.meta.profiles
+                (e.g. ``{"20x": ["a", "b", "c"], "rev5": ["b", "c", "d"]}``).
+
+            title (str): From info.title; defaults to "FedRAMP Consolidated Rules".
+
+            description (str): From info.description; defaults to "".
+
+            last_updated (str): From info.last_updated; defaults to "".
+    """
+    info = data.get("info", {})
+
+    version = info.get("version")
+    if not version:
+        raise ValueError("info.version is required but absent or empty")
+
+    meta = info.get("meta")
+    if meta is None:
+        raise ValueError(
+            "info.meta is required but absent; ensure the data is schema version 33 or later"
+        )
+
+    baseline = meta.get("baseline")
+    if not baseline:
+        raise ValueError("info.meta.baseline is required but absent or empty")
+
+    profiles = meta.get("profiles")
+    if profiles is None:
+        raise ValueError("info.meta.profiles is required but absent")
+
+    return {
+        "version":         version,
+        "baseline":        baseline,
+        "release_label":   f"{baseline}.v{version}",
+        "profile_classes": profiles,
+        "title":           info.get("title", "FedRAMP Consolidated Rules"),
+        "description":     info.get("description", ""),
+        "last_updated":    info.get("last_updated", ""),
+    }
+
+
+# =============================================================================
 # Catalog builder
 # =============================================================================
 
@@ -1921,6 +2140,9 @@ def build_catalog(data: dict, details: dict | None = None) -> Catalog:
     (all scopes) and KSI indicators. NIST SP 800-53 Rev 5 control IDs for the
     Rev5 profiles are registered inline during FRR build whenever a class-variant
     rule contains a rev5_controls_list field. Returns the completed catalog.
+
+    Calls :func:`load_info` to extract and validate ``info.meta``; raises
+    ``ValueError`` if the data does not meet schema version 33 requirements.
 
     Args:
         data (dict, required): The full parsed FedRAMP consolidated-rules JSON.
@@ -1934,15 +2156,16 @@ def build_catalog(data: dict, details: dict | None = None) -> Catalog:
     """
     details = details or {}
 
-    global _STATS
+    global _STATS, _PROFILE_CLASSES
     _STATS = {"groups": 0, "controls": 0}
     _reset_profile_tracking()
 
-    info = data.get("info", {})
-    title        = info.get("title", "FedRAMP Consolidated Rules")
-    version      = info.get("version", "")
-    description  = info.get("description", "")
-    published    = _date_to_datetime(info.get("last_updated", ""))
+    info_meta    = load_info(data)
+    _PROFILE_CLASSES = info_meta["profile_classes"]
+    title        = info_meta["title"]
+    version      = info_meta["release_label"]
+    description  = info_meta["description"]
+    published    = _date_to_datetime(info_meta["last_updated"])
     now          = datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
 
     provenance_lines = []
@@ -1966,7 +2189,8 @@ def build_catalog(data: dict, details: dict | None = None) -> Catalog:
     })
     catalog.append_child("metadata/links", {"href": SOURCE_URL, "rel": "canonical"})
     catalog.append_child("metadata/links", {"href": ALTERNATE_URL, "rel": "alternate"})
-    catalog.append_child("metadata/props", {"name": "presentation-id", "ns": CYBERCRAFT_NAMESPACE, "value": "fedramp-cr26"})
+    presentation_id = f"fedramp-{info_meta['baseline'].lower()}"
+    catalog.append_child("metadata/props", {"name": "presentation-id", "ns": CYBERCRAFT_NAMESPACE, "value": presentation_id})
     _add_catalog_contacts(catalog)
 
     catalog.append_resource(
@@ -1982,6 +2206,189 @@ def build_catalog(data: dict, details: dict | None = None) -> Catalog:
     _build_ksi(catalog, data)
 
     return catalog
+
+
+# =============================================================================
+# Profile alter helpers
+# =============================================================================
+
+def _apply_class_alters(
+    profile: "Profile", ctrl_id: str, class_key: str, class_data: dict
+) -> None:
+    """Apply class-specific profile alters for a varies_by_class control.
+
+    Emits alter.removes and alter.adds directives on the profile so that a
+    profile-resolution tool replaces catalog content with the class-specific
+    version.  The class_data dict is the raw varies_by_class entry for this
+    class with 'applicable' and 'rev5_controls_list' already stripped.
+
+    Fields handled:
+    - statement: replace {ctrl_id}_smt part (including fi/fib children)
+    - force: replace or remove the FRR-ns force prop
+    - related: replace related links
+    - artifacts: replace assessment-method parts
+    - following_information / following_information_bullets (without statement):
+        replace item children under the existing statement part
+    - corrective_actions: replace remediation part
+    - examples / schema: replace guidance parts by class attribute
+    - effective_date / timeframe_type / timeframe_num /
+      timeframe_num_min / timeframe_num_max: replace FRR-ns props
+    - pain_timeframes: replace FRR-ns prop (JSON-serialised complex dict)
+    - note / notes: add guidance part (additive)
+
+    Args:
+        profile (Profile, required): OSCAL profile to mutate.
+        ctrl_id (str, required): The control ID in the FedRAMP catalog.
+        class_key (str, required): Class letter (e.g. 'a', 'b').
+        class_data (dict, required): Raw varies_by_class entry for this class,
+            stripped of 'applicable' and 'rev5_controls_list'.
+    """
+    smt_id = f"{ctrl_id}_smt"
+    has_statement = "statement" in class_data
+
+    # statement: remove old part, add new part (with fi/fib children when present)
+    if has_statement:
+        smt_part: dict = {"id": smt_id, "name": "statement", "prose": class_data.get("statement", "")}
+        fi = class_data.get("following_information")
+        fib = class_data.get("following_information_bullets")
+        if fi is not None or fib is not None:
+            children = []
+            if fi is not None:
+                fi_items = fi if isinstance(fi, list) else [str(fi)]
+                children.append({
+                    "name": "item",
+                    "prose": "\n".join(f"{i}. {item}" for i, item in enumerate(fi_items, 1)),
+                })
+            if fib is not None:
+                fib_items = fib if isinstance(fib, list) else [str(fib)]
+                children.append({
+                    "name": "item",
+                    "prose": "\n".join(f"- {item}" for item in fib_items),
+                })
+            if children:
+                smt_part["parts"] = children
+        profile.add_alter_removes(ctrl_id, by_id=smt_id)
+        profile.add_alter_adds(ctrl_id, position="starting", parts=[smt_part])
+
+    # force: remove old, add new when non-empty
+    if "force" in class_data:
+        profile.add_alter_removes(ctrl_id, by_name="force", by_ns=FRR_NS)
+        force_val = class_data.get("force")
+        if force_val:
+            profile.add_alter_adds(
+                ctrl_id,
+                props=[{"name": "force", "value": force_val, "ns": FRR_NS}],
+            )
+
+    # related links: replace set
+    if "related" in class_data:
+        profile.add_alter_removes(ctrl_id, by_name="related")
+        for rid in (class_data.get("related") or []):
+            profile.add_alter_adds(
+                ctrl_id,
+                links=[{"rel": "related", "href": f"#{rid}"}],
+            )
+
+    # artifacts: replace assessment-method parts
+    if "artifacts" in class_data:
+        profile.add_alter_removes(ctrl_id, by_name="assessment-method")
+        for scope in ("all", "20x", "rev5"):
+            items = (class_data.get("artifacts") or {}).get(scope) or []
+            if items:
+                profile.add_alter_adds(
+                    ctrl_id,
+                    parts=[{
+                        "name": "assessment-method",
+                        "props": [
+                            {"name": "method", "value": "EXAMINE"},
+                            {"name": "path", "value": scope, "ns": FRR_NS},
+                        ],
+                        "parts": [{"name": "assessment-objects", "prose": a} for a in items],
+                    }],
+                )
+
+    # following_information / bullets without statement
+    if not has_statement:
+        fi = class_data.get("following_information")
+        fib = class_data.get("following_information_bullets")
+        if fi is not None or fib is not None:
+            child_parts = []
+            if fi is not None:
+                fi_items = fi if isinstance(fi, list) else [str(fi)]
+                child_parts.append({
+                    "name": "item",
+                    "prose": "\n".join(f"{i}. {item}" for i, item in enumerate(fi_items, 1)),
+                })
+            if fib is not None:
+                fib_items = fib if isinstance(fib, list) else [str(fib)]
+                child_parts.append({
+                    "name": "item",
+                    "prose": "\n".join(f"- {item}" for item in fib_items),
+                })
+            if child_parts:
+                profile.add_alter_removes(ctrl_id, by_name="item")
+                profile.add_alter_adds(ctrl_id, by_id=smt_id, position="ending", parts=child_parts)
+
+    # corrective_actions: replace remediation part
+    if "corrective_actions" in class_data:
+        profile.add_alter_removes(ctrl_id, by_name="remediation")
+        ca = class_data.get("corrective_actions") or []
+        if ca:
+            profile.add_alter_adds(
+                ctrl_id,
+                parts=[{"name": "remediation", "ns": FRR_NS, "prose": "\n\n".join(ca)}],
+            )
+
+    # examples / schema: replace by class attribute
+    for key in ("examples", "schema"):
+        if key in class_data:
+            content = class_data.get(key)
+            profile.add_alter_removes(ctrl_id, by_class=key)
+            if content:
+                gp = _guidance_part(key, content)
+                profile.add_alter_adds(
+                    ctrl_id,
+                    parts=[{
+                        "name": "guidance",
+                        "class": gp["class"],
+                        "title": gp["title"],
+                        "prose": gp["prose"],
+                    }],
+                )
+
+    # extension props: replace FRR-ns props by name
+    for field in (
+        "effective_date", "timeframe_type",
+        "timeframe_num", "timeframe_num_min", "timeframe_num_max",
+    ):
+        if field in class_data and class_data[field] is not None:
+            val = class_data[field]
+            str_val = json.dumps(val, ensure_ascii=False) if isinstance(val, dict) else str(val)
+            profile.add_alter_removes(ctrl_id, by_name=field, by_ns=FRR_NS)
+            profile.add_alter_adds(
+                ctrl_id,
+                props=[{"name": field, "value": str_val, "ns": FRR_NS}],
+            )
+
+    # pain_timeframes: replace FRR-ns prop (complex dict → JSON value)
+    if "pain_timeframes" in class_data and class_data["pain_timeframes"] is not None:
+        profile.add_alter_removes(ctrl_id, by_name="pain_timeframes", by_ns=FRR_NS)
+        profile.add_alter_adds(
+            ctrl_id,
+            props=[{
+                "name": "pain_timeframes",
+                "value": json.dumps(class_data["pain_timeframes"], ensure_ascii=False),
+                "ns": FRR_NS,
+            }],
+        )
+
+    # note / notes: add guidance part (class-specific notes are additive)
+    notes = _notes_text(class_data)
+    if notes:
+        profile.add_alter_adds(
+            ctrl_id,
+            parts=[{"name": "guidance", "title": "Notes", "prose": notes}],
+        )
 
 
 # =============================================================================
@@ -2003,17 +2410,22 @@ def build_profiles(
     Profile instance.
 
     Profile layout:
-    - 20X-A, 20X-B, 20X-C, 20X-D: import the FedRAMP catalog (catalog_href)
-      with the control IDs registered for that profile.
-    - Rev5-B, Rev5-C, Rev5-D: import the FedRAMP catalog AND the NIST SP 800-53
-      Rev 5 tailoring profile (tailoring_href) with the IDs registered for each.
-    - Rev5-Tailoring: imports the NIST catalog directly; always included regardless
-      of the audience parameter.
+    - 20X-A/B/C/D: import the FedRAMP catalog (catalog_href) with the control
+      IDs registered for that profile.  Only classes listed in
+      info.meta.profiles["20x"] are generated; absent classes are skipped.
+    - Rev5-B/C/D: import the FedRAMP catalog AND the NIST SP 800-53 Rev 5
+      tailoring profile (tailoring_href).  Only classes listed in
+      info.meta.profiles["rev5"] are generated; absent classes are skipped.
+    - Rev5-Tailoring: imports the NIST catalog directly; always included
+      regardless of audience or class gating.
 
     When ``audience`` is supplied the control IDs for each class profile are
     restricted to controls whose ``affects`` prop matches that audience string
     (as recorded in _CTRL_AFFECTS).  The Rev5-Tailoring profile is unaffected by
     this filter — it is always returned as-is.
+
+    Calls :func:`load_info` to extract and validate ``info.meta``; raises
+    ``ValueError`` if the data does not meet schema version 33 requirements.
 
     Args:
         data (dict, required): The full parsed FedRAMP consolidated-rules JSON,
@@ -2033,14 +2445,17 @@ def build_profiles(
             (all controls included).
 
     Returns:
-        dict: Mapping of profile name (str) to Profile instance.
+        dict: Mapping of profile name (str) to Profile instance.  Only profiles
+        for classes present in info.meta.profiles are included (plus Rev5-Tailoring).
     """
     details = details or {}
 
-    info = data.get("info", {})
-    version   = info.get("version", "")
-    published = _date_to_datetime(info.get("last_updated", ""))
-    now       = datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
+    info_meta       = load_info(data)
+    version         = info_meta["release_label"]
+    profile_classes = info_meta["profile_classes"]
+    presentation_id = f"fedramp-{info_meta['baseline'].lower()}"
+    published       = _date_to_datetime(info_meta["last_updated"])
+    now             = datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
 
     provenance_lines = []
     if details.get("github_last_modified"):
@@ -2076,7 +2491,7 @@ def build_profiles(
         p.set_metadata(meta)
         p.append_child("metadata/links", {"href": SOURCE_URL, "rel": "canonical"})
         p.append_child("metadata/links", {"href": ALTERNATE_URL, "rel": "alternate"})
-        p.append_child("metadata/props", {"name": "presentation-id", "ns": CYBERCRAFT_NAMESPACE, "value": "fedramp-cr26"})
+        p.append_child("metadata/props", {"name": "presentation-id", "ns": CYBERCRAFT_NAMESPACE, "value": presentation_id})
         return p
 
     def _filtered_frr_ids(key: str) -> list:
@@ -2094,20 +2509,34 @@ def build_profiles(
             p.set_import_selection(catalog_href, include_all={})
 
     # --- 20X profiles: import FedRAMP catalog only ---
+    # Only generate profiles for classes listed in info.meta.profiles["20x"].
+    _20x_classes = {c.lower() for c in (profile_classes.get("20x") or [])}
     for key in ("20X-A", "20X-B", "20X-C", "20X-D"):
+        if key[-1].lower() not in _20x_classes:
+            continue
         p = _make_profile(key, profile_titles[key])
         _set_frr_import(p, key)
+        cls = key[-1].lower()
+        frr_ids = set(_filtered_frr_ids(key))
+        for ctrl_id, class_alters in _CLASS_ALTERS.items():
+            if ctrl_id not in frr_ids:
+                continue
+            class_data = class_alters.get(cls)
+            if class_data:
+                _apply_class_alters(p, ctrl_id, cls, class_data)
         profiles[key] = p
 
     # --- Rev5 Tailoring profile ---
-    # Imports the NIST catalog with the union of all Rev5 class control IDs.
-    # Carries all non-varies CTL set-parameters and guidance alters.
-    # This profile is audience-agnostic; audience filtering does not apply.
-    nist_union = sorted(
-        _PROFILE_NIST.get("Rev5-B", set())
-        | _PROFILE_NIST.get("Rev5-C", set())
-        | _PROFILE_NIST.get("Rev5-D", set())
-    )
+    # Always generated. NIST union is restricted to the active Rev5 classes so
+    # that the tailoring does not pull in controls for a class with no profile.
+    _rev5_active = [
+        cls for cls in ("B", "C", "D")
+        if cls.lower() in {c.lower() for c in (profile_classes.get("rev5") or [])}
+    ]
+    nist_union = sorted(set().union(*[
+        _PROFILE_NIST.get(f"Rev5-{cls}", set())
+        for cls in _rev5_active
+    ]))
     tailoring = _make_profile(TAILORING_PROFILE_NAME, "FedRAMP Rev 5 — Tailoring")
     tailoring.add_import(NIST_800_53_REV5_URL, title="NIST SP 800-53 Revision 5")
     if nist_union:
@@ -2120,9 +2549,12 @@ def build_profiles(
     profiles[TAILORING_PROFILE_NAME] = tailoring
 
     # --- Rev5 class profiles: import FedRAMP catalog + tailoring profile ---
+    # Only generate profiles for classes listed in info.meta.profiles["rev5"].
     # The tailoring profile replaces the direct NIST catalog import so that
     # FedRAMP's set-parameters and guidance alters are included automatically.
     for key in ("Rev5-B", "Rev5-C", "Rev5-D"):
+        if key[-1] not in _rev5_active:
+            continue
         p = _make_profile(key, profile_titles[key])
         _set_frr_import(p, key)
 
@@ -2133,10 +2565,19 @@ def build_profiles(
         else:
             p.set_import_selection(tailoring_href, include_all={})
 
+        cls = key[-1].lower()
+        frr_ids = set(_filtered_frr_ids(key))
+        for ctrl_id, class_alters in _CLASS_ALTERS.items():
+            if ctrl_id not in frr_ids:
+                continue
+            class_data = class_alters.get(cls)
+            if class_data:
+                _apply_class_alters(p, ctrl_id, cls, class_data)
+
         profiles[key] = p
 
     # --- Apply CTL modify directives ---
-    rev5_class = {k: profiles[k] for k in ("Rev5-B", "Rev5-C", "Rev5-D")}
+    rev5_class = {f"Rev5-{k}": profiles[f"Rev5-{k}"] for k in _rev5_active}
     _apply_ctl_to_profiles(data, tailoring, rev5_class)
 
     return profiles

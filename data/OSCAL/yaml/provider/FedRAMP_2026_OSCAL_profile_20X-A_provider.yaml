@@ -1,10 +1,10 @@
 profile:
-  uuid: 42038454-b777-4c2f-a086-796ece4dd8d6
+  uuid: 50fb63e2-891e-4315-9e61-ef256e8f68e0
   metadata:
     title: "FedRAMP 20X \u2014 Class A"
-    published: '2026-11-02T00:00:00Z'
-    last-modified: '2026-11-17T04:10:57Z'
-    version: 2026.11.02.01
+    published: '2026-12-03T00:00:00Z'
+    last-modified: '2026-12-08T05:56:01Z'
+    version: CR26.v33
     oscal-version: 1.2.3
     props:
     - name: presentation-id
@@ -15,42 +15,59 @@ profile:
       rel: canonical
     - href: https://www.fedramp.gov/2026/
       rel: alternate
-    remarks: Acquired 2026-11-06T14:54:09Z
+    remarks: Acquired 2026-12-08T05:46:38Z
   imports:
-  - href: '#d33bd417-9189-4a52-9ea6-e5f9d27ab3df'
+  - href: '#a3a1bb6b-348a-415e-95ba-b10393fc99f3'
     include-controls:
     - with-ids:
-      - CCM-QTR-MTG-a
-      - CDS-CSO-AVR-a
-      - CDS-CSO-PSM-a
-      - CMU-CSO-UVM-a
-      - CPO-CSO-OSA-a
-      - CPO-CSX-CPM-a
+      - AFC-CSO-ACK
+      - AFC-CSO-CRA
+      - AFC-CSO-EMR
+      - AFC-CSO-IMA
+      - AFC-CSO-INB
+      - AFC-CSO-NOC
+      - AFC-CSO-RCV
+      - AFC-CSO-TFG
+      - CCM-OCR-AVL
+      - CCM-OCR-LSI
+      - CCM-OCR-NRD
+      - CCM-OCR-RPS
+      - CDS-CSO-AVR
+      - CDS-CSO-CBF
+      - CDS-CSO-FID
+      - CDS-CSO-FRC
+      - CDS-CSO-HAD
+      - CDS-CSO-IRP
+      - CDS-CSO-PUB
+      - CDS-CSO-RIS
+      - CDS-CSO-RPS
+      - CDS-CSO-SVC
+      - CDS-CSO-UTC
+      - CDS-UTC-AGA
+      - CMU-CSO-UVM
+      - CPO-CSO-MTD
+      - CPO-CSO-OVR
+      - CPO-CSX-CPM
       - FRC-APP-AFC
       - FRC-APP-FCP
-      - FRC-APP-FIA-a
       - FRC-APP-MLF
       - FRC-APP-NTP
-      - FRC-APP-USA
+      - FRC-CCL-UCC
       - FRC-CLA-ASF
       - FRC-CLA-EAM
-      - FRC-CLA-IVV
-      - FRC-CLA-MFR
-      - FRC-CLA-OFR
-      - FRC-CLA-RFR
+      - FRC-CLA-KSI
       - FRC-CSO-FCP
       - FRC-CSO-JSN
       - FRC-CSO-MRA
       - FRC-CSO-PKG
       - FRC-CSO-POP
-      - FRC-CSX-MAS
-      - FRC-CSX-VVK-a
-      - FRC-CSX-VVR-a
-      - IEC-CSO-FIR-a
-      - IEC-CSO-IIR-a
-      - IEC-CSO-OIR-a
-      - IVV-CSO-FIA-a
-      - IVV-CSX-AIA-a
+      - IEC-CSO-DPR
+      - IEC-CSO-EFI
+      - IEC-CSO-EFR
+      - IEC-CSO-FIR
+      - IEC-CSO-IIR
+      - IEC-CSO-OIR
+      - IVV-CSX-AIA
       - KSI-CED-RAT
       - KSI-CMT-LMC
       - KSI-CMT-RMV
@@ -97,29 +114,900 @@ profile:
       - KSI-SVC-SIN
       - KSI-SVC-VCM
       - KSI-SVC-VRI
+      - MAS-CSO-IIR
       - MKT-CSO-MLR
       - MKT-CSO-PML
       - MKT-IIP-AGU
       - MKT-IIP-DCP
       - MKT-IIP-DLA
-      - SDR-CSX-KMT-a
+      - SDR-CSO-FRR
+      - SDR-CSO-MTD
+      - SDR-CSX-KMT
       - SDR-CSX-KSI
-      - VDR-TFR-MVX-a
-      - VDR-TFR-PCD-a
-      - VDR-TFR-PDD-a
-      - VDR-TFR-PSD-a
-      - VDR-TFR-PVR-a
-      - VER-TFR-EVU-a
-      - VER-TFR-IRI-a
-      - VER-TFR-MRH-a
-      - VER-TFR-NRI-a
+      - VDR-CSO-AKE
+      - VDR-CSO-DET
+      - VDR-CSO-FAV
+      - VDR-CSO-MSP
+      - VDR-CSO-RES
+      - VDR-CSO-SIR
+      - VDR-TFR-KEV
+      - VDR-TFR-MVX
+      - VDR-TFR-PCD
+      - VDR-TFR-PDD
+      - VDR-TFR-PSD
+      - VDR-TFR-PVR
+      - VDR-TFR-RMN
   merge:
     combine:
       method: use-first
     as-is: true
+  modify:
+    alters:
+    - control-id: CCM-OCR-AVL
+      removes:
+      - by-name: item
+      adds:
+      - position: ending
+        by-id: CCM-OCR-AVL_smt
+        parts:
+        - name: item
+          prose: '1. Changes to FedRAMP Certification Data
+
+            2. Planned changes to FedRAMP Certification Data during at least the next
+            3 months
+
+            3. Updated recommendations or best practices for security, configuration,
+            usage, or similar aspects of the cloud service offering
+
+            4. A list of all agencies that are directly using the product
+
+            5. FedRAMP Reportable Incidents or an attestation that no such incidents
+            occurred
+
+            6. Lessons learned and changes planned or made as a result of FedRAMP
+            Reportable Incidents (if such occurred)'
+    - control-id: CDS-CSO-PUB
+      removes:
+      - by-name: item
+      adds:
+      - position: ending
+        by-id: CDS-CSO-PUB_smt
+        parts:
+        - name: item
+          prose: '1. FedRAMP ID
+
+            2. Service Model
+
+            3. Deployment Model
+
+            4. Business Category
+
+            5. UEI Number
+
+            6. Sales Contact Information
+
+            7. Security Contact Information
+
+            8. Product Website Link
+
+            9. Link to Product Logo (must be a valid image link, properly named, that
+            will display in a browser without processing - transparent PNG preferred)
+
+            10. Overall Service Description
+
+            11. Detailed list of specific services and their security categories (see
+            CDS-CSO-SVC (Public Service List))
+
+            12. Overview of documentation supplied by the provider for the cloud service
+            offering
+
+            13. Link to Trust Center landing page that includes instructions on accessing
+            information in the trust center
+
+            14. Next Ongoing Certification Report date (see CCM-OCR-NRD (Next Report
+            Date))'
+    - control-id: CDS-CSO-AVR
+      removes:
+      - by-id: CDS-CSO-AVR_smt
+      - by-name: force
+        by-ns: http://fedramp.gov/ns/oscal
+      adds:
+      - position: starting
+        parts:
+        - id: CDS-CSO-AVR_smt
+          name: statement
+          prose: Providers SHOULD maintain a web service, available to all necessary
+            parties, that indicates current and historical availability of core services
+            within the cloud service offering over at least the past 30 days, including
+            availability incidents, in both human-readable and machine-readable formats;
+            this service SHOULD be available even if the primary cloud service offering
+            is unavailable.
+      - props:
+        - name: force
+          ns: http://fedramp.gov/ns/oscal
+          value: SHOULD
+      - parts:
+        - name: guidance
+          title: Notes
+          prose: This service may be separate from the trust center.
+    - control-id: CDS-CSO-UTC
+      removes:
+      - by-id: CDS-CSO-UTC_smt
+      - by-name: force
+        by-ns: http://fedramp.gov/ns/oscal
+      adds:
+      - position: starting
+        parts:
+        - id: CDS-CSO-UTC_smt
+          name: statement
+          prose: Providers MAY use a FedRAMP-compatible trust center to store and
+            share FedRAMP Certification Data with all necessary parties.
+      - props:
+        - name: force
+          ns: http://fedramp.gov/ns/oscal
+          value: MAY
+      - parts:
+        - name: guidance
+          title: Notes
+          prose: If a provider already uses a basic trust center service that isn't
+            FedRAMP-compatible, it may continue to do so but should be aware of the
+            limitations and plan to transition to a more advanced trust center that
+            will support federal assurance requirements in the long run. Some sort
+            of trust center is still necessary, please don't expect to just email
+            security materials back and forth!
+    - control-id: CDS-CSO-HAD
+      removes:
+      - by-id: CDS-CSO-HAD_smt
+      - by-name: force
+        by-ns: http://fedramp.gov/ns/oscal
+      adds:
+      - position: starting
+        parts:
+        - id: CDS-CSO-HAD_smt
+          name: statement
+          prose: Providers MAY supply snapshots of FedRAMP Certification Data aligned
+            to Ongoing Certification Reports to all necessary parties; these snapshots
+            MAY be available for the duration of FedRAMP Certification.
+      - props:
+        - name: force
+          ns: http://fedramp.gov/ns/oscal
+          value: MAY
+    - control-id: CMU-CSO-UVM
+      removes:
+      - by-id: CMU-CSO-UVM_smt
+      - by-name: force
+        by-ns: http://fedramp.gov/ns/oscal
+      adds:
+      - position: starting
+        parts:
+        - id: CMU-CSO-UVM_smt
+          name: statement
+          prose: Providers MAY use cryptographic modules or update streams of cryptographic
+            modules with active validations under the NIST Cryptographic Module Validation
+            Program when using cryptographic services to protect federal customer
+            data.
+      - props:
+        - name: force
+          ns: http://fedramp.gov/ns/oscal
+          value: MAY
+    - control-id: CPO-CSO-OVR
+      removes:
+      - by-name: item
+      adds:
+      - position: ending
+        by-id: CPO-CSO-OVR_smt
+        parts:
+        - name: item
+          prose: '1. Certification Package Overview: CPO-CSO-MTD (Certification Package
+            Overview Metadata)
+
+            2. Certification Data Sharing: CDS-CSO-PUB (Public Information)
+
+            3. Certification Data Sharing: CDS-CSO-SVC (Public Service List)
+
+            4. Certification Data Sharing: CDS-CSO-IRP (Include Relevant Policies)
+
+            5. Minimum Assessment Scope: MAS-CSO-IIR (Identify Information Resources)'
+    - control-id: CPO-CSX-CPM
+      removes:
+      - by-id: CPO-CSX-CPM_smt
+      - by-name: force
+        by-ns: http://fedramp.gov/ns/oscal
+      - by-name: timeframe_type
+        by-ns: http://fedramp.gov/ns/oscal
+      - by-name: timeframe_num
+        by-ns: http://fedramp.gov/ns/oscal
+      adds:
+      - position: starting
+        parts:
+        - id: CPO-CSX-CPM_smt
+          name: statement
+          prose: Providers SHOULD persistently maintain their FedRAMP Certification
+            Package to ensure it is up to date and complete at least once every 3
+            months.
+      - props:
+        - name: force
+          ns: http://fedramp.gov/ns/oscal
+          value: SHOULD
+      - props:
+        - name: timeframe_type
+          ns: http://fedramp.gov/ns/oscal
+          value: months
+      - props:
+        - name: timeframe_num
+          ns: http://fedramp.gov/ns/oscal
+          value: '3'
+    - control-id: IEC-CSO-IIR
+      removes:
+      - by-id: IEC-CSO-IIR_smt
+      - by-name: force
+        by-ns: http://fedramp.gov/ns/oscal
+      - by-name: pain_timeframes
+        by-ns: http://fedramp.gov/ns/oscal
+      adds:
+      - position: starting
+        parts:
+        - id: IEC-CSO-IIR_smt
+          name: statement
+          prose: 'Providers SHOULD responsibly notify all affected parties after identifying
+            FedRAMP Reportable Incidents by providing an Initial Incident Report with
+            as much of the following information that is available at the time of
+            reporting and/or the current relevant status for each item:'
+          parts:
+          - name: item
+            prose: '1. Contact information for the federal incident response coordinator
+
+              2. Provider''s internally assigned tracking identifier
+
+              3. Description of the incident
+
+              4. Timeline of the incident, including start time, time and source of
+              detection, time of completed FedRAMP Reportable Incident evaluation,
+              and other major incident milestones determined by the provider
+
+              5. Historically and currently estimated Potential Agency Impact N-rating
+              (PAIN) of the incident, including an explanation of the evaluation following
+              the requirements in IEC-CSO-EFI (Estimate Federal Impact) (if applicable)
+
+              6. Functional impact to federal agency customers (include impact to
+              confidentiality and/or integrity and the impacted federal customer data
+              types)
+
+              7. Estimated recovery plan, milestones, and timelines
+
+              8. List of likely affected customer agencies'
+      - props:
+        - name: force
+          ns: http://fedramp.gov/ns/oscal
+          value: SHOULD
+      - props:
+        - name: pain_timeframes
+          ns: http://fedramp.gov/ns/oscal
+          value: '{"1": {"iir": {"timeframe_type": "bizdays", "timeframe_num": 1,
+            "description": "Initial Incident Report"}}, "2": {"iir": {"timeframe_type":
+            "bizdays", "timeframe_num": 1, "description": "Initial Incident Report"}},
+            "3": {"iir": {"timeframe_type": "hours", "timeframe_num": 6, "description":
+            "Initial Incident Report"}}, "4": {"iir": {"timeframe_type": "hours",
+            "timeframe_num": 6, "description": "Initial Incident Report"}}, "5": {"iir":
+            {"timeframe_type": "hours", "timeframe_num": 6, "description": "Initial
+            Incident Report"}}}'
+    - control-id: IEC-CSO-OIR
+      removes:
+      - by-id: IEC-CSO-OIR_smt
+      - by-name: force
+        by-ns: http://fedramp.gov/ns/oscal
+      - by-name: pain_timeframes
+        by-ns: http://fedramp.gov/ns/oscal
+      adds:
+      - position: starting
+        parts:
+        - id: IEC-CSO-OIR_smt
+          name: statement
+          prose: 'Providers SHOULD responsibly notify all affected parties of ongoing
+            activity as new information becomes available during incident response
+            for FedRAMP Reportable Incidents, including updates (or lack of updates)
+            to all previously reported information and as much of the following additional
+            information that is available and/or the current relevant status for each
+            item:'
+          parts:
+          - name: item
+            prose: '1. Observed incident activity
+
+              2. Indicators of compromise
+
+              3. Related Common Vulnerabilities and Exposures (CVE) identifier (if
+              applicable)
+
+              4. Root cause
+
+              5. Response and recovery activities'
+      - props:
+        - name: force
+          ns: http://fedramp.gov/ns/oscal
+          value: SHOULD
+      - props:
+        - name: pain_timeframes
+          ns: http://fedramp.gov/ns/oscal
+          value: '{"1": {"oir": {"timeframe_type": "bizdays", "timeframe_num": 1,
+            "description": "Ongoing Incident Report"}}, "2": {"oir": {"timeframe_type":
+            "bizdays", "timeframe_num": 1, "description": "Ongoing Incident Report"}},
+            "3": {"oir": {"timeframe_type": "bizdays", "timeframe_num": 1, "description":
+            "Ongoing Incident Report"}}, "4": {"oir": {"timeframe_type": "bizdays",
+            "timeframe_num": 1, "description": "Ongoing Incident Report"}}, "5": {"oir":
+            {"timeframe_type": "bizdays", "timeframe_num": 1, "description": "Ongoing
+            Incident Report"}}}'
+    - control-id: IEC-CSO-FIR
+      removes:
+      - by-id: IEC-CSO-FIR_smt
+      - by-name: pain_timeframes
+        by-ns: http://fedramp.gov/ns/oscal
+      adds:
+      - position: starting
+        parts:
+        - id: IEC-CSO-FIR_smt
+          name: statement
+          prose: Providers MUST responsibly notify all affected parties by providing
+            a Final Incident Report once the incident has been resolved and recovery
+            is complete, including final updates to all previously reported information.
+      - props:
+        - name: pain_timeframes
+          ns: http://fedramp.gov/ns/oscal
+          value: '{"1": {"fir": {"timeframe_type": "bizdays", "timeframe_num": 3,
+            "description": "Final Incident Report"}}, "2": {"fir": {"timeframe_type":
+            "bizdays", "timeframe_num": 3, "description": "Final Incident Report"}},
+            "3": {"fir": {"timeframe_type": "bizdays", "timeframe_num": 3, "description":
+            "Final Incident Report"}}, "4": {"fir": {"timeframe_type": "bizdays",
+            "timeframe_num": 3, "description": "Final Incident Report"}}, "5": {"fir":
+            {"timeframe_type": "bizdays", "timeframe_num": 3, "description": "Final
+            Incident Report"}}}'
+    - control-id: IVV-CSX-AIA
+      removes:
+      - by-id: IVV-CSX-AIA_smt
+      adds:
+      - position: starting
+        parts:
+        - id: IVV-CSX-AIA_smt
+          name: statement
+          prose: Providers MUST meet the expectations of their underlying alternative
+            security framework as part of their persistent independent verification
+            and validation assessment; a separate FedRAMP independent assessment is
+            not necessary.
+    - control-id: SDR-CSO-FRR
+      removes:
+      - by-name: item
+      adds:
+      - position: ending
+        by-id: SDR-CSO-FRR_smt
+        parts:
+        - name: item
+          prose: '1. Explanation of how the rule is implemented, or an explanation
+            of the reason and resulting risk to customers for not implementing the
+            rule; partial implementations must include both.
+
+            2. Any time a supporting document is referenced, they must be linked with
+            a fully resolvable URI that takes the reader directly to supporting documentation
+            in external security framework materials or supporting policies (if applicable).'
+      - parts:
+        - name: guidance
+          title: Notes
+          prose: 'Most rules are likely to be unique federal requirements and may
+            not have direct equivalents in external security frameworks, but providers
+            should still attempt to map external frameworks where it might be helpful
+            (such as incident response activities which will be different from federal-specific
+            requirements but still show alignment).
+
+
+            In general, providers should include a sufficiently detailed summary that
+            reviewers will not need to dig into the related security framework materials
+            to understand the related decisions - just saying "see SOC 2 report" is
+            not particularly helpful.
+
+
+            Some rules are really straightforward though, and it''s perfectly reasonable
+            to provide a single sentence explaining a simple implementation or decision
+            for a very simple rule.'
+    - control-id: SDR-CSX-KMT
+      removes:
+      - by-id: SDR-CSX-KMT_smt
+      - by-name: force
+        by-ns: http://fedramp.gov/ns/oscal
+      adds:
+      - position: starting
+        parts:
+        - id: SDR-CSX-KMT_smt
+          name: statement
+          prose: Providers MAY also include historical metrics in their Security Decision
+            Record.
+      - props:
+        - name: force
+          ns: http://fedramp.gov/ns/oscal
+          value: MAY
+    - control-id: VDR-TFR-PDD
+      removes:
+      - by-id: VDR-TFR-PDD_smt
+      - by-name: timeframe_type
+        by-ns: http://fedramp.gov/ns/oscal
+      - by-name: timeframe_num
+        by-ns: http://fedramp.gov/ns/oscal
+      adds:
+      - position: starting
+        parts:
+        - id: VDR-TFR-PDD_smt
+          name: statement
+          prose: Providers SHOULD persistently perform vulnerability detection on
+            all information resources that are likely to drift, at least once every
+            3 months.
+      - props:
+        - name: timeframe_type
+          ns: http://fedramp.gov/ns/oscal
+          value: months
+      - props:
+        - name: timeframe_num
+          ns: http://fedramp.gov/ns/oscal
+          value: '3'
+    - control-id: VDR-TFR-PCD
+      removes:
+      - by-id: VDR-TFR-PCD_smt
+      - by-name: timeframe_num
+        by-ns: http://fedramp.gov/ns/oscal
+      adds:
+      - position: starting
+        parts:
+        - id: VDR-TFR-PCD_smt
+          name: statement
+          prose: Providers SHOULD persistently perform vulnerability detection on
+            all information resources that are NOT likely to drift, at least once
+            every 6 months.
+      - props:
+        - name: timeframe_num
+          ns: http://fedramp.gov/ns/oscal
+          value: '6'
+    - control-id: VDR-TFR-PVR
+      removes:
+      - by-id: VDR-TFR-PVR_smt
+      adds:
+      - position: starting
+        parts:
+        - id: VDR-TFR-PVR_smt
+          name: statement
+          prose: Providers SHOULD partially mitigate vulnerabilities, fully mitigate
+            vulnerabilities, or remediate vulnerabilities to a lower potential agency
+            impact within appropriate timeframes.
+    - control-id: VDR-TFR-PSD
+      removes:
+      - by-id: VDR-TFR-PSD_smt
+      - by-name: timeframe_num
+        by-ns: http://fedramp.gov/ns/oscal
+      adds:
+      - position: starting
+        parts:
+        - id: VDR-TFR-PSD_smt
+          name: statement
+          prose: Providers SHOULD persistently perform vulnerability detection on
+            representative samples of similar machine-based information resources,
+            at least once every 14 days.
+      - props:
+        - name: timeframe_num
+          ns: http://fedramp.gov/ns/oscal
+          value: '14'
+    - control-id: VDR-TFR-MVX
+      removes:
+      - by-id: VDR-TFR-MVX_smt
+      - by-name: force
+        by-ns: http://fedramp.gov/ns/oscal
+      - by-name: timeframe_type
+        by-ns: http://fedramp.gov/ns/oscal
+      - by-name: timeframe_num
+        by-ns: http://fedramp.gov/ns/oscal
+      adds:
+      - position: starting
+        parts:
+        - id: VDR-TFR-MVX_smt
+          name: statement
+          prose: Providers SHOULD verify and validate the status of machine-based
+            information resources at least once every month.
+      - props:
+        - name: force
+          ns: http://fedramp.gov/ns/oscal
+          value: SHOULD
+      - props:
+        - name: timeframe_type
+          ns: http://fedramp.gov/ns/oscal
+          value: months
+      - props:
+        - name: timeframe_num
+          ns: http://fedramp.gov/ns/oscal
+          value: '1'
+    - control-id: KSI-CED-RAT
+      removes:
+      - by-name: force
+        by-ns: http://fedramp.gov/ns/oscal
+      adds:
+      - props:
+        - name: force
+          ns: http://fedramp.gov/ns/oscal
+          value: MAY
+    - control-id: KSI-CMT-RMV
+      removes:
+      - by-name: force
+        by-ns: http://fedramp.gov/ns/oscal
+      adds:
+      - props:
+        - name: force
+          ns: http://fedramp.gov/ns/oscal
+          value: MAY
+    - control-id: KSI-CMT-RVP
+      removes:
+      - by-name: force
+        by-ns: http://fedramp.gov/ns/oscal
+      adds:
+      - props:
+        - name: force
+          ns: http://fedramp.gov/ns/oscal
+          value: MAY
+    - control-id: KSI-CMT-VTD
+      removes:
+      - by-name: force
+        by-ns: http://fedramp.gov/ns/oscal
+      adds:
+      - props:
+        - name: force
+          ns: http://fedramp.gov/ns/oscal
+          value: MAY
+    - control-id: KSI-CNA-DFP
+      removes:
+      - by-name: force
+        by-ns: http://fedramp.gov/ns/oscal
+      adds:
+      - props:
+        - name: force
+          ns: http://fedramp.gov/ns/oscal
+          value: MAY
+    - control-id: KSI-CNA-EIS
+      removes:
+      - by-name: force
+        by-ns: http://fedramp.gov/ns/oscal
+      adds:
+      - props:
+        - name: force
+          ns: http://fedramp.gov/ns/oscal
+          value: MAY
+    - control-id: KSI-CNA-IBP
+      removes:
+      - by-name: force
+        by-ns: http://fedramp.gov/ns/oscal
+      adds:
+      - props:
+        - name: force
+          ns: http://fedramp.gov/ns/oscal
+          value: MAY
+    - control-id: KSI-CNA-MAT
+      removes:
+      - by-name: force
+        by-ns: http://fedramp.gov/ns/oscal
+      adds:
+      - props:
+        - name: force
+          ns: http://fedramp.gov/ns/oscal
+          value: MAY
+    - control-id: KSI-CNA-OFA
+      removes:
+      - by-name: force
+        by-ns: http://fedramp.gov/ns/oscal
+      adds:
+      - props:
+        - name: force
+          ns: http://fedramp.gov/ns/oscal
+          value: MAY
+    - control-id: KSI-CNA-RVP
+      removes:
+      - by-name: force
+        by-ns: http://fedramp.gov/ns/oscal
+      adds:
+      - props:
+        - name: force
+          ns: http://fedramp.gov/ns/oscal
+          value: MAY
+    - control-id: KSI-CNA-ULN
+      removes:
+      - by-name: force
+        by-ns: http://fedramp.gov/ns/oscal
+      adds:
+      - props:
+        - name: force
+          ns: http://fedramp.gov/ns/oscal
+          value: MAY
+    - control-id: KSI-IAM-AAM
+      removes:
+      - by-name: force
+        by-ns: http://fedramp.gov/ns/oscal
+      adds:
+      - props:
+        - name: force
+          ns: http://fedramp.gov/ns/oscal
+          value: MAY
+    - control-id: KSI-IAM-APM
+      removes:
+      - by-name: force
+        by-ns: http://fedramp.gov/ns/oscal
+      adds:
+      - props:
+        - name: force
+          ns: http://fedramp.gov/ns/oscal
+          value: MAY
+    - control-id: KSI-IAM-ELP
+      removes:
+      - by-name: force
+        by-ns: http://fedramp.gov/ns/oscal
+      adds:
+      - props:
+        - name: force
+          ns: http://fedramp.gov/ns/oscal
+          value: MAY
+    - control-id: KSI-IAM-JIT
+      removes:
+      - by-name: force
+        by-ns: http://fedramp.gov/ns/oscal
+      adds:
+      - props:
+        - name: force
+          ns: http://fedramp.gov/ns/oscal
+          value: MAY
+    - control-id: KSI-IAM-SNU
+      removes:
+      - by-name: force
+        by-ns: http://fedramp.gov/ns/oscal
+      adds:
+      - props:
+        - name: force
+          ns: http://fedramp.gov/ns/oscal
+          value: MAY
+    - control-id: KSI-IAM-SUS
+      removes:
+      - by-name: force
+        by-ns: http://fedramp.gov/ns/oscal
+      adds:
+      - props:
+        - name: force
+          ns: http://fedramp.gov/ns/oscal
+          value: MAY
+    - control-id: KSI-INR-AAR
+      removes:
+      - by-name: force
+        by-ns: http://fedramp.gov/ns/oscal
+      adds:
+      - props:
+        - name: force
+          ns: http://fedramp.gov/ns/oscal
+          value: MAY
+    - control-id: KSI-INR-RIR
+      removes:
+      - by-name: force
+        by-ns: http://fedramp.gov/ns/oscal
+      adds:
+      - props:
+        - name: force
+          ns: http://fedramp.gov/ns/oscal
+          value: MAY
+    - control-id: KSI-INR-RPI
+      removes:
+      - by-name: force
+        by-ns: http://fedramp.gov/ns/oscal
+      adds:
+      - props:
+        - name: force
+          ns: http://fedramp.gov/ns/oscal
+          value: MAY
+    - control-id: KSI-MLA-ALA
+      removes:
+      - by-name: force
+        by-ns: http://fedramp.gov/ns/oscal
+      adds:
+      - props:
+        - name: force
+          ns: http://fedramp.gov/ns/oscal
+          value: MAY
+    - control-id: KSI-MLA-EVC
+      removes:
+      - by-name: force
+        by-ns: http://fedramp.gov/ns/oscal
+      adds:
+      - props:
+        - name: force
+          ns: http://fedramp.gov/ns/oscal
+          value: MAY
+    - control-id: KSI-MLA-LET
+      removes:
+      - by-name: force
+        by-ns: http://fedramp.gov/ns/oscal
+      adds:
+      - props:
+        - name: force
+          ns: http://fedramp.gov/ns/oscal
+          value: MAY
+    - control-id: KSI-MLA-OSM
+      removes:
+      - by-name: force
+        by-ns: http://fedramp.gov/ns/oscal
+      adds:
+      - props:
+        - name: force
+          ns: http://fedramp.gov/ns/oscal
+          value: MAY
+    - control-id: KSI-MLA-RVL
+      removes:
+      - by-name: force
+        by-ns: http://fedramp.gov/ns/oscal
+      adds:
+      - props:
+        - name: force
+          ns: http://fedramp.gov/ns/oscal
+          value: MAY
+    - control-id: KSI-PIY-GIV
+      removes:
+      - by-name: force
+        by-ns: http://fedramp.gov/ns/oscal
+      adds:
+      - props:
+        - name: force
+          ns: http://fedramp.gov/ns/oscal
+          value: MAY
+    - control-id: KSI-PIY-RES
+      removes:
+      - by-name: force
+        by-ns: http://fedramp.gov/ns/oscal
+      adds:
+      - props:
+        - name: force
+          ns: http://fedramp.gov/ns/oscal
+          value: MAY
+    - control-id: KSI-PIY-RIS
+      removes:
+      - by-name: force
+        by-ns: http://fedramp.gov/ns/oscal
+      adds:
+      - props:
+        - name: force
+          ns: http://fedramp.gov/ns/oscal
+          value: MAY
+    - control-id: KSI-PIY-RSD
+      removes:
+      - by-name: force
+        by-ns: http://fedramp.gov/ns/oscal
+      adds:
+      - props:
+        - name: force
+          ns: http://fedramp.gov/ns/oscal
+          value: MAY
+    - control-id: KSI-PIY-RVD
+      removes:
+      - by-name: force
+        by-ns: http://fedramp.gov/ns/oscal
+      adds:
+      - props:
+        - name: force
+          ns: http://fedramp.gov/ns/oscal
+          value: MAY
+    - control-id: KSI-RPL-ABO
+      removes:
+      - by-name: force
+        by-ns: http://fedramp.gov/ns/oscal
+      adds:
+      - props:
+        - name: force
+          ns: http://fedramp.gov/ns/oscal
+          value: MAY
+    - control-id: KSI-RPL-ARP
+      removes:
+      - by-name: force
+        by-ns: http://fedramp.gov/ns/oscal
+      adds:
+      - props:
+        - name: force
+          ns: http://fedramp.gov/ns/oscal
+          value: MAY
+    - control-id: KSI-RPL-RRO
+      removes:
+      - by-name: force
+        by-ns: http://fedramp.gov/ns/oscal
+      adds:
+      - props:
+        - name: force
+          ns: http://fedramp.gov/ns/oscal
+          value: MAY
+    - control-id: KSI-RPL-TRC
+      removes:
+      - by-name: force
+        by-ns: http://fedramp.gov/ns/oscal
+      adds:
+      - props:
+        - name: force
+          ns: http://fedramp.gov/ns/oscal
+          value: MAY
+    - control-id: KSI-SCR-MIT
+      removes:
+      - by-name: force
+        by-ns: http://fedramp.gov/ns/oscal
+      adds:
+      - props:
+        - name: force
+          ns: http://fedramp.gov/ns/oscal
+          value: MAY
+    - control-id: KSI-SCR-MON
+      removes:
+      - by-name: force
+        by-ns: http://fedramp.gov/ns/oscal
+      adds:
+      - props:
+        - name: force
+          ns: http://fedramp.gov/ns/oscal
+          value: MAY
+    - control-id: KSI-SVC-ACM
+      removes:
+      - by-name: force
+        by-ns: http://fedramp.gov/ns/oscal
+      adds:
+      - props:
+        - name: force
+          ns: http://fedramp.gov/ns/oscal
+          value: MAY
+    - control-id: KSI-SVC-ASM
+      removes:
+      - by-name: force
+        by-ns: http://fedramp.gov/ns/oscal
+      adds:
+      - props:
+        - name: force
+          ns: http://fedramp.gov/ns/oscal
+          value: MAY
+    - control-id: KSI-SVC-EIS
+      removes:
+      - by-name: force
+        by-ns: http://fedramp.gov/ns/oscal
+      adds:
+      - props:
+        - name: force
+          ns: http://fedramp.gov/ns/oscal
+          value: MAY
+    - control-id: KSI-SVC-PRR
+      removes:
+      - by-name: force
+        by-ns: http://fedramp.gov/ns/oscal
+      adds:
+      - props:
+        - name: force
+          ns: http://fedramp.gov/ns/oscal
+          value: MAY
+    - control-id: KSI-SVC-RUD
+      removes:
+      - by-name: force
+        by-ns: http://fedramp.gov/ns/oscal
+      adds:
+      - props:
+        - name: force
+          ns: http://fedramp.gov/ns/oscal
+          value: MAY
+    - control-id: KSI-SVC-VCM
+      removes:
+      - by-name: force
+        by-ns: http://fedramp.gov/ns/oscal
+      adds:
+      - props:
+        - name: force
+          ns: http://fedramp.gov/ns/oscal
+          value: MAY
+    - control-id: KSI-SVC-VRI
+      removes:
+      - by-name: force
+        by-ns: http://fedramp.gov/ns/oscal
+      adds:
+      - props:
+        - name: force
+          ns: http://fedramp.gov/ns/oscal
+          value: MAY
   back-matter:
     resources:
-    - uuid: d33bd417-9189-4a52-9ea6-e5f9d27ab3df
+    - uuid: a3a1bb6b-348a-415e-95ba-b10393fc99f3
       title: FedRAMP Consolidated Rules OSCAL Catalog
       rlinks:
       - href: ../FedRAMP_2026_OSCAL_catalog.yaml

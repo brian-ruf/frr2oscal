@@ -1,11 +1,11 @@
 {
   "profile": {
-    "uuid": "b352349e-a24e-42b4-93c6-e44a38ff7fb8",
+    "uuid": "6b32cb8f-534a-45f4-8da3-422b8a84d966",
     "metadata": {
       "title": "FedRAMP Rev 5 \u2014 Class B",
-      "published": "2026-11-02T00:00:00Z",
-      "last-modified": "2026-11-17T04:10:54Z",
-      "version": "2026.11.02.01",
+      "published": "2026-12-03T00:00:00Z",
+      "last-modified": "2026-12-08T05:55:55Z",
+      "version": "CR26.v33",
       "oscal-version": "1.2.3",
       "props": [
         {
@@ -24,11 +24,11 @@
           "rel": "alternate"
         }
       ],
-      "remarks": "Acquired 2026-11-06T14:54:09Z"
+      "remarks": "Acquired 2026-12-08T05:46:38Z"
     },
     "imports": [
       {
-        "href": "#583f5f7a-713b-410a-9df5-25901666bcd0",
+        "href": "#8404639a-ed6e-41be-ad59-92a0f174ac49",
         "include-controls": [
           {
             "with-ids": [
@@ -48,7 +48,7 @@
               "CCM-OCR-RPS",
               "CCM-OCR-SOR",
               "CCM-QTR-ACT",
-              "CCM-QTR-MTG-b",
+              "CCM-QTR-MTG",
               "CCM-QTR-NID",
               "CCM-QTR-NRD",
               "CCM-QTR-REG",
@@ -58,13 +58,13 @@
               "CCM-QTR-SCR",
               "CCM-QTR-SRR",
               "CDS-CSF-TCM",
-              "CDS-CSO-AVR-b",
+              "CDS-CSO-AVR",
               "CDS-CSO-CBF",
               "CDS-CSO-FID",
               "CDS-CSO-FRC",
               "CDS-CSO-HAD",
               "CDS-CSO-IRP",
-              "CDS-CSO-PSM-b",
+              "CDS-CSO-PSM",
               "CDS-CSO-PUB",
               "CDS-CSO-RIS",
               "CDS-CSO-RPS",
@@ -73,21 +73,22 @@
               "CDS-TRC-AAI",
               "CDS-TRC-ACL",
               "CDS-TRC-HMR",
+              "CDS-TRC-NAA",
+              "CDS-TRC-NDA",
               "CDS-TRC-PAC",
               "CDS-TRC-SSM",
               "CDS-TRC-USH",
-              "CDS-UTC-AAD",
               "CDS-UTC-AGA",
               "CMU-CSO-CAT",
               "CMU-CSO-CMD",
-              "CMU-CSO-UVM-b",
-              "CPO-CSF-CPM-b",
+              "CMU-CSO-UVM",
+              "CPO-CSF-CPM",
               "CPO-CSO-MTD",
-              "CPO-CSO-OSA-b",
+              "CPO-CSO-OSA",
               "CPO-CSO-OVR",
               "FRC-APP-AFC",
               "FRC-APP-FCP",
-              "FRC-APP-FIA-b",
+              "FRC-APP-FIA",
               "FRC-APP-MLF",
               "FRC-APP-NTP",
               "FRC-APP-USA",
@@ -96,7 +97,7 @@
               "FRC-CCL-DNP",
               "FRC-CCL-UCC",
               "FRC-CSF-ACP",
-              "FRC-CSF-BSL-b",
+              "FRC-CSF-BSL",
               "FRC-CSF-FFG",
               "FRC-CSF-RDY",
               "FRC-CSO-FCP",
@@ -108,15 +109,15 @@
               "IEC-CSO-DPR",
               "IEC-CSO-EFI",
               "IEC-CSO-EFR",
-              "IEC-CSO-FIR-b",
-              "IEC-CSO-IIR-b",
-              "IEC-CSO-OIR-b",
+              "IEC-CSO-FIR",
+              "IEC-CSO-IIR",
+              "IEC-CSO-OIR",
               "IVV-CSF-ACF",
-              "IVV-CSF-AIA-b",
+              "IVV-CSF-AIA",
               "IVV-CSF-MCA",
               "IVV-CSF-PCA",
               "IVV-CSO-DUS",
-              "IVV-CSO-FIA-b",
+              "IVV-CSO-FIA",
               "IVV-CSO-ICP",
               "IVV-CSO-RAA",
               "IVV-CSO-SEE",
@@ -171,12 +172,12 @@
               "VDR-CSO-RES",
               "VDR-CSO-SIR",
               "VDR-TFR-KEV",
-              "VDR-TFR-MVF-b",
+              "VDR-TFR-MVF",
               "VDR-TFR-NMV",
-              "VDR-TFR-PCD-b",
-              "VDR-TFR-PDD-b",
-              "VDR-TFR-PSD-b",
-              "VDR-TFR-PVR-b",
+              "VDR-TFR-PCD",
+              "VDR-TFR-PDD",
+              "VDR-TFR-PSD",
+              "VDR-TFR-PVR",
               "VDR-TFR-RMN",
               "VER-EVA-AIA",
               "VER-EVA-EFA",
@@ -191,18 +192,18 @@
               "VER-RPT-PER",
               "VER-RPT-RPD",
               "VER-RPT-VDT",
-              "VER-TFR-EVU-b",
-              "VER-TFR-IRI-b",
+              "VER-TFR-EVU",
+              "VER-TFR-IRI",
               "VER-TFR-MAV",
               "VER-TFR-MHR",
-              "VER-TFR-MRH-b",
-              "VER-TFR-NRI-b"
+              "VER-TFR-MRH",
+              "VER-TFR-NRI"
             ]
           }
         ]
       },
       {
-        "href": "#a622fc26-3d6c-4abc-94fb-bdaafb9f709b",
+        "href": "#16e8a27b-3b74-42dc-8236-83259084e1a2",
         "include-controls": [
           {
             "with-ids": [
@@ -375,6 +376,3253 @@
     "modify": {
       "alters": [
         {
+          "control-id": "CCM-QTR-MTG",
+          "removes": [
+            {
+              "by-id": "CCM-QTR-MTG_smt"
+            },
+            {
+              "by-name": "force",
+              "by-ns": "http://fedramp.gov/ns/oscal"
+            },
+            {
+              "by-name": "assessment-method"
+            }
+          ],
+          "adds": [
+            {
+              "position": "starting",
+              "parts": [
+                {
+                  "id": "CCM-QTR-MTG_smt",
+                  "name": "statement",
+                  "prose": "Providers SHOULD host a synchronous Quarterly Review every 3 months, open to all necessary parties, to review aspects of the most recent Ongoing Certification Reports that the provider determines are of the most relevance to agencies."
+                }
+              ]
+            },
+            {
+              "props": [
+                {
+                  "name": "force",
+                  "ns": "http://fedramp.gov/ns/oscal",
+                  "value": "SHOULD"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "control-id": "CDS-CSO-PUB",
+          "removes": [
+            {
+              "by-name": "item"
+            }
+          ],
+          "adds": [
+            {
+              "position": "ending",
+              "by-id": "CDS-CSO-PUB_smt",
+              "parts": [
+                {
+                  "name": "item",
+                  "prose": "1. FedRAMP ID\n2. Service Model\n3. Deployment Model\n4. Business Category\n5. UEI Number\n6. Sales Contact Information\n7. Security Contact Information\n8. Product Website Link\n9. Link to Product Logo (must be a valid image link, properly named, that will display in a browser without processing - transparent PNG preferred)\n10. Overall Service Description\n11. Detailed list of specific services and their security categories (see CDS-CSO-SVC (Public Service List))\n12. Overview of documentation supplied by the provider for the cloud service offering\n13. Link to Trust Center landing page that includes instructions on accessing information in the trust center\n14. Next Ongoing Certification Report date (see CCM-OCR-NRD (Next Report Date))\n15. Link to Secure Configuration Guidance\n16. Current FedRAMP Recognized independent assessment service"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "control-id": "CDS-CSO-AVR",
+          "removes": [
+            {
+              "by-id": "CDS-CSO-AVR_smt"
+            },
+            {
+              "by-name": "force",
+              "by-ns": "http://fedramp.gov/ns/oscal"
+            }
+          ],
+          "adds": [
+            {
+              "position": "starting",
+              "parts": [
+                {
+                  "id": "CDS-CSO-AVR_smt",
+                  "name": "statement",
+                  "prose": "Providers MUST maintain a web service, available to all necessary parties, that indicates current and historical availability of core services within the cloud service offering over at least the past 30 days, including availability incidents, in both human-readable and machine-readable formats; this service MUST be available even if the primary cloud service offering is unavailable."
+                }
+              ]
+            },
+            {
+              "props": [
+                {
+                  "name": "force",
+                  "ns": "http://fedramp.gov/ns/oscal",
+                  "value": "MUST"
+                }
+              ]
+            },
+            {
+              "parts": [
+                {
+                  "name": "guidance",
+                  "title": "Notes",
+                  "prose": "This service may be separate from the trust center."
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "control-id": "CDS-CSO-UTC",
+          "removes": [
+            {
+              "by-id": "CDS-CSO-UTC_smt"
+            },
+            {
+              "by-name": "force",
+              "by-ns": "http://fedramp.gov/ns/oscal"
+            }
+          ],
+          "adds": [
+            {
+              "position": "starting",
+              "parts": [
+                {
+                  "id": "CDS-CSO-UTC_smt",
+                  "name": "statement",
+                  "prose": "Providers MUST use a FedRAMP-compatible trust center to store and share FedRAMP Certification Data with all necessary parties."
+                }
+              ]
+            },
+            {
+              "props": [
+                {
+                  "name": "force",
+                  "ns": "http://fedramp.gov/ns/oscal",
+                  "value": "MUST"
+                }
+              ]
+            },
+            {
+              "parts": [
+                {
+                  "name": "guidance",
+                  "title": "Notes",
+                  "prose": "Rules for FedRAMP-Compatible Trust Centers are explained in the Certification Data Sharing Rules under the FedRAMP-Compatible Trust Centers section (id: CDS-TRC)."
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "control-id": "CDS-CSO-HAD",
+          "removes": [
+            {
+              "by-id": "CDS-CSO-HAD_smt"
+            },
+            {
+              "by-name": "force",
+              "by-ns": "http://fedramp.gov/ns/oscal"
+            }
+          ],
+          "adds": [
+            {
+              "position": "starting",
+              "parts": [
+                {
+                  "id": "CDS-CSO-HAD_smt",
+                  "name": "statement",
+                  "prose": "Providers MUST supply snapshots of FedRAMP Certification Data aligned to Ongoing Certification Reports to all necessary parties; these snapshots MUST be available for the duration of FedRAMP Certification."
+                }
+              ]
+            },
+            {
+              "props": [
+                {
+                  "name": "force",
+                  "ns": "http://fedramp.gov/ns/oscal",
+                  "value": "MUST"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "control-id": "CDS-CSO-PSM",
+          "removes": [
+            {
+              "by-id": "CDS-CSO-PSM_smt"
+            },
+            {
+              "by-name": "force",
+              "by-ns": "http://fedramp.gov/ns/oscal"
+            }
+          ],
+          "adds": [
+            {
+              "position": "starting",
+              "parts": [
+                {
+                  "id": "CDS-CSO-PSM_smt",
+                  "name": "statement",
+                  "prose": "Providers MAY supply per-service FedRAMP Certification materials."
+                }
+              ]
+            },
+            {
+              "props": [
+                {
+                  "name": "force",
+                  "ns": "http://fedramp.gov/ns/oscal",
+                  "value": "MAY"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "control-id": "CMU-CSO-UVM",
+          "removes": [
+            {
+              "by-id": "CMU-CSO-UVM_smt"
+            },
+            {
+              "by-name": "force",
+              "by-ns": "http://fedramp.gov/ns/oscal"
+            }
+          ],
+          "adds": [
+            {
+              "position": "starting",
+              "parts": [
+                {
+                  "id": "CMU-CSO-UVM_smt",
+                  "name": "statement",
+                  "prose": "Providers MAY use cryptographic modules or update streams of cryptographic modules with active validations under the NIST Cryptographic Module Validation Program when using cryptographic services to protect federal customer data."
+                }
+              ]
+            },
+            {
+              "props": [
+                {
+                  "name": "force",
+                  "ns": "http://fedramp.gov/ns/oscal",
+                  "value": "MAY"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "control-id": "CPO-CSO-OSA",
+          "removes": [
+            {
+              "by-id": "CPO-CSO-OSA_smt"
+            }
+          ],
+          "adds": [
+            {
+              "position": "starting",
+              "parts": [
+                {
+                  "id": "CPO-CSO-OSA_smt",
+                  "name": "statement",
+                  "prose": "Providers MUST also include the overall summary of their FedRAMP independent assessment, supplied by the assessor per IVV-IAS-OSA (Overall Summary of Assessment), in their Certification Package Overview."
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "control-id": "CPO-CSF-CPM",
+          "removes": [
+            {
+              "by-id": "CPO-CSF-CPM_smt"
+            },
+            {
+              "by-name": "timeframe_type",
+              "by-ns": "http://fedramp.gov/ns/oscal"
+            },
+            {
+              "by-name": "timeframe_num",
+              "by-ns": "http://fedramp.gov/ns/oscal"
+            }
+          ],
+          "adds": [
+            {
+              "position": "starting",
+              "parts": [
+                {
+                  "id": "CPO-CSF-CPM_smt",
+                  "name": "statement",
+                  "prose": "Providers MUST persistently maintain their FedRAMP Certification Package to ensure it is up to date and complete at least once every year."
+                }
+              ]
+            },
+            {
+              "props": [
+                {
+                  "name": "timeframe_type",
+                  "ns": "http://fedramp.gov/ns/oscal",
+                  "value": "years"
+                }
+              ]
+            },
+            {
+              "props": [
+                {
+                  "name": "timeframe_num",
+                  "ns": "http://fedramp.gov/ns/oscal",
+                  "value": "1"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "control-id": "FRC-APP-FIA",
+          "removes": [
+            {
+              "by-id": "FRC-APP-FIA_smt"
+            },
+            {
+              "by-name": "force",
+              "by-ns": "http://fedramp.gov/ns/oscal"
+            }
+          ],
+          "adds": [
+            {
+              "position": "starting",
+              "parts": [
+                {
+                  "id": "FRC-APP-FIA_smt",
+                  "name": "statement",
+                  "prose": "Providers MUST supply a fresh initial FedRAMP independent assessment that was completed by a FedRAMP Recognized independent assessment service within the previous 3 months."
+                }
+              ]
+            },
+            {
+              "props": [
+                {
+                  "name": "force",
+                  "ns": "http://fedramp.gov/ns/oscal",
+                  "value": "MUST"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "control-id": "FRC-CSF-BSL",
+          "removes": [
+            {
+              "by-id": "FRC-CSF-BSL_smt"
+            }
+          ],
+          "adds": [
+            {
+              "position": "starting",
+              "parts": [
+                {
+                  "id": "FRC-CSF-BSL_smt",
+                  "name": "statement",
+                  "prose": "Providers MUST include at least the following NIST SP 800-53 Rev. 5 controls in their Security Decision Record:"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "control-id": "IEC-CSO-IIR",
+          "removes": [
+            {
+              "by-id": "IEC-CSO-IIR_smt"
+            },
+            {
+              "by-name": "force",
+              "by-ns": "http://fedramp.gov/ns/oscal"
+            },
+            {
+              "by-name": "pain_timeframes",
+              "by-ns": "http://fedramp.gov/ns/oscal"
+            }
+          ],
+          "adds": [
+            {
+              "position": "starting",
+              "parts": [
+                {
+                  "id": "IEC-CSO-IIR_smt",
+                  "name": "statement",
+                  "prose": "Providers MUST responsibly notify all affected parties after identifying FedRAMP Reportable Incidents by providing an Initial Incident Report with as much of the following information that is available at the time of reporting and/or the current relevant status for each item:",
+                  "parts": [
+                    {
+                      "name": "item",
+                      "prose": "1. Contact information for the federal incident response coordinator.\n2. Provider's internally assigned tracking identifier\n3. Description of the incident\n4. Timeline of the incident, including start time, time and source of detection, time of completed FedRAMP Reportable Incident evaluation, and other major incident milestones determined by the provider\n5. Historically and currently estimated Potential Agency Impact N-rating (PAIN) of the incident, including an explanation of the evaluation following the requirements in IEC-CSO-EFI (Estimate Federal Impact) (if applicable)\n6. Functional impact to federal agency customers (include impact to confidentiality and/or integrity and the impacted federal customer data types)\n7. Estimated recovery plan, milestones, and timelines\n8. List of likely affected customer agencies"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "props": [
+                {
+                  "name": "force",
+                  "ns": "http://fedramp.gov/ns/oscal",
+                  "value": "MUST"
+                }
+              ]
+            },
+            {
+              "props": [
+                {
+                  "name": "pain_timeframes",
+                  "ns": "http://fedramp.gov/ns/oscal",
+                  "value": "{\"1\": {\"iir\": {\"timeframe_type\": \"bizdays\", \"timeframe_num\": 1, \"description\": \"Initial Incident Report\"}}, \"2\": {\"iir\": {\"timeframe_type\": \"bizdays\", \"timeframe_num\": 1, \"description\": \"Initial Incident Report\"}}, \"3\": {\"iir\": {\"timeframe_type\": \"hours\", \"timeframe_num\": 6, \"description\": \"Initial Incident Report\"}}, \"4\": {\"iir\": {\"timeframe_type\": \"hours\", \"timeframe_num\": 6, \"description\": \"Initial Incident Report\"}}, \"5\": {\"iir\": {\"timeframe_type\": \"hours\", \"timeframe_num\": 6, \"description\": \"Initial Incident Report\"}}}"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "control-id": "IEC-CSO-OIR",
+          "removes": [
+            {
+              "by-id": "IEC-CSO-OIR_smt"
+            },
+            {
+              "by-name": "force",
+              "by-ns": "http://fedramp.gov/ns/oscal"
+            },
+            {
+              "by-name": "pain_timeframes",
+              "by-ns": "http://fedramp.gov/ns/oscal"
+            }
+          ],
+          "adds": [
+            {
+              "position": "starting",
+              "parts": [
+                {
+                  "id": "IEC-CSO-OIR_smt",
+                  "name": "statement",
+                  "prose": "Providers MUST responsibly notify all affected parties of ongoing activity as new information becomes available during incident response for FedRAMP Reportable Incidents, including updates (or lack of updates) to all previously reported information and as much of the following additional information that is available and/or the current relevant status for each item:",
+                  "parts": [
+                    {
+                      "name": "item",
+                      "prose": "1. Observed incident activity\n2. Indicators of compromise\n3. Related Common Vulnerabilities and Exposures (CVE) identifier, if applicable\n4. Root cause\n5. Response and recovery activities"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "props": [
+                {
+                  "name": "force",
+                  "ns": "http://fedramp.gov/ns/oscal",
+                  "value": "MUST"
+                }
+              ]
+            },
+            {
+              "props": [
+                {
+                  "name": "pain_timeframes",
+                  "ns": "http://fedramp.gov/ns/oscal",
+                  "value": "{\"1\": {\"oir\": {\"timeframe_type\": \"bizdays\", \"timeframe_num\": 1, \"description\": \"Ongoing Incident Report\"}}, \"2\": {\"oir\": {\"timeframe_type\": \"bizdays\", \"timeframe_num\": 1, \"description\": \"Ongoing Incident Report\"}}, \"3\": {\"oir\": {\"timeframe_type\": \"bizdays\", \"timeframe_num\": 1, \"description\": \"Ongoing Incident Report\"}}, \"4\": {\"oir\": {\"timeframe_type\": \"bizdays\", \"timeframe_num\": 1, \"description\": \"Ongoing Incident Report\"}}, \"5\": {\"oir\": {\"timeframe_type\": \"bizdays\", \"timeframe_num\": 1, \"description\": \"Ongoing Incident Report\"}}}"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "control-id": "IEC-CSO-FIR",
+          "removes": [
+            {
+              "by-id": "IEC-CSO-FIR_smt"
+            },
+            {
+              "by-name": "pain_timeframes",
+              "by-ns": "http://fedramp.gov/ns/oscal"
+            }
+          ],
+          "adds": [
+            {
+              "position": "starting",
+              "parts": [
+                {
+                  "id": "IEC-CSO-FIR_smt",
+                  "name": "statement",
+                  "prose": "Providers MUST responsibly notify all affected parties by providing a Final Incident Report once the incident has been resolved and recovery is complete, including final updates to all previously reported information."
+                }
+              ]
+            },
+            {
+              "props": [
+                {
+                  "name": "pain_timeframes",
+                  "ns": "http://fedramp.gov/ns/oscal",
+                  "value": "{\"1\": {\"fir\": {\"timeframe_type\": \"bizdays\", \"timeframe_num\": 3, \"description\": \"Final Incident Report\"}}, \"2\": {\"fir\": {\"timeframe_type\": \"bizdays\", \"timeframe_num\": 3, \"description\": \"Final Incident Report\"}}, \"3\": {\"fir\": {\"timeframe_type\": \"bizdays\", \"timeframe_num\": 3, \"description\": \"Final Incident Report\"}}, \"4\": {\"fir\": {\"timeframe_type\": \"bizdays\", \"timeframe_num\": 3, \"description\": \"Final Incident Report\"}}, \"5\": {\"fir\": {\"timeframe_type\": \"bizdays\", \"timeframe_num\": 3, \"description\": \"Final Incident Report\"}}}"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "control-id": "IVV-CSO-FIA",
+          "removes": [
+            {
+              "by-id": "IVV-CSO-FIA_smt"
+            }
+          ],
+          "adds": [
+            {
+              "position": "starting",
+              "parts": [
+                {
+                  "id": "IVV-CSO-FIA_smt",
+                  "name": "statement",
+                  "prose": "Providers MUST persistently complete an independent verification and validation assessment of all applicable FedRAMP rules with a FedRAMP Recognized independent assessment service OR FedRAMP at least once per year; this is a FedRAMP independent assessment."
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "control-id": "IVV-CSF-AIA",
+          "removes": [
+            {
+              "by-id": "IVV-CSF-AIA_smt"
+            }
+          ],
+          "adds": [
+            {
+              "position": "starting",
+              "parts": [
+                {
+                  "id": "IVV-CSF-AIA_smt",
+                  "name": "statement",
+                  "prose": "Providers MUST include the following Rev5 Controls in a FedRAMP independent assessment at least once per year:"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "control-id": "SDR-CSO-FRR",
+          "removes": [
+            {
+              "by-name": "item"
+            }
+          ],
+          "adds": [
+            {
+              "position": "ending",
+              "by-id": "SDR-CSO-FRR_smt",
+              "parts": [
+                {
+                  "name": "item",
+                  "prose": "1. Explanation of how the rule is implemented, or an explanation of the reason and resulting risk to customers for not implementing the rule; partial implementations must include both.\n2. Verification that the implementation is appropriate for the rule, or that the reason for not implementing is accepted by a senior official.\n3. Validation that the implementation is in place and working as intended, or that the reason for not implementing is accepted by a senior official.\n4. Independent verification.\n5. Independent validation.\n6. Any responses or clarifications to the comments in the independent verification or validation.\n7. Rule-specific artifacts (if applicable)."
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "control-id": "VDR-TFR-NMV",
+          "removes": [
+            {
+              "by-id": "VDR-TFR-NMV_smt"
+            },
+            {
+              "by-name": "force",
+              "by-ns": "http://fedramp.gov/ns/oscal"
+            }
+          ],
+          "adds": [
+            {
+              "position": "starting",
+              "parts": [
+                {
+                  "id": "VDR-TFR-NMV_smt",
+                  "name": "statement",
+                  "prose": "Providers MUST verify and validate the status of non-machine-based information resources at least once every 3 months."
+                }
+              ]
+            },
+            {
+              "props": [
+                {
+                  "name": "force",
+                  "ns": "http://fedramp.gov/ns/oscal",
+                  "value": "MUST"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "control-id": "VDR-TFR-PDD",
+          "removes": [
+            {
+              "by-id": "VDR-TFR-PDD_smt"
+            },
+            {
+              "by-name": "timeframe_type",
+              "by-ns": "http://fedramp.gov/ns/oscal"
+            },
+            {
+              "by-name": "timeframe_num",
+              "by-ns": "http://fedramp.gov/ns/oscal"
+            }
+          ],
+          "adds": [
+            {
+              "position": "starting",
+              "parts": [
+                {
+                  "id": "VDR-TFR-PDD_smt",
+                  "name": "statement",
+                  "prose": "Providers SHOULD persistently perform vulnerability detection on all information resources that are likely to drift, at least once every month."
+                }
+              ]
+            },
+            {
+              "props": [
+                {
+                  "name": "timeframe_type",
+                  "ns": "http://fedramp.gov/ns/oscal",
+                  "value": "months"
+                }
+              ]
+            },
+            {
+              "props": [
+                {
+                  "name": "timeframe_num",
+                  "ns": "http://fedramp.gov/ns/oscal",
+                  "value": "1"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "control-id": "VDR-TFR-PCD",
+          "removes": [
+            {
+              "by-id": "VDR-TFR-PCD_smt"
+            },
+            {
+              "by-name": "timeframe_num",
+              "by-ns": "http://fedramp.gov/ns/oscal"
+            }
+          ],
+          "adds": [
+            {
+              "position": "starting",
+              "parts": [
+                {
+                  "id": "VDR-TFR-PCD_smt",
+                  "name": "statement",
+                  "prose": "Providers SHOULD persistently perform vulnerability detection on all information resources that are NOT likely to drift, at least once every 6 months."
+                }
+              ]
+            },
+            {
+              "props": [
+                {
+                  "name": "timeframe_num",
+                  "ns": "http://fedramp.gov/ns/oscal",
+                  "value": "6"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "control-id": "VDR-TFR-PVR",
+          "removes": [
+            {
+              "by-id": "VDR-TFR-PVR_smt"
+            },
+            {
+              "by-name": "pain_timeframes",
+              "by-ns": "http://fedramp.gov/ns/oscal"
+            }
+          ],
+          "adds": [
+            {
+              "position": "starting",
+              "parts": [
+                {
+                  "id": "VDR-TFR-PVR_smt",
+                  "name": "statement",
+                  "prose": "Providers SHOULD partially mitigate vulnerabilities, fully mitigate vulnerabilities, or remediate vulnerabilities to a lower potential agency impact within the timeframes from evaluation shown below, factoring for the current Potential Agency Impact N-rating as defined in VER-EVA-EPA (Estimate Potential Agency Impact), internet reachability, and likely exploitability:"
+                }
+              ]
+            },
+            {
+              "props": [
+                {
+                  "name": "pain_timeframes",
+                  "ns": "http://fedramp.gov/ns/oscal",
+                  "value": "{\"1\": {}, \"2\": {\"irv_lev\": {\"timeframe_type\": \"days\", \"timeframe_num\": 96, \"description\": \"Internet-Reachable Vulnerability + Likely Exploitable Vulnerability\"}, \"nirv_lev\": {\"timeframe_type\": \"days\", \"timeframe_num\": 160, \"description\": \"Not Internet-Reachable Vulnerability + Likely Exploitable Vulnerability\"}, \"nlev\": {\"timeframe_type\": \"days\", \"timeframe_num\": 192, \"description\": \"Not Likely Exploitable Vulnerability\"}}, \"3\": {\"irv_lev\": {\"timeframe_type\": \"days\", \"timeframe_num\": 32, \"description\": \"Internet-Reachable Vulnerability + Likely Exploitable Vulnerability\"}, \"nirv_lev\": {\"timeframe_type\": \"days\", \"timeframe_num\": 64, \"description\": \"Not Internet-Reachable Vulnerability + Likely Exploitable Vulnerability\"}, \"nlev\": {\"timeframe_type\": \"days\", \"timeframe_num\": 192, \"description\": \"Not Likely Exploitable Vulnerability\"}}, \"4\": {\"irv_lev\": {\"timeframe_type\": \"days\", \"timeframe_num\": 8, \"description\": \"Internet-Reachable Vulnerability + Likely Exploitable Vulnerability\"}, \"nirv_lev\": {\"timeframe_type\": \"days\", \"timeframe_num\": 32, \"description\": \"Not Internet-Reachable Vulnerability + Likely Exploitable Vulnerability\"}, \"nlev\": {\"timeframe_type\": \"days\", \"timeframe_num\": 64, \"description\": \"Not Likely Exploitable Vulnerability\"}}, \"5\": {\"irv_lev\": {\"timeframe_type\": \"days\", \"timeframe_num\": 4, \"description\": \"Internet-Reachable Vulnerability + Likely Exploitable Vulnerability\"}, \"nirv_lev\": {\"timeframe_type\": \"days\", \"timeframe_num\": 8, \"description\": \"Not Internet-Reachable Vulnerability + Likely Exploitable Vulnerability\"}, \"nlev\": {\"timeframe_type\": \"days\", \"timeframe_num\": 32, \"description\": \"Not Likely Exploitable Vulnerability\"}}}"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "control-id": "VDR-TFR-PSD",
+          "removes": [
+            {
+              "by-id": "VDR-TFR-PSD_smt"
+            },
+            {
+              "by-name": "timeframe_num",
+              "by-ns": "http://fedramp.gov/ns/oscal"
+            }
+          ],
+          "adds": [
+            {
+              "position": "starting",
+              "parts": [
+                {
+                  "id": "VDR-TFR-PSD_smt",
+                  "name": "statement",
+                  "prose": "Providers SHOULD persistently perform vulnerability detection on representative samples of similar machine-based information resources, at least once every 7 days."
+                }
+              ]
+            },
+            {
+              "props": [
+                {
+                  "name": "timeframe_num",
+                  "ns": "http://fedramp.gov/ns/oscal",
+                  "value": "7"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "control-id": "VDR-TFR-MVF",
+          "removes": [
+            {
+              "by-id": "VDR-TFR-MVF_smt"
+            },
+            {
+              "by-name": "force",
+              "by-ns": "http://fedramp.gov/ns/oscal"
+            },
+            {
+              "by-name": "timeframe_type",
+              "by-ns": "http://fedramp.gov/ns/oscal"
+            },
+            {
+              "by-name": "timeframe_num",
+              "by-ns": "http://fedramp.gov/ns/oscal"
+            }
+          ],
+          "adds": [
+            {
+              "position": "starting",
+              "parts": [
+                {
+                  "id": "VDR-TFR-MVF_smt",
+                  "name": "statement",
+                  "prose": "Providers SHOULD verify and validate the status of machine-based information resources at least once every month."
+                }
+              ]
+            },
+            {
+              "props": [
+                {
+                  "name": "force",
+                  "ns": "http://fedramp.gov/ns/oscal",
+                  "value": "SHOULD"
+                }
+              ]
+            },
+            {
+              "props": [
+                {
+                  "name": "timeframe_type",
+                  "ns": "http://fedramp.gov/ns/oscal",
+                  "value": "months"
+                }
+              ]
+            },
+            {
+              "props": [
+                {
+                  "name": "timeframe_num",
+                  "ns": "http://fedramp.gov/ns/oscal",
+                  "value": "1"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "control-id": "VER-TFR-MRH",
+          "removes": [
+            {
+              "by-id": "VER-TFR-MRH_smt"
+            },
+            {
+              "by-name": "timeframe_type",
+              "by-ns": "http://fedramp.gov/ns/oscal"
+            },
+            {
+              "by-name": "timeframe_num",
+              "by-ns": "http://fedramp.gov/ns/oscal"
+            }
+          ],
+          "adds": [
+            {
+              "position": "starting",
+              "parts": [
+                {
+                  "id": "VER-TFR-MRH_smt",
+                  "name": "statement",
+                  "prose": "Providers SHOULD make all recent historical vulnerability detection and response activity available in JSON format for automated retrieval by all necessary parties (e.g. using an API service or similar); this information SHOULD be updated persistently, at least once every month."
+                }
+              ]
+            },
+            {
+              "props": [
+                {
+                  "name": "timeframe_type",
+                  "ns": "http://fedramp.gov/ns/oscal",
+                  "value": "months"
+                }
+              ]
+            },
+            {
+              "props": [
+                {
+                  "name": "timeframe_num",
+                  "ns": "http://fedramp.gov/ns/oscal",
+                  "value": "1"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "control-id": "VER-TFR-EVU",
+          "removes": [
+            {
+              "by-id": "VER-TFR-EVU_smt"
+            },
+            {
+              "by-name": "timeframe_num",
+              "by-ns": "http://fedramp.gov/ns/oscal"
+            }
+          ],
+          "adds": [
+            {
+              "position": "starting",
+              "parts": [
+                {
+                  "id": "VER-TFR-EVU_smt",
+                  "name": "statement",
+                  "prose": "Providers SHOULD evaluate ALL vulnerabilities as required by VER-EVA (Evaluation) within 7 days of detection."
+                }
+              ]
+            },
+            {
+              "props": [
+                {
+                  "name": "timeframe_num",
+                  "ns": "http://fedramp.gov/ns/oscal",
+                  "value": "7"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "control-id": "VER-TFR-IRI",
+          "removes": [
+            {
+              "by-id": "VER-TFR-IRI_smt"
+            },
+            {
+              "by-name": "force",
+              "by-ns": "http://fedramp.gov/ns/oscal"
+            }
+          ],
+          "adds": [
+            {
+              "position": "starting",
+              "parts": [
+                {
+                  "id": "VER-TFR-IRI_smt",
+                  "name": "statement",
+                  "prose": "Providers MAY treat internet-reachable likely exploitable vulnerabilities where Potential Agency Impact N-rating > 3 as a FedRAMP Reportable Incident until they are partially mitigated vulnerabilities at N3 or below."
+                }
+              ]
+            },
+            {
+              "props": [
+                {
+                  "name": "force",
+                  "ns": "http://fedramp.gov/ns/oscal",
+                  "value": "MAY"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "control-id": "VER-TFR-NRI",
+          "removes": [
+            {
+              "by-id": "VER-TFR-NRI_smt"
+            },
+            {
+              "by-name": "force",
+              "by-ns": "http://fedramp.gov/ns/oscal"
+            }
+          ],
+          "adds": [
+            {
+              "position": "starting",
+              "parts": [
+                {
+                  "id": "VER-TFR-NRI_smt",
+                  "name": "statement",
+                  "prose": "Providers MAY treat likely exploitable vulnerabilities that are NOT internet-reachable where Potential Agency Impact N-rating = 5 as a FedRAMP Reportable Incident until they are partially mitigated vulnerabilities at N4 or below."
+                }
+              ]
+            },
+            {
+              "props": [
+                {
+                  "name": "force",
+                  "ns": "http://fedramp.gov/ns/oscal",
+                  "value": "MAY"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "control-id": "ac-6.1",
+          "adds": [
+            {
+              "props": [
+                {
+                  "name": "force",
+                  "ns": "http://fedramp.gov/ns/oscal",
+                  "value": "MAY"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "control-id": "ac-20",
+          "adds": [
+            {
+              "props": [
+                {
+                  "name": "force",
+                  "ns": "http://fedramp.gov/ns/oscal",
+                  "value": "MUST"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "control-id": "ac-6.2",
+          "adds": [
+            {
+              "props": [
+                {
+                  "name": "force",
+                  "ns": "http://fedramp.gov/ns/oscal",
+                  "value": "MAY"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "control-id": "ac-6.8",
+          "adds": [
+            {
+              "props": [
+                {
+                  "name": "force",
+                  "ns": "http://fedramp.gov/ns/oscal",
+                  "value": "MAY"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "control-id": "ac-1",
+          "adds": [
+            {
+              "props": [
+                {
+                  "name": "force",
+                  "ns": "http://fedramp.gov/ns/oscal",
+                  "value": "MUST"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "control-id": "ac-2",
+          "adds": [
+            {
+              "props": [
+                {
+                  "name": "force",
+                  "ns": "http://fedramp.gov/ns/oscal",
+                  "value": "MUST"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "control-id": "ac-2.1",
+          "adds": [
+            {
+              "props": [
+                {
+                  "name": "force",
+                  "ns": "http://fedramp.gov/ns/oscal",
+                  "value": "MAY"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "control-id": "ac-2.2",
+          "adds": [
+            {
+              "props": [
+                {
+                  "name": "force",
+                  "ns": "http://fedramp.gov/ns/oscal",
+                  "value": "MAY"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "control-id": "ac-2.3",
+          "adds": [
+            {
+              "props": [
+                {
+                  "name": "force",
+                  "ns": "http://fedramp.gov/ns/oscal",
+                  "value": "MAY"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "control-id": "ac-2.4",
+          "adds": [
+            {
+              "props": [
+                {
+                  "name": "force",
+                  "ns": "http://fedramp.gov/ns/oscal",
+                  "value": "MAY"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "control-id": "ac-2.5",
+          "adds": [
+            {
+              "props": [
+                {
+                  "name": "force",
+                  "ns": "http://fedramp.gov/ns/oscal",
+                  "value": "MAY"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "control-id": "ac-2.7",
+          "adds": [
+            {
+              "props": [
+                {
+                  "name": "force",
+                  "ns": "http://fedramp.gov/ns/oscal",
+                  "value": "MAY"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "control-id": "ac-2.9",
+          "adds": [
+            {
+              "props": [
+                {
+                  "name": "force",
+                  "ns": "http://fedramp.gov/ns/oscal",
+                  "value": "MAY"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "control-id": "ac-2.11",
+          "adds": [
+            {
+              "props": [
+                {
+                  "name": "force",
+                  "ns": "http://fedramp.gov/ns/oscal",
+                  "value": "MAY"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "control-id": "ac-2.12",
+          "adds": [
+            {
+              "props": [
+                {
+                  "name": "force",
+                  "ns": "http://fedramp.gov/ns/oscal",
+                  "value": "MAY"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "control-id": "ac-2.13",
+          "adds": [
+            {
+              "props": [
+                {
+                  "name": "force",
+                  "ns": "http://fedramp.gov/ns/oscal",
+                  "value": "MAY"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "control-id": "ac-3",
+          "adds": [
+            {
+              "props": [
+                {
+                  "name": "force",
+                  "ns": "http://fedramp.gov/ns/oscal",
+                  "value": "MUST"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "control-id": "ac-4",
+          "adds": [
+            {
+              "props": [
+                {
+                  "name": "force",
+                  "ns": "http://fedramp.gov/ns/oscal",
+                  "value": "MAY"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "control-id": "ac-4.4",
+          "adds": [
+            {
+              "props": [
+                {
+                  "name": "force",
+                  "ns": "http://fedramp.gov/ns/oscal",
+                  "value": "MAY"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "control-id": "ac-4.21",
+          "adds": [
+            {
+              "props": [
+                {
+                  "name": "force",
+                  "ns": "http://fedramp.gov/ns/oscal",
+                  "value": "MAY"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "control-id": "ac-5",
+          "adds": [
+            {
+              "props": [
+                {
+                  "name": "force",
+                  "ns": "http://fedramp.gov/ns/oscal",
+                  "value": "MAY"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "control-id": "ac-6",
+          "adds": [
+            {
+              "props": [
+                {
+                  "name": "force",
+                  "ns": "http://fedramp.gov/ns/oscal",
+                  "value": "MAY"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "control-id": "ac-6.3",
+          "adds": [
+            {
+              "props": [
+                {
+                  "name": "force",
+                  "ns": "http://fedramp.gov/ns/oscal",
+                  "value": "MAY"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "control-id": "ac-6.5",
+          "adds": [
+            {
+              "props": [
+                {
+                  "name": "force",
+                  "ns": "http://fedramp.gov/ns/oscal",
+                  "value": "MAY"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "control-id": "ac-6.7",
+          "adds": [
+            {
+              "props": [
+                {
+                  "name": "force",
+                  "ns": "http://fedramp.gov/ns/oscal",
+                  "value": "MAY"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "control-id": "ac-6.9",
+          "adds": [
+            {
+              "props": [
+                {
+                  "name": "force",
+                  "ns": "http://fedramp.gov/ns/oscal",
+                  "value": "MAY"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "control-id": "ac-6.10",
+          "adds": [
+            {
+              "props": [
+                {
+                  "name": "force",
+                  "ns": "http://fedramp.gov/ns/oscal",
+                  "value": "MAY"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "control-id": "ac-7",
+          "adds": [
+            {
+              "props": [
+                {
+                  "name": "force",
+                  "ns": "http://fedramp.gov/ns/oscal",
+                  "value": "MUST"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "control-id": "ac-8",
+          "adds": [
+            {
+              "props": [
+                {
+                  "name": "force",
+                  "ns": "http://fedramp.gov/ns/oscal",
+                  "value": "MUST"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "control-id": "ac-10",
+          "adds": [
+            {
+              "props": [
+                {
+                  "name": "force",
+                  "ns": "http://fedramp.gov/ns/oscal",
+                  "value": "MAY"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "control-id": "ac-11",
+          "adds": [
+            {
+              "props": [
+                {
+                  "name": "force",
+                  "ns": "http://fedramp.gov/ns/oscal",
+                  "value": "MAY"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "control-id": "ac-11.1",
+          "adds": [
+            {
+              "props": [
+                {
+                  "name": "force",
+                  "ns": "http://fedramp.gov/ns/oscal",
+                  "value": "MAY"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "control-id": "ac-12",
+          "adds": [
+            {
+              "props": [
+                {
+                  "name": "force",
+                  "ns": "http://fedramp.gov/ns/oscal",
+                  "value": "MAY"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "control-id": "ac-14",
+          "adds": [
+            {
+              "props": [
+                {
+                  "name": "force",
+                  "ns": "http://fedramp.gov/ns/oscal",
+                  "value": "MUST"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "control-id": "ac-17",
+          "adds": [
+            {
+              "props": [
+                {
+                  "name": "force",
+                  "ns": "http://fedramp.gov/ns/oscal",
+                  "value": "MUST"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "control-id": "ac-17.1",
+          "adds": [
+            {
+              "props": [
+                {
+                  "name": "force",
+                  "ns": "http://fedramp.gov/ns/oscal",
+                  "value": "MAY"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "control-id": "ac-17.2",
+          "adds": [
+            {
+              "props": [
+                {
+                  "name": "force",
+                  "ns": "http://fedramp.gov/ns/oscal",
+                  "value": "MAY"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "control-id": "ac-17.3",
+          "adds": [
+            {
+              "props": [
+                {
+                  "name": "force",
+                  "ns": "http://fedramp.gov/ns/oscal",
+                  "value": "MAY"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "control-id": "ac-17.4",
+          "adds": [
+            {
+              "props": [
+                {
+                  "name": "force",
+                  "ns": "http://fedramp.gov/ns/oscal",
+                  "value": "MAY"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "control-id": "ac-18",
+          "adds": [
+            {
+              "props": [
+                {
+                  "name": "force",
+                  "ns": "http://fedramp.gov/ns/oscal",
+                  "value": "MUST"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "control-id": "ac-18.1",
+          "adds": [
+            {
+              "props": [
+                {
+                  "name": "force",
+                  "ns": "http://fedramp.gov/ns/oscal",
+                  "value": "MAY"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "control-id": "ac-18.3",
+          "adds": [
+            {
+              "props": [
+                {
+                  "name": "force",
+                  "ns": "http://fedramp.gov/ns/oscal",
+                  "value": "MAY"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "control-id": "ac-18.4",
+          "adds": [
+            {
+              "props": [
+                {
+                  "name": "force",
+                  "ns": "http://fedramp.gov/ns/oscal",
+                  "value": "MAY"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "control-id": "ac-18.5",
+          "adds": [
+            {
+              "props": [
+                {
+                  "name": "force",
+                  "ns": "http://fedramp.gov/ns/oscal",
+                  "value": "MAY"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "control-id": "ac-19",
+          "adds": [
+            {
+              "props": [
+                {
+                  "name": "force",
+                  "ns": "http://fedramp.gov/ns/oscal",
+                  "value": "MUST"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "control-id": "ac-19.5",
+          "adds": [
+            {
+              "props": [
+                {
+                  "name": "force",
+                  "ns": "http://fedramp.gov/ns/oscal",
+                  "value": "MAY"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "control-id": "ac-20.1",
+          "adds": [
+            {
+              "props": [
+                {
+                  "name": "force",
+                  "ns": "http://fedramp.gov/ns/oscal",
+                  "value": "MAY"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "control-id": "ac-20.2",
+          "adds": [
+            {
+              "props": [
+                {
+                  "name": "force",
+                  "ns": "http://fedramp.gov/ns/oscal",
+                  "value": "MAY"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "control-id": "ac-21",
+          "adds": [
+            {
+              "props": [
+                {
+                  "name": "force",
+                  "ns": "http://fedramp.gov/ns/oscal",
+                  "value": "MAY"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "control-id": "ac-22",
+          "adds": [
+            {
+              "props": [
+                {
+                  "name": "force",
+                  "ns": "http://fedramp.gov/ns/oscal",
+                  "value": "MUST"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "control-id": "au-6",
+          "adds": [
+            {
+              "props": [
+                {
+                  "name": "force",
+                  "ns": "http://fedramp.gov/ns/oscal",
+                  "value": "MUST"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "control-id": "au-6.5",
+          "adds": [
+            {
+              "props": [
+                {
+                  "name": "force",
+                  "ns": "http://fedramp.gov/ns/oscal",
+                  "value": "MAY"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "control-id": "au-10",
+          "adds": [
+            {
+              "props": [
+                {
+                  "name": "force",
+                  "ns": "http://fedramp.gov/ns/oscal",
+                  "value": "MAY"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "control-id": "au-12",
+          "adds": [
+            {
+              "props": [
+                {
+                  "name": "force",
+                  "ns": "http://fedramp.gov/ns/oscal",
+                  "value": "MUST"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "control-id": "au-1",
+          "adds": [
+            {
+              "props": [
+                {
+                  "name": "force",
+                  "ns": "http://fedramp.gov/ns/oscal",
+                  "value": "MUST"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "control-id": "au-2",
+          "adds": [
+            {
+              "props": [
+                {
+                  "name": "force",
+                  "ns": "http://fedramp.gov/ns/oscal",
+                  "value": "MUST"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "control-id": "au-3",
+          "adds": [
+            {
+              "props": [
+                {
+                  "name": "force",
+                  "ns": "http://fedramp.gov/ns/oscal",
+                  "value": "MUST"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "control-id": "au-3.1",
+          "adds": [
+            {
+              "props": [
+                {
+                  "name": "force",
+                  "ns": "http://fedramp.gov/ns/oscal",
+                  "value": "MAY"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "control-id": "au-4",
+          "adds": [
+            {
+              "props": [
+                {
+                  "name": "force",
+                  "ns": "http://fedramp.gov/ns/oscal",
+                  "value": "MUST"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "control-id": "au-5",
+          "adds": [
+            {
+              "props": [
+                {
+                  "name": "force",
+                  "ns": "http://fedramp.gov/ns/oscal",
+                  "value": "MUST"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "control-id": "au-5.1",
+          "adds": [
+            {
+              "props": [
+                {
+                  "name": "force",
+                  "ns": "http://fedramp.gov/ns/oscal",
+                  "value": "MAY"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "control-id": "au-5.2",
+          "adds": [
+            {
+              "props": [
+                {
+                  "name": "force",
+                  "ns": "http://fedramp.gov/ns/oscal",
+                  "value": "MAY"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "control-id": "au-6.1",
+          "adds": [
+            {
+              "props": [
+                {
+                  "name": "force",
+                  "ns": "http://fedramp.gov/ns/oscal",
+                  "value": "MAY"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "control-id": "au-6.3",
+          "adds": [
+            {
+              "props": [
+                {
+                  "name": "force",
+                  "ns": "http://fedramp.gov/ns/oscal",
+                  "value": "MAY"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "control-id": "au-6.4",
+          "adds": [
+            {
+              "props": [
+                {
+                  "name": "force",
+                  "ns": "http://fedramp.gov/ns/oscal",
+                  "value": "MAY"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "control-id": "au-6.6",
+          "adds": [
+            {
+              "props": [
+                {
+                  "name": "force",
+                  "ns": "http://fedramp.gov/ns/oscal",
+                  "value": "MAY"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "control-id": "au-6.7",
+          "adds": [
+            {
+              "props": [
+                {
+                  "name": "force",
+                  "ns": "http://fedramp.gov/ns/oscal",
+                  "value": "MAY"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "control-id": "au-7",
+          "adds": [
+            {
+              "props": [
+                {
+                  "name": "force",
+                  "ns": "http://fedramp.gov/ns/oscal",
+                  "value": "MAY"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "control-id": "au-7.1",
+          "adds": [
+            {
+              "props": [
+                {
+                  "name": "force",
+                  "ns": "http://fedramp.gov/ns/oscal",
+                  "value": "MAY"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "control-id": "au-8",
+          "adds": [
+            {
+              "props": [
+                {
+                  "name": "force",
+                  "ns": "http://fedramp.gov/ns/oscal",
+                  "value": "MUST"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "control-id": "au-9",
+          "adds": [
+            {
+              "props": [
+                {
+                  "name": "force",
+                  "ns": "http://fedramp.gov/ns/oscal",
+                  "value": "MUST"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "control-id": "au-9.2",
+          "adds": [
+            {
+              "props": [
+                {
+                  "name": "force",
+                  "ns": "http://fedramp.gov/ns/oscal",
+                  "value": "MAY"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "control-id": "au-9.3",
+          "adds": [
+            {
+              "props": [
+                {
+                  "name": "force",
+                  "ns": "http://fedramp.gov/ns/oscal",
+                  "value": "MAY"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "control-id": "au-9.4",
+          "adds": [
+            {
+              "props": [
+                {
+                  "name": "force",
+                  "ns": "http://fedramp.gov/ns/oscal",
+                  "value": "MAY"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "control-id": "au-11",
+          "adds": [
+            {
+              "props": [
+                {
+                  "name": "force",
+                  "ns": "http://fedramp.gov/ns/oscal",
+                  "value": "MUST"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "control-id": "au-12.1",
+          "adds": [
+            {
+              "props": [
+                {
+                  "name": "force",
+                  "ns": "http://fedramp.gov/ns/oscal",
+                  "value": "MAY"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "control-id": "au-12.3",
+          "adds": [
+            {
+              "props": [
+                {
+                  "name": "force",
+                  "ns": "http://fedramp.gov/ns/oscal",
+                  "value": "MAY"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "control-id": "ca-7",
+          "adds": [
+            {
+              "props": [
+                {
+                  "name": "force",
+                  "ns": "http://fedramp.gov/ns/oscal",
+                  "value": "MUST"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "control-id": "ca-8",
+          "adds": [
+            {
+              "props": [
+                {
+                  "name": "force",
+                  "ns": "http://fedramp.gov/ns/oscal",
+                  "value": "MUST"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "control-id": "ca-2",
+          "adds": [
+            {
+              "props": [
+                {
+                  "name": "force",
+                  "ns": "http://fedramp.gov/ns/oscal",
+                  "value": "MUST"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "control-id": "ca-2.3",
+          "adds": [
+            {
+              "props": [
+                {
+                  "name": "force",
+                  "ns": "http://fedramp.gov/ns/oscal",
+                  "value": "MAY"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "control-id": "ca-1",
+          "adds": [
+            {
+              "props": [
+                {
+                  "name": "force",
+                  "ns": "http://fedramp.gov/ns/oscal",
+                  "value": "MUST"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "control-id": "ca-2.1",
+          "adds": [
+            {
+              "props": [
+                {
+                  "name": "force",
+                  "ns": "http://fedramp.gov/ns/oscal",
+                  "value": "MUST"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "control-id": "ca-2.2",
+          "adds": [
+            {
+              "props": [
+                {
+                  "name": "force",
+                  "ns": "http://fedramp.gov/ns/oscal",
+                  "value": "MAY"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "control-id": "ca-3",
+          "adds": [
+            {
+              "props": [
+                {
+                  "name": "force",
+                  "ns": "http://fedramp.gov/ns/oscal",
+                  "value": "MUST"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "control-id": "ca-3.6",
+          "adds": [
+            {
+              "props": [
+                {
+                  "name": "force",
+                  "ns": "http://fedramp.gov/ns/oscal",
+                  "value": "MAY"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "control-id": "ca-6",
+          "adds": [
+            {
+              "props": [
+                {
+                  "name": "force",
+                  "ns": "http://fedramp.gov/ns/oscal",
+                  "value": "MUST"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "control-id": "ca-7.1",
+          "adds": [
+            {
+              "props": [
+                {
+                  "name": "force",
+                  "ns": "http://fedramp.gov/ns/oscal",
+                  "value": "MAY"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "control-id": "ca-7.4",
+          "adds": [
+            {
+              "props": [
+                {
+                  "name": "force",
+                  "ns": "http://fedramp.gov/ns/oscal",
+                  "value": "MUST"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "control-id": "ca-8.1",
+          "adds": [
+            {
+              "props": [
+                {
+                  "name": "force",
+                  "ns": "http://fedramp.gov/ns/oscal",
+                  "value": "MAY"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "control-id": "ca-8.2",
+          "adds": [
+            {
+              "props": [
+                {
+                  "name": "force",
+                  "ns": "http://fedramp.gov/ns/oscal",
+                  "value": "MAY"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "control-id": "ca-9",
+          "adds": [
+            {
+              "props": [
+                {
+                  "name": "force",
+                  "ns": "http://fedramp.gov/ns/oscal",
+                  "value": "MUST"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "control-id": "cm-1",
+          "adds": [
+            {
+              "props": [
+                {
+                  "name": "force",
+                  "ns": "http://fedramp.gov/ns/oscal",
+                  "value": "MUST"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "control-id": "cm-8",
+          "adds": [
+            {
+              "props": [
+                {
+                  "name": "force",
+                  "ns": "http://fedramp.gov/ns/oscal",
+                  "value": "MUST"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "control-id": "cm-11",
+          "adds": [
+            {
+              "props": [
+                {
+                  "name": "force",
+                  "ns": "http://fedramp.gov/ns/oscal",
+                  "value": "MUST"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "control-id": "cm-12",
+          "adds": [
+            {
+              "props": [
+                {
+                  "name": "force",
+                  "ns": "http://fedramp.gov/ns/oscal",
+                  "value": "MAY"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "control-id": "cm-12.1",
+          "adds": [
+            {
+              "props": [
+                {
+                  "name": "force",
+                  "ns": "http://fedramp.gov/ns/oscal",
+                  "value": "MAY"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "control-id": "cm-14",
+          "adds": [
+            {
+              "props": [
+                {
+                  "name": "force",
+                  "ns": "http://fedramp.gov/ns/oscal",
+                  "value": "MAY"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "control-id": "cm-2",
+          "adds": [
+            {
+              "props": [
+                {
+                  "name": "force",
+                  "ns": "http://fedramp.gov/ns/oscal",
+                  "value": "MUST"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "control-id": "cm-2.2",
+          "adds": [
+            {
+              "props": [
+                {
+                  "name": "force",
+                  "ns": "http://fedramp.gov/ns/oscal",
+                  "value": "MAY"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "control-id": "cm-2.3",
+          "adds": [
+            {
+              "props": [
+                {
+                  "name": "force",
+                  "ns": "http://fedramp.gov/ns/oscal",
+                  "value": "MAY"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "control-id": "cm-2.7",
+          "adds": [
+            {
+              "props": [
+                {
+                  "name": "force",
+                  "ns": "http://fedramp.gov/ns/oscal",
+                  "value": "MAY"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "control-id": "cm-3",
+          "adds": [
+            {
+              "props": [
+                {
+                  "name": "force",
+                  "ns": "http://fedramp.gov/ns/oscal",
+                  "value": "MAY"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "control-id": "cm-3.1",
+          "adds": [
+            {
+              "props": [
+                {
+                  "name": "force",
+                  "ns": "http://fedramp.gov/ns/oscal",
+                  "value": "MAY"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "control-id": "cm-3.2",
+          "adds": [
+            {
+              "props": [
+                {
+                  "name": "force",
+                  "ns": "http://fedramp.gov/ns/oscal",
+                  "value": "MAY"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "control-id": "cm-3.4",
+          "adds": [
+            {
+              "props": [
+                {
+                  "name": "force",
+                  "ns": "http://fedramp.gov/ns/oscal",
+                  "value": "MAY"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "control-id": "cm-3.6",
+          "adds": [
+            {
+              "props": [
+                {
+                  "name": "force",
+                  "ns": "http://fedramp.gov/ns/oscal",
+                  "value": "MAY"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "control-id": "cm-4",
+          "adds": [
+            {
+              "props": [
+                {
+                  "name": "force",
+                  "ns": "http://fedramp.gov/ns/oscal",
+                  "value": "MUST"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "control-id": "cm-4.1",
+          "adds": [
+            {
+              "props": [
+                {
+                  "name": "force",
+                  "ns": "http://fedramp.gov/ns/oscal",
+                  "value": "MAY"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "control-id": "cm-4.2",
+          "adds": [
+            {
+              "props": [
+                {
+                  "name": "force",
+                  "ns": "http://fedramp.gov/ns/oscal",
+                  "value": "MAY"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "control-id": "cm-5",
+          "adds": [
+            {
+              "props": [
+                {
+                  "name": "force",
+                  "ns": "http://fedramp.gov/ns/oscal",
+                  "value": "MUST"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "control-id": "cm-5.1",
+          "adds": [
+            {
+              "props": [
+                {
+                  "name": "force",
+                  "ns": "http://fedramp.gov/ns/oscal",
+                  "value": "MAY"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "control-id": "cm-5.5",
+          "adds": [
+            {
+              "props": [
+                {
+                  "name": "force",
+                  "ns": "http://fedramp.gov/ns/oscal",
+                  "value": "MAY"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "control-id": "cm-6",
+          "adds": [
+            {
+              "props": [
+                {
+                  "name": "force",
+                  "ns": "http://fedramp.gov/ns/oscal",
+                  "value": "MUST"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "control-id": "cm-6.1",
+          "adds": [
+            {
+              "props": [
+                {
+                  "name": "force",
+                  "ns": "http://fedramp.gov/ns/oscal",
+                  "value": "MAY"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "control-id": "cm-6.2",
+          "adds": [
+            {
+              "props": [
+                {
+                  "name": "force",
+                  "ns": "http://fedramp.gov/ns/oscal",
+                  "value": "MAY"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "control-id": "cm-7",
+          "adds": [
+            {
+              "props": [
+                {
+                  "name": "force",
+                  "ns": "http://fedramp.gov/ns/oscal",
+                  "value": "MUST"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "control-id": "cm-7.1",
+          "adds": [
+            {
+              "props": [
+                {
+                  "name": "force",
+                  "ns": "http://fedramp.gov/ns/oscal",
+                  "value": "MAY"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "control-id": "cm-7.2",
+          "adds": [
+            {
+              "props": [
+                {
+                  "name": "force",
+                  "ns": "http://fedramp.gov/ns/oscal",
+                  "value": "MAY"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "control-id": "cm-7.5",
+          "adds": [
+            {
+              "props": [
+                {
+                  "name": "force",
+                  "ns": "http://fedramp.gov/ns/oscal",
+                  "value": "MAY"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "control-id": "cm-8.1",
+          "adds": [
+            {
+              "props": [
+                {
+                  "name": "force",
+                  "ns": "http://fedramp.gov/ns/oscal",
+                  "value": "MAY"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "control-id": "cm-8.2",
+          "adds": [
+            {
+              "props": [
+                {
+                  "name": "force",
+                  "ns": "http://fedramp.gov/ns/oscal",
+                  "value": "MAY"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "control-id": "cm-8.3",
+          "adds": [
+            {
+              "props": [
+                {
+                  "name": "force",
+                  "ns": "http://fedramp.gov/ns/oscal",
+                  "value": "MAY"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "control-id": "cm-8.4",
+          "adds": [
+            {
+              "props": [
+                {
+                  "name": "force",
+                  "ns": "http://fedramp.gov/ns/oscal",
+                  "value": "MAY"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "control-id": "cm-9",
+          "adds": [
+            {
+              "props": [
+                {
+                  "name": "force",
+                  "ns": "http://fedramp.gov/ns/oscal",
+                  "value": "MAY"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "control-id": "cm-10",
+          "adds": [
+            {
+              "props": [
+                {
+                  "name": "force",
+                  "ns": "http://fedramp.gov/ns/oscal",
+                  "value": "MUST"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "control-id": "cp-7.1",
+          "adds": [
+            {
+              "props": [
+                {
+                  "name": "force",
+                  "ns": "http://fedramp.gov/ns/oscal",
+                  "value": "MAY"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "control-id": "cp-2.3",
+          "adds": [
+            {
+              "props": [
+                {
+                  "name": "force",
+                  "ns": "http://fedramp.gov/ns/oscal",
+                  "value": "MAY"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "control-id": "cp-10.4",
+          "adds": [
+            {
+              "props": [
+                {
+                  "name": "force",
+                  "ns": "http://fedramp.gov/ns/oscal",
+                  "value": "MAY"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "control-id": "cp-1",
+          "adds": [
+            {
+              "props": [
+                {
+                  "name": "force",
+                  "ns": "http://fedramp.gov/ns/oscal",
+                  "value": "MUST"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "control-id": "cp-2",
+          "adds": [
+            {
+              "props": [
+                {
+                  "name": "force",
+                  "ns": "http://fedramp.gov/ns/oscal",
+                  "value": "MUST"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "control-id": "cp-2.1",
+          "adds": [
+            {
+              "props": [
+                {
+                  "name": "force",
+                  "ns": "http://fedramp.gov/ns/oscal",
+                  "value": "MAY"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "control-id": "cp-2.2",
+          "adds": [
+            {
+              "props": [
+                {
+                  "name": "force",
+                  "ns": "http://fedramp.gov/ns/oscal",
+                  "value": "MAY"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "control-id": "cp-2.5",
+          "adds": [
+            {
+              "props": [
+                {
+                  "name": "force",
+                  "ns": "http://fedramp.gov/ns/oscal",
+                  "value": "MAY"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "control-id": "cp-2.8",
+          "adds": [
+            {
+              "props": [
+                {
+                  "name": "force",
+                  "ns": "http://fedramp.gov/ns/oscal",
+                  "value": "MAY"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "control-id": "cp-3",
+          "adds": [
+            {
+              "props": [
+                {
+                  "name": "force",
+                  "ns": "http://fedramp.gov/ns/oscal",
+                  "value": "MUST"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "control-id": "cp-3.1",
+          "adds": [
+            {
+              "props": [
+                {
+                  "name": "force",
+                  "ns": "http://fedramp.gov/ns/oscal",
+                  "value": "MAY"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "control-id": "cp-4",
+          "adds": [
+            {
+              "props": [
+                {
+                  "name": "force",
+                  "ns": "http://fedramp.gov/ns/oscal",
+                  "value": "MUST"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "control-id": "cp-4.1",
+          "adds": [
+            {
+              "props": [
+                {
+                  "name": "force",
+                  "ns": "http://fedramp.gov/ns/oscal",
+                  "value": "MAY"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "control-id": "cp-4.2",
+          "adds": [
+            {
+              "props": [
+                {
+                  "name": "force",
+                  "ns": "http://fedramp.gov/ns/oscal",
+                  "value": "MAY"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "control-id": "cp-6",
+          "adds": [
+            {
+              "props": [
+                {
+                  "name": "force",
+                  "ns": "http://fedramp.gov/ns/oscal",
+                  "value": "MAY"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "control-id": "cp-6.1",
+          "adds": [
+            {
+              "props": [
+                {
+                  "name": "force",
+                  "ns": "http://fedramp.gov/ns/oscal",
+                  "value": "MAY"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "control-id": "cp-6.2",
+          "adds": [
+            {
+              "props": [
+                {
+                  "name": "force",
+                  "ns": "http://fedramp.gov/ns/oscal",
+                  "value": "MAY"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "control-id": "cp-6.3",
+          "adds": [
+            {
+              "props": [
+                {
+                  "name": "force",
+                  "ns": "http://fedramp.gov/ns/oscal",
+                  "value": "MAY"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "control-id": "cp-7",
+          "adds": [
+            {
+              "props": [
+                {
+                  "name": "force",
+                  "ns": "http://fedramp.gov/ns/oscal",
+                  "value": "MAY"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "control-id": "cp-7.2",
+          "adds": [
+            {
+              "props": [
+                {
+                  "name": "force",
+                  "ns": "http://fedramp.gov/ns/oscal",
+                  "value": "MAY"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "control-id": "cp-7.3",
+          "adds": [
+            {
+              "props": [
+                {
+                  "name": "force",
+                  "ns": "http://fedramp.gov/ns/oscal",
+                  "value": "MAY"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "control-id": "cp-7.4",
+          "adds": [
+            {
+              "props": [
+                {
+                  "name": "force",
+                  "ns": "http://fedramp.gov/ns/oscal",
+                  "value": "MAY"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "control-id": "cp-8",
+          "adds": [
+            {
+              "props": [
+                {
+                  "name": "force",
+                  "ns": "http://fedramp.gov/ns/oscal",
+                  "value": "MAY"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "control-id": "cp-8.1",
+          "adds": [
+            {
+              "props": [
+                {
+                  "name": "force",
+                  "ns": "http://fedramp.gov/ns/oscal",
+                  "value": "MAY"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "control-id": "cp-8.2",
+          "adds": [
+            {
+              "props": [
+                {
+                  "name": "force",
+                  "ns": "http://fedramp.gov/ns/oscal",
+                  "value": "MAY"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "control-id": "cp-8.3",
+          "adds": [
+            {
+              "props": [
+                {
+                  "name": "force",
+                  "ns": "http://fedramp.gov/ns/oscal",
+                  "value": "MAY"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "control-id": "cp-8.4",
+          "adds": [
+            {
+              "props": [
+                {
+                  "name": "force",
+                  "ns": "http://fedramp.gov/ns/oscal",
+                  "value": "MAY"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "control-id": "cp-9",
+          "adds": [
+            {
+              "props": [
+                {
+                  "name": "force",
+                  "ns": "http://fedramp.gov/ns/oscal",
+                  "value": "MUST"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "control-id": "cp-9.1",
+          "adds": [
+            {
+              "props": [
+                {
+                  "name": "force",
+                  "ns": "http://fedramp.gov/ns/oscal",
+                  "value": "MAY"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "control-id": "cp-9.2",
+          "adds": [
+            {
+              "props": [
+                {
+                  "name": "force",
+                  "ns": "http://fedramp.gov/ns/oscal",
+                  "value": "MAY"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "control-id": "cp-9.3",
+          "adds": [
+            {
+              "props": [
+                {
+                  "name": "force",
+                  "ns": "http://fedramp.gov/ns/oscal",
+                  "value": "MAY"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "control-id": "cp-9.5",
+          "adds": [
+            {
+              "props": [
+                {
+                  "name": "force",
+                  "ns": "http://fedramp.gov/ns/oscal",
+                  "value": "MAY"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "control-id": "cp-9.8",
+          "adds": [
+            {
+              "props": [
+                {
+                  "name": "force",
+                  "ns": "http://fedramp.gov/ns/oscal",
+                  "value": "MAY"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "control-id": "cp-10",
+          "adds": [
+            {
+              "props": [
+                {
+                  "name": "force",
+                  "ns": "http://fedramp.gov/ns/oscal",
+                  "value": "MUST"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "control-id": "cp-10.2",
+          "adds": [
+            {
+              "props": [
+                {
+                  "name": "force",
+                  "ns": "http://fedramp.gov/ns/oscal",
+                  "value": "MAY"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "control-id": "ia-2",
+          "adds": [
+            {
+              "props": [
+                {
+                  "name": "force",
+                  "ns": "http://fedramp.gov/ns/oscal",
+                  "value": "MUST"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "control-id": "ia-2.1",
+          "adds": [
+            {
+              "props": [
+                {
+                  "name": "force",
+                  "ns": "http://fedramp.gov/ns/oscal",
+                  "value": "MUST"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "control-id": "ia-2.2",
+          "adds": [
+            {
+              "props": [
+                {
+                  "name": "force",
+                  "ns": "http://fedramp.gov/ns/oscal",
+                  "value": "MUST"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "control-id": "ia-2.8",
+          "adds": [
+            {
+              "props": [
+                {
+                  "name": "force",
+                  "ns": "http://fedramp.gov/ns/oscal",
+                  "value": "MUST"
+                }
+              ]
+            }
+          ]
+        },
+        {
           "control-id": "ia-5",
           "adds": [
             {
@@ -385,6 +3633,3417 @@
                   "prose": "Authenticators must be compliant with the most recent NIST Digital Identity Guidelines IAL, AAL, FAL level 1.\n\nIA-5 Guidance: FedRAMP requires that authentication assertions be encrypted when passed through third parties, such as a browser. For example, a SAML assertion can be encrypted using XML-Encryption, or an OpenID Connect ID Token can be encrypted using JSON Web Encryption (JWE)."
                 }
               ]
+            },
+            {
+              "props": [
+                {
+                  "name": "force",
+                  "ns": "http://fedramp.gov/ns/oscal",
+                  "value": "MUST"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "control-id": "ia-2.6",
+          "adds": [
+            {
+              "props": [
+                {
+                  "name": "force",
+                  "ns": "http://fedramp.gov/ns/oscal",
+                  "value": "MAY"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "control-id": "ia-4.4",
+          "adds": [
+            {
+              "props": [
+                {
+                  "name": "force",
+                  "ns": "http://fedramp.gov/ns/oscal",
+                  "value": "MAY"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "control-id": "ia-1",
+          "adds": [
+            {
+              "props": [
+                {
+                  "name": "force",
+                  "ns": "http://fedramp.gov/ns/oscal",
+                  "value": "MUST"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "control-id": "ia-2.5",
+          "adds": [
+            {
+              "props": [
+                {
+                  "name": "force",
+                  "ns": "http://fedramp.gov/ns/oscal",
+                  "value": "MAY"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "control-id": "ia-2.12",
+          "adds": [
+            {
+              "props": [
+                {
+                  "name": "force",
+                  "ns": "http://fedramp.gov/ns/oscal",
+                  "value": "MUST"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "control-id": "ia-3",
+          "adds": [
+            {
+              "props": [
+                {
+                  "name": "force",
+                  "ns": "http://fedramp.gov/ns/oscal",
+                  "value": "MAY"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "control-id": "ia-4",
+          "adds": [
+            {
+              "props": [
+                {
+                  "name": "force",
+                  "ns": "http://fedramp.gov/ns/oscal",
+                  "value": "MUST"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "control-id": "ia-5.1",
+          "adds": [
+            {
+              "props": [
+                {
+                  "name": "force",
+                  "ns": "http://fedramp.gov/ns/oscal",
+                  "value": "MUST"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "control-id": "ia-5.2",
+          "adds": [
+            {
+              "props": [
+                {
+                  "name": "force",
+                  "ns": "http://fedramp.gov/ns/oscal",
+                  "value": "MAY"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "control-id": "ia-5.6",
+          "adds": [
+            {
+              "props": [
+                {
+                  "name": "force",
+                  "ns": "http://fedramp.gov/ns/oscal",
+                  "value": "MAY"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "control-id": "ia-5.7",
+          "adds": [
+            {
+              "props": [
+                {
+                  "name": "force",
+                  "ns": "http://fedramp.gov/ns/oscal",
+                  "value": "MAY"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "control-id": "ia-5.8",
+          "adds": [
+            {
+              "props": [
+                {
+                  "name": "force",
+                  "ns": "http://fedramp.gov/ns/oscal",
+                  "value": "MAY"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "control-id": "ia-5.13",
+          "adds": [
+            {
+              "props": [
+                {
+                  "name": "force",
+                  "ns": "http://fedramp.gov/ns/oscal",
+                  "value": "MAY"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "control-id": "ia-6",
+          "adds": [
+            {
+              "props": [
+                {
+                  "name": "force",
+                  "ns": "http://fedramp.gov/ns/oscal",
+                  "value": "MUST"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "control-id": "ia-7",
+          "adds": [
+            {
+              "props": [
+                {
+                  "name": "force",
+                  "ns": "http://fedramp.gov/ns/oscal",
+                  "value": "MUST"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "control-id": "ia-8",
+          "adds": [
+            {
+              "props": [
+                {
+                  "name": "force",
+                  "ns": "http://fedramp.gov/ns/oscal",
+                  "value": "MUST"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "control-id": "ia-8.1",
+          "adds": [
+            {
+              "props": [
+                {
+                  "name": "force",
+                  "ns": "http://fedramp.gov/ns/oscal",
+                  "value": "MUST"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "control-id": "ia-8.2",
+          "adds": [
+            {
+              "props": [
+                {
+                  "name": "force",
+                  "ns": "http://fedramp.gov/ns/oscal",
+                  "value": "MUST"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "control-id": "ia-8.4",
+          "adds": [
+            {
+              "props": [
+                {
+                  "name": "force",
+                  "ns": "http://fedramp.gov/ns/oscal",
+                  "value": "MUST"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "control-id": "ia-11",
+          "adds": [
+            {
+              "props": [
+                {
+                  "name": "force",
+                  "ns": "http://fedramp.gov/ns/oscal",
+                  "value": "MUST"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "control-id": "ia-12",
+          "adds": [
+            {
+              "props": [
+                {
+                  "name": "force",
+                  "ns": "http://fedramp.gov/ns/oscal",
+                  "value": "MAY"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "control-id": "ia-12.2",
+          "adds": [
+            {
+              "props": [
+                {
+                  "name": "force",
+                  "ns": "http://fedramp.gov/ns/oscal",
+                  "value": "MAY"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "control-id": "ia-12.3",
+          "adds": [
+            {
+              "props": [
+                {
+                  "name": "force",
+                  "ns": "http://fedramp.gov/ns/oscal",
+                  "value": "MAY"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "control-id": "ia-12.4",
+          "adds": [
+            {
+              "props": [
+                {
+                  "name": "force",
+                  "ns": "http://fedramp.gov/ns/oscal",
+                  "value": "MAY"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "control-id": "ia-12.5",
+          "adds": [
+            {
+              "props": [
+                {
+                  "name": "force",
+                  "ns": "http://fedramp.gov/ns/oscal",
+                  "value": "MAY"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "control-id": "ir-1",
+          "adds": [
+            {
+              "props": [
+                {
+                  "name": "force",
+                  "ns": "http://fedramp.gov/ns/oscal",
+                  "value": "MUST"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "control-id": "ir-2",
+          "adds": [
+            {
+              "props": [
+                {
+                  "name": "force",
+                  "ns": "http://fedramp.gov/ns/oscal",
+                  "value": "MUST"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "control-id": "ir-2.1",
+          "adds": [
+            {
+              "props": [
+                {
+                  "name": "force",
+                  "ns": "http://fedramp.gov/ns/oscal",
+                  "value": "MAY"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "control-id": "ir-2.2",
+          "adds": [
+            {
+              "props": [
+                {
+                  "name": "force",
+                  "ns": "http://fedramp.gov/ns/oscal",
+                  "value": "MAY"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "control-id": "ir-3",
+          "adds": [
+            {
+              "props": [
+                {
+                  "name": "force",
+                  "ns": "http://fedramp.gov/ns/oscal",
+                  "value": "MAY"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "control-id": "ir-3.2",
+          "adds": [
+            {
+              "props": [
+                {
+                  "name": "force",
+                  "ns": "http://fedramp.gov/ns/oscal",
+                  "value": "MAY"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "control-id": "ir-4",
+          "adds": [
+            {
+              "props": [
+                {
+                  "name": "force",
+                  "ns": "http://fedramp.gov/ns/oscal",
+                  "value": "MUST"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "control-id": "ir-4.1",
+          "adds": [
+            {
+              "props": [
+                {
+                  "name": "force",
+                  "ns": "http://fedramp.gov/ns/oscal",
+                  "value": "MAY"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "control-id": "ir-4.2",
+          "adds": [
+            {
+              "props": [
+                {
+                  "name": "force",
+                  "ns": "http://fedramp.gov/ns/oscal",
+                  "value": "MAY"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "control-id": "ir-4.4",
+          "adds": [
+            {
+              "props": [
+                {
+                  "name": "force",
+                  "ns": "http://fedramp.gov/ns/oscal",
+                  "value": "MAY"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "control-id": "ir-4.6",
+          "adds": [
+            {
+              "props": [
+                {
+                  "name": "force",
+                  "ns": "http://fedramp.gov/ns/oscal",
+                  "value": "MAY"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "control-id": "ir-4.11",
+          "adds": [
+            {
+              "props": [
+                {
+                  "name": "force",
+                  "ns": "http://fedramp.gov/ns/oscal",
+                  "value": "MAY"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "control-id": "ir-5",
+          "adds": [
+            {
+              "props": [
+                {
+                  "name": "force",
+                  "ns": "http://fedramp.gov/ns/oscal",
+                  "value": "MUST"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "control-id": "ir-5.1",
+          "adds": [
+            {
+              "props": [
+                {
+                  "name": "force",
+                  "ns": "http://fedramp.gov/ns/oscal",
+                  "value": "MAY"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "control-id": "ir-6",
+          "adds": [
+            {
+              "props": [
+                {
+                  "name": "force",
+                  "ns": "http://fedramp.gov/ns/oscal",
+                  "value": "MUST"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "control-id": "ir-6.1",
+          "adds": [
+            {
+              "props": [
+                {
+                  "name": "force",
+                  "ns": "http://fedramp.gov/ns/oscal",
+                  "value": "MAY"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "control-id": "ir-6.3",
+          "adds": [
+            {
+              "props": [
+                {
+                  "name": "force",
+                  "ns": "http://fedramp.gov/ns/oscal",
+                  "value": "MAY"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "control-id": "ir-7",
+          "adds": [
+            {
+              "props": [
+                {
+                  "name": "force",
+                  "ns": "http://fedramp.gov/ns/oscal",
+                  "value": "MUST"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "control-id": "ir-7.1",
+          "adds": [
+            {
+              "props": [
+                {
+                  "name": "force",
+                  "ns": "http://fedramp.gov/ns/oscal",
+                  "value": "MAY"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "control-id": "ir-8",
+          "adds": [
+            {
+              "props": [
+                {
+                  "name": "force",
+                  "ns": "http://fedramp.gov/ns/oscal",
+                  "value": "MUST"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "control-id": "ir-9",
+          "adds": [
+            {
+              "props": [
+                {
+                  "name": "force",
+                  "ns": "http://fedramp.gov/ns/oscal",
+                  "value": "MAY"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "control-id": "ir-9.2",
+          "adds": [
+            {
+              "props": [
+                {
+                  "name": "force",
+                  "ns": "http://fedramp.gov/ns/oscal",
+                  "value": "MAY"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "control-id": "ir-9.3",
+          "adds": [
+            {
+              "props": [
+                {
+                  "name": "force",
+                  "ns": "http://fedramp.gov/ns/oscal",
+                  "value": "MAY"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "control-id": "ir-9.4",
+          "adds": [
+            {
+              "props": [
+                {
+                  "name": "force",
+                  "ns": "http://fedramp.gov/ns/oscal",
+                  "value": "MAY"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "control-id": "ma-5",
+          "adds": [
+            {
+              "props": [
+                {
+                  "name": "force",
+                  "ns": "http://fedramp.gov/ns/oscal",
+                  "value": "MUST"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "control-id": "ma-5.1",
+          "adds": [
+            {
+              "props": [
+                {
+                  "name": "force",
+                  "ns": "http://fedramp.gov/ns/oscal",
+                  "value": "MAY"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "control-id": "ma-1",
+          "adds": [
+            {
+              "props": [
+                {
+                  "name": "force",
+                  "ns": "http://fedramp.gov/ns/oscal",
+                  "value": "MUST"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "control-id": "ma-2",
+          "adds": [
+            {
+              "props": [
+                {
+                  "name": "force",
+                  "ns": "http://fedramp.gov/ns/oscal",
+                  "value": "MUST"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "control-id": "ma-2.2",
+          "adds": [
+            {
+              "props": [
+                {
+                  "name": "force",
+                  "ns": "http://fedramp.gov/ns/oscal",
+                  "value": "MAY"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "control-id": "ma-3",
+          "adds": [
+            {
+              "props": [
+                {
+                  "name": "force",
+                  "ns": "http://fedramp.gov/ns/oscal",
+                  "value": "MAY"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "control-id": "ma-3.1",
+          "adds": [
+            {
+              "props": [
+                {
+                  "name": "force",
+                  "ns": "http://fedramp.gov/ns/oscal",
+                  "value": "MAY"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "control-id": "ma-3.2",
+          "adds": [
+            {
+              "props": [
+                {
+                  "name": "force",
+                  "ns": "http://fedramp.gov/ns/oscal",
+                  "value": "MAY"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "control-id": "ma-3.3",
+          "adds": [
+            {
+              "props": [
+                {
+                  "name": "force",
+                  "ns": "http://fedramp.gov/ns/oscal",
+                  "value": "MAY"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "control-id": "ma-4",
+          "adds": [
+            {
+              "props": [
+                {
+                  "name": "force",
+                  "ns": "http://fedramp.gov/ns/oscal",
+                  "value": "MUST"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "control-id": "ma-4.3",
+          "adds": [
+            {
+              "props": [
+                {
+                  "name": "force",
+                  "ns": "http://fedramp.gov/ns/oscal",
+                  "value": "MAY"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "control-id": "ma-6",
+          "adds": [
+            {
+              "props": [
+                {
+                  "name": "force",
+                  "ns": "http://fedramp.gov/ns/oscal",
+                  "value": "MAY"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "control-id": "ps-7",
+          "adds": [
+            {
+              "props": [
+                {
+                  "name": "force",
+                  "ns": "http://fedramp.gov/ns/oscal",
+                  "value": "MUST"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "control-id": "ps-1",
+          "adds": [
+            {
+              "props": [
+                {
+                  "name": "force",
+                  "ns": "http://fedramp.gov/ns/oscal",
+                  "value": "MUST"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "control-id": "ps-2",
+          "adds": [
+            {
+              "props": [
+                {
+                  "name": "force",
+                  "ns": "http://fedramp.gov/ns/oscal",
+                  "value": "MUST"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "control-id": "ps-3",
+          "adds": [
+            {
+              "props": [
+                {
+                  "name": "force",
+                  "ns": "http://fedramp.gov/ns/oscal",
+                  "value": "MUST"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "control-id": "ps-3.3",
+          "adds": [
+            {
+              "props": [
+                {
+                  "name": "force",
+                  "ns": "http://fedramp.gov/ns/oscal",
+                  "value": "MAY"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "control-id": "ps-4",
+          "adds": [
+            {
+              "props": [
+                {
+                  "name": "force",
+                  "ns": "http://fedramp.gov/ns/oscal",
+                  "value": "MUST"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "control-id": "ps-4.2",
+          "adds": [
+            {
+              "props": [
+                {
+                  "name": "force",
+                  "ns": "http://fedramp.gov/ns/oscal",
+                  "value": "MAY"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "control-id": "ps-5",
+          "adds": [
+            {
+              "props": [
+                {
+                  "name": "force",
+                  "ns": "http://fedramp.gov/ns/oscal",
+                  "value": "MUST"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "control-id": "ps-6",
+          "adds": [
+            {
+              "props": [
+                {
+                  "name": "force",
+                  "ns": "http://fedramp.gov/ns/oscal",
+                  "value": "MUST"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "control-id": "ps-8",
+          "adds": [
+            {
+              "props": [
+                {
+                  "name": "force",
+                  "ns": "http://fedramp.gov/ns/oscal",
+                  "value": "MUST"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "control-id": "ps-9",
+          "adds": [
+            {
+              "props": [
+                {
+                  "name": "force",
+                  "ns": "http://fedramp.gov/ns/oscal",
+                  "value": "MUST"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "control-id": "ra-5",
+          "adds": [
+            {
+              "props": [
+                {
+                  "name": "force",
+                  "ns": "http://fedramp.gov/ns/oscal",
+                  "value": "MUST"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "control-id": "ra-5.2",
+          "adds": [
+            {
+              "props": [
+                {
+                  "name": "force",
+                  "ns": "http://fedramp.gov/ns/oscal",
+                  "value": "MUST"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "control-id": "ra-5.3",
+          "adds": [
+            {
+              "props": [
+                {
+                  "name": "force",
+                  "ns": "http://fedramp.gov/ns/oscal",
+                  "value": "MAY"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "control-id": "ra-5.4",
+          "adds": [
+            {
+              "props": [
+                {
+                  "name": "force",
+                  "ns": "http://fedramp.gov/ns/oscal",
+                  "value": "MAY"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "control-id": "ra-5.5",
+          "adds": [
+            {
+              "props": [
+                {
+                  "name": "force",
+                  "ns": "http://fedramp.gov/ns/oscal",
+                  "value": "MAY"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "control-id": "ra-5.8",
+          "adds": [
+            {
+              "props": [
+                {
+                  "name": "force",
+                  "ns": "http://fedramp.gov/ns/oscal",
+                  "value": "MAY"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "control-id": "ra-5.11",
+          "adds": [
+            {
+              "props": [
+                {
+                  "name": "force",
+                  "ns": "http://fedramp.gov/ns/oscal",
+                  "value": "MUST"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "control-id": "ra-7",
+          "adds": [
+            {
+              "props": [
+                {
+                  "name": "force",
+                  "ns": "http://fedramp.gov/ns/oscal",
+                  "value": "MUST"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "control-id": "ra-1",
+          "adds": [
+            {
+              "props": [
+                {
+                  "name": "force",
+                  "ns": "http://fedramp.gov/ns/oscal",
+                  "value": "MUST"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "control-id": "ra-2",
+          "adds": [
+            {
+              "props": [
+                {
+                  "name": "force",
+                  "ns": "http://fedramp.gov/ns/oscal",
+                  "value": "MUST"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "control-id": "ra-3",
+          "adds": [
+            {
+              "props": [
+                {
+                  "name": "force",
+                  "ns": "http://fedramp.gov/ns/oscal",
+                  "value": "MUST"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "control-id": "ra-3.1",
+          "adds": [
+            {
+              "props": [
+                {
+                  "name": "force",
+                  "ns": "http://fedramp.gov/ns/oscal",
+                  "value": "MUST"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "control-id": "ra-9",
+          "adds": [
+            {
+              "props": [
+                {
+                  "name": "force",
+                  "ns": "http://fedramp.gov/ns/oscal",
+                  "value": "MAY"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "control-id": "sa-5",
+          "adds": [
+            {
+              "props": [
+                {
+                  "name": "force",
+                  "ns": "http://fedramp.gov/ns/oscal",
+                  "value": "MUST"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "control-id": "sa-9.5",
+          "adds": [
+            {
+              "props": [
+                {
+                  "name": "force",
+                  "ns": "http://fedramp.gov/ns/oscal",
+                  "value": "MAY"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "control-id": "sa-9.2",
+          "adds": [
+            {
+              "props": [
+                {
+                  "name": "force",
+                  "ns": "http://fedramp.gov/ns/oscal",
+                  "value": "MAY"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "control-id": "sa-1",
+          "adds": [
+            {
+              "props": [
+                {
+                  "name": "force",
+                  "ns": "http://fedramp.gov/ns/oscal",
+                  "value": "MUST"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "control-id": "sa-2",
+          "adds": [
+            {
+              "props": [
+                {
+                  "name": "force",
+                  "ns": "http://fedramp.gov/ns/oscal",
+                  "value": "MUST"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "control-id": "sa-3",
+          "adds": [
+            {
+              "props": [
+                {
+                  "name": "force",
+                  "ns": "http://fedramp.gov/ns/oscal",
+                  "value": "MUST"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "control-id": "sa-4",
+          "adds": [
+            {
+              "props": [
+                {
+                  "name": "force",
+                  "ns": "http://fedramp.gov/ns/oscal",
+                  "value": "MUST"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "control-id": "sa-4.1",
+          "adds": [
+            {
+              "props": [
+                {
+                  "name": "force",
+                  "ns": "http://fedramp.gov/ns/oscal",
+                  "value": "MAY"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "control-id": "sa-4.2",
+          "adds": [
+            {
+              "props": [
+                {
+                  "name": "force",
+                  "ns": "http://fedramp.gov/ns/oscal",
+                  "value": "MAY"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "control-id": "sa-4.5",
+          "adds": [
+            {
+              "props": [
+                {
+                  "name": "force",
+                  "ns": "http://fedramp.gov/ns/oscal",
+                  "value": "MAY"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "control-id": "sa-4.9",
+          "adds": [
+            {
+              "props": [
+                {
+                  "name": "force",
+                  "ns": "http://fedramp.gov/ns/oscal",
+                  "value": "MAY"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "control-id": "sa-4.10",
+          "adds": [
+            {
+              "props": [
+                {
+                  "name": "force",
+                  "ns": "http://fedramp.gov/ns/oscal",
+                  "value": "MUST"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "control-id": "sa-8",
+          "adds": [
+            {
+              "props": [
+                {
+                  "name": "force",
+                  "ns": "http://fedramp.gov/ns/oscal",
+                  "value": "MUST"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "control-id": "sa-9",
+          "adds": [
+            {
+              "props": [
+                {
+                  "name": "force",
+                  "ns": "http://fedramp.gov/ns/oscal",
+                  "value": "MUST"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "control-id": "sa-9.1",
+          "adds": [
+            {
+              "props": [
+                {
+                  "name": "force",
+                  "ns": "http://fedramp.gov/ns/oscal",
+                  "value": "MAY"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "control-id": "sa-10",
+          "adds": [
+            {
+              "props": [
+                {
+                  "name": "force",
+                  "ns": "http://fedramp.gov/ns/oscal",
+                  "value": "MAY"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "control-id": "sa-11",
+          "adds": [
+            {
+              "props": [
+                {
+                  "name": "force",
+                  "ns": "http://fedramp.gov/ns/oscal",
+                  "value": "MAY"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "control-id": "sa-11.1",
+          "adds": [
+            {
+              "props": [
+                {
+                  "name": "force",
+                  "ns": "http://fedramp.gov/ns/oscal",
+                  "value": "MAY"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "control-id": "sa-11.2",
+          "adds": [
+            {
+              "props": [
+                {
+                  "name": "force",
+                  "ns": "http://fedramp.gov/ns/oscal",
+                  "value": "MAY"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "control-id": "sa-15",
+          "adds": [
+            {
+              "props": [
+                {
+                  "name": "force",
+                  "ns": "http://fedramp.gov/ns/oscal",
+                  "value": "MAY"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "control-id": "sa-15.3",
+          "adds": [
+            {
+              "props": [
+                {
+                  "name": "force",
+                  "ns": "http://fedramp.gov/ns/oscal",
+                  "value": "MAY"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "control-id": "sa-16",
+          "adds": [
+            {
+              "props": [
+                {
+                  "name": "force",
+                  "ns": "http://fedramp.gov/ns/oscal",
+                  "value": "MAY"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "control-id": "sa-17",
+          "adds": [
+            {
+              "props": [
+                {
+                  "name": "force",
+                  "ns": "http://fedramp.gov/ns/oscal",
+                  "value": "MAY"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "control-id": "sa-21",
+          "adds": [
+            {
+              "props": [
+                {
+                  "name": "force",
+                  "ns": "http://fedramp.gov/ns/oscal",
+                  "value": "MAY"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "control-id": "sa-22",
+          "adds": [
+            {
+              "props": [
+                {
+                  "name": "force",
+                  "ns": "http://fedramp.gov/ns/oscal",
+                  "value": "MUST"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "control-id": "sc-7",
+          "adds": [
+            {
+              "props": [
+                {
+                  "name": "force",
+                  "ns": "http://fedramp.gov/ns/oscal",
+                  "value": "MUST"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "control-id": "sc-13",
+          "adds": [
+            {
+              "props": [
+                {
+                  "name": "force",
+                  "ns": "http://fedramp.gov/ns/oscal",
+                  "value": "MUST"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "control-id": "sc-1",
+          "adds": [
+            {
+              "props": [
+                {
+                  "name": "force",
+                  "ns": "http://fedramp.gov/ns/oscal",
+                  "value": "MUST"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "control-id": "sc-2",
+          "adds": [
+            {
+              "props": [
+                {
+                  "name": "force",
+                  "ns": "http://fedramp.gov/ns/oscal",
+                  "value": "MAY"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "control-id": "sc-3",
+          "adds": [
+            {
+              "props": [
+                {
+                  "name": "force",
+                  "ns": "http://fedramp.gov/ns/oscal",
+                  "value": "MAY"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "control-id": "sc-4",
+          "adds": [
+            {
+              "props": [
+                {
+                  "name": "force",
+                  "ns": "http://fedramp.gov/ns/oscal",
+                  "value": "MAY"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "control-id": "sc-5",
+          "adds": [
+            {
+              "props": [
+                {
+                  "name": "force",
+                  "ns": "http://fedramp.gov/ns/oscal",
+                  "value": "MUST"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "control-id": "sc-7.3",
+          "adds": [
+            {
+              "props": [
+                {
+                  "name": "force",
+                  "ns": "http://fedramp.gov/ns/oscal",
+                  "value": "MAY"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "control-id": "sc-7.4",
+          "adds": [
+            {
+              "props": [
+                {
+                  "name": "force",
+                  "ns": "http://fedramp.gov/ns/oscal",
+                  "value": "MAY"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "control-id": "sc-7.5",
+          "adds": [
+            {
+              "props": [
+                {
+                  "name": "force",
+                  "ns": "http://fedramp.gov/ns/oscal",
+                  "value": "MAY"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "control-id": "sc-7.7",
+          "adds": [
+            {
+              "props": [
+                {
+                  "name": "force",
+                  "ns": "http://fedramp.gov/ns/oscal",
+                  "value": "MAY"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "control-id": "sc-7.8",
+          "adds": [
+            {
+              "props": [
+                {
+                  "name": "force",
+                  "ns": "http://fedramp.gov/ns/oscal",
+                  "value": "MAY"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "control-id": "sc-7.10",
+          "adds": [
+            {
+              "props": [
+                {
+                  "name": "force",
+                  "ns": "http://fedramp.gov/ns/oscal",
+                  "value": "MAY"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "control-id": "sc-7.12",
+          "adds": [
+            {
+              "props": [
+                {
+                  "name": "force",
+                  "ns": "http://fedramp.gov/ns/oscal",
+                  "value": "MAY"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "control-id": "sc-7.18",
+          "adds": [
+            {
+              "props": [
+                {
+                  "name": "force",
+                  "ns": "http://fedramp.gov/ns/oscal",
+                  "value": "MAY"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "control-id": "sc-7.20",
+          "adds": [
+            {
+              "props": [
+                {
+                  "name": "force",
+                  "ns": "http://fedramp.gov/ns/oscal",
+                  "value": "MAY"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "control-id": "sc-7.21",
+          "adds": [
+            {
+              "props": [
+                {
+                  "name": "force",
+                  "ns": "http://fedramp.gov/ns/oscal",
+                  "value": "MAY"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "control-id": "sc-8",
+          "adds": [
+            {
+              "props": [
+                {
+                  "name": "force",
+                  "ns": "http://fedramp.gov/ns/oscal",
+                  "value": "MUST"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "control-id": "sc-8.1",
+          "adds": [
+            {
+              "props": [
+                {
+                  "name": "force",
+                  "ns": "http://fedramp.gov/ns/oscal",
+                  "value": "MUST"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "control-id": "sc-10",
+          "adds": [
+            {
+              "props": [
+                {
+                  "name": "force",
+                  "ns": "http://fedramp.gov/ns/oscal",
+                  "value": "MAY"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "control-id": "sc-12",
+          "adds": [
+            {
+              "props": [
+                {
+                  "name": "force",
+                  "ns": "http://fedramp.gov/ns/oscal",
+                  "value": "MUST"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "control-id": "sc-12.1",
+          "adds": [
+            {
+              "props": [
+                {
+                  "name": "force",
+                  "ns": "http://fedramp.gov/ns/oscal",
+                  "value": "MAY"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "control-id": "sc-15",
+          "adds": [
+            {
+              "props": [
+                {
+                  "name": "force",
+                  "ns": "http://fedramp.gov/ns/oscal",
+                  "value": "MUST"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "control-id": "sc-17",
+          "adds": [
+            {
+              "props": [
+                {
+                  "name": "force",
+                  "ns": "http://fedramp.gov/ns/oscal",
+                  "value": "MAY"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "control-id": "sc-18",
+          "adds": [
+            {
+              "props": [
+                {
+                  "name": "force",
+                  "ns": "http://fedramp.gov/ns/oscal",
+                  "value": "MAY"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "control-id": "sc-20",
+          "adds": [
+            {
+              "props": [
+                {
+                  "name": "force",
+                  "ns": "http://fedramp.gov/ns/oscal",
+                  "value": "MUST"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "control-id": "sc-21",
+          "adds": [
+            {
+              "props": [
+                {
+                  "name": "force",
+                  "ns": "http://fedramp.gov/ns/oscal",
+                  "value": "MUST"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "control-id": "sc-22",
+          "adds": [
+            {
+              "props": [
+                {
+                  "name": "force",
+                  "ns": "http://fedramp.gov/ns/oscal",
+                  "value": "MUST"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "control-id": "sc-23",
+          "adds": [
+            {
+              "props": [
+                {
+                  "name": "force",
+                  "ns": "http://fedramp.gov/ns/oscal",
+                  "value": "MAY"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "control-id": "sc-24",
+          "adds": [
+            {
+              "props": [
+                {
+                  "name": "force",
+                  "ns": "http://fedramp.gov/ns/oscal",
+                  "value": "MAY"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "control-id": "sc-28",
+          "adds": [
+            {
+              "props": [
+                {
+                  "name": "force",
+                  "ns": "http://fedramp.gov/ns/oscal",
+                  "value": "MUST"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "control-id": "sc-28.1",
+          "adds": [
+            {
+              "props": [
+                {
+                  "name": "force",
+                  "ns": "http://fedramp.gov/ns/oscal",
+                  "value": "MUST"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "control-id": "sc-39",
+          "adds": [
+            {
+              "props": [
+                {
+                  "name": "force",
+                  "ns": "http://fedramp.gov/ns/oscal",
+                  "value": "MUST"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "control-id": "sc-45",
+          "adds": [
+            {
+              "props": [
+                {
+                  "name": "force",
+                  "ns": "http://fedramp.gov/ns/oscal",
+                  "value": "MAY"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "control-id": "sc-45.1",
+          "adds": [
+            {
+              "props": [
+                {
+                  "name": "force",
+                  "ns": "http://fedramp.gov/ns/oscal",
+                  "value": "MAY"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "control-id": "si-2",
+          "adds": [
+            {
+              "props": [
+                {
+                  "name": "force",
+                  "ns": "http://fedramp.gov/ns/oscal",
+                  "value": "MUST"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "control-id": "si-2.2",
+          "adds": [
+            {
+              "props": [
+                {
+                  "name": "force",
+                  "ns": "http://fedramp.gov/ns/oscal",
+                  "value": "MAY"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "control-id": "si-4",
+          "adds": [
+            {
+              "props": [
+                {
+                  "name": "force",
+                  "ns": "http://fedramp.gov/ns/oscal",
+                  "value": "MUST"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "control-id": "si-4.1",
+          "adds": [
+            {
+              "props": [
+                {
+                  "name": "force",
+                  "ns": "http://fedramp.gov/ns/oscal",
+                  "value": "MAY"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "control-id": "si-4.2",
+          "adds": [
+            {
+              "props": [
+                {
+                  "name": "force",
+                  "ns": "http://fedramp.gov/ns/oscal",
+                  "value": "MAY"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "control-id": "si-4.4",
+          "adds": [
+            {
+              "props": [
+                {
+                  "name": "force",
+                  "ns": "http://fedramp.gov/ns/oscal",
+                  "value": "MAY"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "control-id": "si-4.5",
+          "adds": [
+            {
+              "props": [
+                {
+                  "name": "force",
+                  "ns": "http://fedramp.gov/ns/oscal",
+                  "value": "MAY"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "control-id": "si-5",
+          "adds": [
+            {
+              "props": [
+                {
+                  "name": "force",
+                  "ns": "http://fedramp.gov/ns/oscal",
+                  "value": "MUST"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "control-id": "si-8",
+          "adds": [
+            {
+              "props": [
+                {
+                  "name": "force",
+                  "ns": "http://fedramp.gov/ns/oscal",
+                  "value": "MAY"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "control-id": "si-1",
+          "adds": [
+            {
+              "props": [
+                {
+                  "name": "force",
+                  "ns": "http://fedramp.gov/ns/oscal",
+                  "value": "MUST"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "control-id": "si-2.3",
+          "adds": [
+            {
+              "props": [
+                {
+                  "name": "force",
+                  "ns": "http://fedramp.gov/ns/oscal",
+                  "value": "MAY"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "control-id": "si-3",
+          "adds": [
+            {
+              "props": [
+                {
+                  "name": "force",
+                  "ns": "http://fedramp.gov/ns/oscal",
+                  "value": "MUST"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "control-id": "si-4.10",
+          "adds": [
+            {
+              "props": [
+                {
+                  "name": "force",
+                  "ns": "http://fedramp.gov/ns/oscal",
+                  "value": "MAY"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "control-id": "si-4.11",
+          "adds": [
+            {
+              "props": [
+                {
+                  "name": "force",
+                  "ns": "http://fedramp.gov/ns/oscal",
+                  "value": "MAY"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "control-id": "si-4.12",
+          "adds": [
+            {
+              "props": [
+                {
+                  "name": "force",
+                  "ns": "http://fedramp.gov/ns/oscal",
+                  "value": "MAY"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "control-id": "si-4.14",
+          "adds": [
+            {
+              "props": [
+                {
+                  "name": "force",
+                  "ns": "http://fedramp.gov/ns/oscal",
+                  "value": "MAY"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "control-id": "si-4.16",
+          "adds": [
+            {
+              "props": [
+                {
+                  "name": "force",
+                  "ns": "http://fedramp.gov/ns/oscal",
+                  "value": "MAY"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "control-id": "si-4.18",
+          "adds": [
+            {
+              "props": [
+                {
+                  "name": "force",
+                  "ns": "http://fedramp.gov/ns/oscal",
+                  "value": "MAY"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "control-id": "si-4.19",
+          "adds": [
+            {
+              "props": [
+                {
+                  "name": "force",
+                  "ns": "http://fedramp.gov/ns/oscal",
+                  "value": "MAY"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "control-id": "si-4.20",
+          "adds": [
+            {
+              "props": [
+                {
+                  "name": "force",
+                  "ns": "http://fedramp.gov/ns/oscal",
+                  "value": "MAY"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "control-id": "si-4.22",
+          "adds": [
+            {
+              "props": [
+                {
+                  "name": "force",
+                  "ns": "http://fedramp.gov/ns/oscal",
+                  "value": "MAY"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "control-id": "si-4.23",
+          "adds": [
+            {
+              "props": [
+                {
+                  "name": "force",
+                  "ns": "http://fedramp.gov/ns/oscal",
+                  "value": "MAY"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "control-id": "si-5.1",
+          "adds": [
+            {
+              "props": [
+                {
+                  "name": "force",
+                  "ns": "http://fedramp.gov/ns/oscal",
+                  "value": "MAY"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "control-id": "si-6",
+          "adds": [
+            {
+              "props": [
+                {
+                  "name": "force",
+                  "ns": "http://fedramp.gov/ns/oscal",
+                  "value": "MAY"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "control-id": "si-7",
+          "adds": [
+            {
+              "props": [
+                {
+                  "name": "force",
+                  "ns": "http://fedramp.gov/ns/oscal",
+                  "value": "MAY"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "control-id": "si-7.1",
+          "adds": [
+            {
+              "props": [
+                {
+                  "name": "force",
+                  "ns": "http://fedramp.gov/ns/oscal",
+                  "value": "MAY"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "control-id": "si-7.2",
+          "adds": [
+            {
+              "props": [
+                {
+                  "name": "force",
+                  "ns": "http://fedramp.gov/ns/oscal",
+                  "value": "MAY"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "control-id": "si-7.5",
+          "adds": [
+            {
+              "props": [
+                {
+                  "name": "force",
+                  "ns": "http://fedramp.gov/ns/oscal",
+                  "value": "MAY"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "control-id": "si-7.7",
+          "adds": [
+            {
+              "props": [
+                {
+                  "name": "force",
+                  "ns": "http://fedramp.gov/ns/oscal",
+                  "value": "MAY"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "control-id": "si-7.15",
+          "adds": [
+            {
+              "props": [
+                {
+                  "name": "force",
+                  "ns": "http://fedramp.gov/ns/oscal",
+                  "value": "MAY"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "control-id": "si-8.2",
+          "adds": [
+            {
+              "props": [
+                {
+                  "name": "force",
+                  "ns": "http://fedramp.gov/ns/oscal",
+                  "value": "MAY"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "control-id": "si-10",
+          "adds": [
+            {
+              "props": [
+                {
+                  "name": "force",
+                  "ns": "http://fedramp.gov/ns/oscal",
+                  "value": "MAY"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "control-id": "si-11",
+          "adds": [
+            {
+              "props": [
+                {
+                  "name": "force",
+                  "ns": "http://fedramp.gov/ns/oscal",
+                  "value": "MAY"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "control-id": "si-12",
+          "adds": [
+            {
+              "props": [
+                {
+                  "name": "force",
+                  "ns": "http://fedramp.gov/ns/oscal",
+                  "value": "MUST"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "control-id": "si-16",
+          "adds": [
+            {
+              "props": [
+                {
+                  "name": "force",
+                  "ns": "http://fedramp.gov/ns/oscal",
+                  "value": "MAY"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "control-id": "sr-3",
+          "adds": [
+            {
+              "props": [
+                {
+                  "name": "force",
+                  "ns": "http://fedramp.gov/ns/oscal",
+                  "value": "MUST"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "control-id": "sr-8",
+          "adds": [
+            {
+              "props": [
+                {
+                  "name": "force",
+                  "ns": "http://fedramp.gov/ns/oscal",
+                  "value": "MUST"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "control-id": "sr-1",
+          "adds": [
+            {
+              "props": [
+                {
+                  "name": "force",
+                  "ns": "http://fedramp.gov/ns/oscal",
+                  "value": "MUST"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "control-id": "sr-2",
+          "adds": [
+            {
+              "props": [
+                {
+                  "name": "force",
+                  "ns": "http://fedramp.gov/ns/oscal",
+                  "value": "MUST"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "control-id": "sr-2.1",
+          "adds": [
+            {
+              "props": [
+                {
+                  "name": "force",
+                  "ns": "http://fedramp.gov/ns/oscal",
+                  "value": "MUST"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "control-id": "sr-5",
+          "adds": [
+            {
+              "props": [
+                {
+                  "name": "force",
+                  "ns": "http://fedramp.gov/ns/oscal",
+                  "value": "MUST"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "control-id": "sr-6",
+          "adds": [
+            {
+              "props": [
+                {
+                  "name": "force",
+                  "ns": "http://fedramp.gov/ns/oscal",
+                  "value": "MAY"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "control-id": "sr-9",
+          "adds": [
+            {
+              "props": [
+                {
+                  "name": "force",
+                  "ns": "http://fedramp.gov/ns/oscal",
+                  "value": "MAY"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "control-id": "sr-9.1",
+          "adds": [
+            {
+              "props": [
+                {
+                  "name": "force",
+                  "ns": "http://fedramp.gov/ns/oscal",
+                  "value": "MAY"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "control-id": "sr-10",
+          "adds": [
+            {
+              "props": [
+                {
+                  "name": "force",
+                  "ns": "http://fedramp.gov/ns/oscal",
+                  "value": "MUST"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "control-id": "sr-11",
+          "adds": [
+            {
+              "props": [
+                {
+                  "name": "force",
+                  "ns": "http://fedramp.gov/ns/oscal",
+                  "value": "MUST"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "control-id": "sr-11.1",
+          "adds": [
+            {
+              "props": [
+                {
+                  "name": "force",
+                  "ns": "http://fedramp.gov/ns/oscal",
+                  "value": "MUST"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "control-id": "sr-11.2",
+          "adds": [
+            {
+              "props": [
+                {
+                  "name": "force",
+                  "ns": "http://fedramp.gov/ns/oscal",
+                  "value": "MUST"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "control-id": "sr-12",
+          "adds": [
+            {
+              "props": [
+                {
+                  "name": "force",
+                  "ns": "http://fedramp.gov/ns/oscal",
+                  "value": "MUST"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "control-id": "at-1",
+          "adds": [
+            {
+              "props": [
+                {
+                  "name": "force",
+                  "ns": "http://fedramp.gov/ns/oscal",
+                  "value": "MUST"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "control-id": "at-2",
+          "adds": [
+            {
+              "props": [
+                {
+                  "name": "force",
+                  "ns": "http://fedramp.gov/ns/oscal",
+                  "value": "MUST"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "control-id": "at-2.2",
+          "adds": [
+            {
+              "props": [
+                {
+                  "name": "force",
+                  "ns": "http://fedramp.gov/ns/oscal",
+                  "value": "MUST"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "control-id": "at-2.3",
+          "adds": [
+            {
+              "props": [
+                {
+                  "name": "force",
+                  "ns": "http://fedramp.gov/ns/oscal",
+                  "value": "MAY"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "control-id": "at-3",
+          "adds": [
+            {
+              "props": [
+                {
+                  "name": "force",
+                  "ns": "http://fedramp.gov/ns/oscal",
+                  "value": "MUST"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "control-id": "at-4",
+          "adds": [
+            {
+              "props": [
+                {
+                  "name": "force",
+                  "ns": "http://fedramp.gov/ns/oscal",
+                  "value": "MUST"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "control-id": "mp-1",
+          "adds": [
+            {
+              "props": [
+                {
+                  "name": "force",
+                  "ns": "http://fedramp.gov/ns/oscal",
+                  "value": "MUST"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "control-id": "mp-2",
+          "adds": [
+            {
+              "props": [
+                {
+                  "name": "force",
+                  "ns": "http://fedramp.gov/ns/oscal",
+                  "value": "MUST"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "control-id": "mp-3",
+          "adds": [
+            {
+              "props": [
+                {
+                  "name": "force",
+                  "ns": "http://fedramp.gov/ns/oscal",
+                  "value": "MAY"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "control-id": "mp-4",
+          "adds": [
+            {
+              "props": [
+                {
+                  "name": "force",
+                  "ns": "http://fedramp.gov/ns/oscal",
+                  "value": "MAY"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "control-id": "mp-5",
+          "adds": [
+            {
+              "props": [
+                {
+                  "name": "force",
+                  "ns": "http://fedramp.gov/ns/oscal",
+                  "value": "MAY"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "control-id": "mp-6",
+          "adds": [
+            {
+              "props": [
+                {
+                  "name": "force",
+                  "ns": "http://fedramp.gov/ns/oscal",
+                  "value": "MUST"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "control-id": "mp-6.1",
+          "adds": [
+            {
+              "props": [
+                {
+                  "name": "force",
+                  "ns": "http://fedramp.gov/ns/oscal",
+                  "value": "MAY"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "control-id": "mp-6.2",
+          "adds": [
+            {
+              "props": [
+                {
+                  "name": "force",
+                  "ns": "http://fedramp.gov/ns/oscal",
+                  "value": "MAY"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "control-id": "mp-6.3",
+          "adds": [
+            {
+              "props": [
+                {
+                  "name": "force",
+                  "ns": "http://fedramp.gov/ns/oscal",
+                  "value": "MAY"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "control-id": "mp-7",
+          "adds": [
+            {
+              "props": [
+                {
+                  "name": "force",
+                  "ns": "http://fedramp.gov/ns/oscal",
+                  "value": "MUST"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "control-id": "pe-1",
+          "adds": [
+            {
+              "props": [
+                {
+                  "name": "force",
+                  "ns": "http://fedramp.gov/ns/oscal",
+                  "value": "MUST"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "control-id": "pe-2",
+          "adds": [
+            {
+              "props": [
+                {
+                  "name": "force",
+                  "ns": "http://fedramp.gov/ns/oscal",
+                  "value": "MUST"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "control-id": "pe-3",
+          "adds": [
+            {
+              "props": [
+                {
+                  "name": "force",
+                  "ns": "http://fedramp.gov/ns/oscal",
+                  "value": "MUST"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "control-id": "pe-3.1",
+          "adds": [
+            {
+              "props": [
+                {
+                  "name": "force",
+                  "ns": "http://fedramp.gov/ns/oscal",
+                  "value": "MAY"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "control-id": "pe-4",
+          "adds": [
+            {
+              "props": [
+                {
+                  "name": "force",
+                  "ns": "http://fedramp.gov/ns/oscal",
+                  "value": "MAY"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "control-id": "pe-5",
+          "adds": [
+            {
+              "props": [
+                {
+                  "name": "force",
+                  "ns": "http://fedramp.gov/ns/oscal",
+                  "value": "MAY"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "control-id": "pe-6",
+          "adds": [
+            {
+              "props": [
+                {
+                  "name": "force",
+                  "ns": "http://fedramp.gov/ns/oscal",
+                  "value": "MUST"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "control-id": "pe-6.1",
+          "adds": [
+            {
+              "props": [
+                {
+                  "name": "force",
+                  "ns": "http://fedramp.gov/ns/oscal",
+                  "value": "MAY"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "control-id": "pe-6.4",
+          "adds": [
+            {
+              "props": [
+                {
+                  "name": "force",
+                  "ns": "http://fedramp.gov/ns/oscal",
+                  "value": "MAY"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "control-id": "pe-8",
+          "adds": [
+            {
+              "props": [
+                {
+                  "name": "force",
+                  "ns": "http://fedramp.gov/ns/oscal",
+                  "value": "MUST"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "control-id": "pe-8.1",
+          "adds": [
+            {
+              "props": [
+                {
+                  "name": "force",
+                  "ns": "http://fedramp.gov/ns/oscal",
+                  "value": "MAY"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "control-id": "pe-9",
+          "adds": [
+            {
+              "props": [
+                {
+                  "name": "force",
+                  "ns": "http://fedramp.gov/ns/oscal",
+                  "value": "MAY"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "control-id": "pe-10",
+          "adds": [
+            {
+              "props": [
+                {
+                  "name": "force",
+                  "ns": "http://fedramp.gov/ns/oscal",
+                  "value": "MAY"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "control-id": "pe-11",
+          "adds": [
+            {
+              "props": [
+                {
+                  "name": "force",
+                  "ns": "http://fedramp.gov/ns/oscal",
+                  "value": "MAY"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "control-id": "pe-11.1",
+          "adds": [
+            {
+              "props": [
+                {
+                  "name": "force",
+                  "ns": "http://fedramp.gov/ns/oscal",
+                  "value": "MAY"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "control-id": "pe-12",
+          "adds": [
+            {
+              "props": [
+                {
+                  "name": "force",
+                  "ns": "http://fedramp.gov/ns/oscal",
+                  "value": "MUST"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "control-id": "pe-13",
+          "adds": [
+            {
+              "props": [
+                {
+                  "name": "force",
+                  "ns": "http://fedramp.gov/ns/oscal",
+                  "value": "MUST"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "control-id": "pe-13.1",
+          "adds": [
+            {
+              "props": [
+                {
+                  "name": "force",
+                  "ns": "http://fedramp.gov/ns/oscal",
+                  "value": "MAY"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "control-id": "pe-13.2",
+          "adds": [
+            {
+              "props": [
+                {
+                  "name": "force",
+                  "ns": "http://fedramp.gov/ns/oscal",
+                  "value": "MAY"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "control-id": "pe-14",
+          "adds": [
+            {
+              "props": [
+                {
+                  "name": "force",
+                  "ns": "http://fedramp.gov/ns/oscal",
+                  "value": "MUST"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "control-id": "pe-14.2",
+          "adds": [
+            {
+              "props": [
+                {
+                  "name": "force",
+                  "ns": "http://fedramp.gov/ns/oscal",
+                  "value": "MAY"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "control-id": "pe-15",
+          "adds": [
+            {
+              "props": [
+                {
+                  "name": "force",
+                  "ns": "http://fedramp.gov/ns/oscal",
+                  "value": "MUST"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "control-id": "pe-15.1",
+          "adds": [
+            {
+              "props": [
+                {
+                  "name": "force",
+                  "ns": "http://fedramp.gov/ns/oscal",
+                  "value": "MAY"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "control-id": "pe-16",
+          "adds": [
+            {
+              "props": [
+                {
+                  "name": "force",
+                  "ns": "http://fedramp.gov/ns/oscal",
+                  "value": "MUST"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "control-id": "pe-17",
+          "adds": [
+            {
+              "props": [
+                {
+                  "name": "force",
+                  "ns": "http://fedramp.gov/ns/oscal",
+                  "value": "MAY"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "control-id": "pe-18",
+          "adds": [
+            {
+              "props": [
+                {
+                  "name": "force",
+                  "ns": "http://fedramp.gov/ns/oscal",
+                  "value": "MAY"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "control-id": "pl-1",
+          "adds": [
+            {
+              "props": [
+                {
+                  "name": "force",
+                  "ns": "http://fedramp.gov/ns/oscal",
+                  "value": "MUST"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "control-id": "pl-2",
+          "adds": [
+            {
+              "props": [
+                {
+                  "name": "force",
+                  "ns": "http://fedramp.gov/ns/oscal",
+                  "value": "MUST"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "control-id": "pl-4",
+          "adds": [
+            {
+              "props": [
+                {
+                  "name": "force",
+                  "ns": "http://fedramp.gov/ns/oscal",
+                  "value": "MUST"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "control-id": "pl-4.1",
+          "adds": [
+            {
+              "props": [
+                {
+                  "name": "force",
+                  "ns": "http://fedramp.gov/ns/oscal",
+                  "value": "MUST"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "control-id": "pl-8",
+          "adds": [
+            {
+              "props": [
+                {
+                  "name": "force",
+                  "ns": "http://fedramp.gov/ns/oscal",
+                  "value": "MUST"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "control-id": "pl-10",
+          "adds": [
+            {
+              "props": [
+                {
+                  "name": "force",
+                  "ns": "http://fedramp.gov/ns/oscal",
+                  "value": "MUST"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "control-id": "pl-11",
+          "adds": [
+            {
+              "props": [
+                {
+                  "name": "force",
+                  "ns": "http://fedramp.gov/ns/oscal",
+                  "value": "MUST"
+                }
+              ]
             }
           ]
         }
@@ -393,7 +7052,7 @@
     "back-matter": {
       "resources": [
         {
-          "uuid": "583f5f7a-713b-410a-9df5-25901666bcd0",
+          "uuid": "8404639a-ed6e-41be-ad59-92a0f174ac49",
           "title": "FedRAMP Consolidated Rules OSCAL Catalog",
           "rlinks": [
             {
@@ -403,7 +7062,7 @@
           ]
         },
         {
-          "uuid": "a622fc26-3d6c-4abc-94fb-bdaafb9f709b",
+          "uuid": "16e8a27b-3b74-42dc-8236-83259084e1a2",
           "title": "FedRAMP Rev 5 Tailoring Profile",
           "rlinks": [
             {

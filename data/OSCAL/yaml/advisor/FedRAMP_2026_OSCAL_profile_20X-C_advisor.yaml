@@ -1,10 +1,10 @@
 profile:
-  uuid: d8c40746-cb75-4608-b83c-618d4f64d999
+  uuid: 34adaa7d-ad44-4ed4-92fa-977469bb4ba5
   metadata:
     title: "FedRAMP 20X \u2014 Class C"
-    published: '2026-11-02T00:00:00Z'
-    last-modified: '2026-11-17T04:10:57Z'
-    version: 2026.11.02.01
+    published: '2026-12-03T00:00:00Z'
+    last-modified: '2026-12-08T05:56:04Z'
+    version: CR26.v33
     oscal-version: 1.2.3
     props:
     - name: presentation-id
@@ -15,9 +15,9 @@ profile:
       rel: canonical
     - href: https://www.fedramp.gov/2026/
       rel: alternate
-    remarks: Acquired 2026-11-06T14:54:09Z
+    remarks: Acquired 2026-12-08T05:46:38Z
   imports:
-  - href: '#0c6331e3-e8a6-4a28-8edb-dbd9a6a4c4c8'
+  - href: '#a7880bc6-f5de-4018-a1c5-13c28519b564'
     include-controls:
     - with-ids:
       - MKT-CAS-LRQ
@@ -29,7 +29,7 @@ profile:
     as-is: true
   back-matter:
     resources:
-    - uuid: 0c6331e3-e8a6-4a28-8edb-dbd9a6a4c4c8
+    - uuid: a7880bc6-f5de-4018-a1c5-13c28519b564
       title: FedRAMP Consolidated Rules OSCAL Catalog
       rlinks:
       - href: ../FedRAMP_2026_OSCAL_catalog.yaml

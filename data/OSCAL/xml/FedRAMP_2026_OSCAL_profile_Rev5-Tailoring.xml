@@ -1,18 +1,18 @@
-<profile xmlns="http://csrc.nist.gov/ns/oscal/1.0" uuid="092716ba-c95a-466e-8046-c8c372aec055">
+<profile xmlns="http://csrc.nist.gov/ns/oscal/1.0" uuid="44bf8fd3-41c7-4046-a44a-a909781431c0">
   <metadata>
     <title>FedRAMP Rev 5 — Tailoring</title>
-    <published>2026-11-02T00:00:00Z</published>
-    <last-modified>2026-11-17T04:10:56Z</last-modified>
-    <version>2026.11.02.01</version>
+    <published>2026-12-03T00:00:00Z</published>
+    <last-modified>2026-12-08T05:55:58Z</last-modified>
+    <version>CR26.v33</version>
     <oscal-version>1.2.3</oscal-version>
     <prop name="presentation-id" ns="http://cybercraft.app/ns/oscal" value="fedramp-cr26" />
     <link href="https://raw.githubusercontent.com/FedRAMP/rules/main/fedramp-consolidated-rules.json" rel="canonical" />
     <link href="https://www.fedramp.gov/2026/" rel="alternate" />
     <remarks>
-      <p>Acquired 2026-11-06T14:54:09Z</p>
+      <p>Acquired 2026-12-08T05:46:38Z</p>
     </remarks>
   </metadata>
-  <import href="#28916eb7-9359-44db-bc1c-f66ceeff876e">
+  <import href="#28618de5-22ab-4b52-92a4-0bf01a80c4ae">
     <include-controls>
       <with-id>ac-1</with-id>
       <with-id>ac-10</with-id>
@@ -430,502 +430,4508 @@
     <as-is>true</as-is>
   </merge>
   <modify>
-    <set-parameter param-id="ac-06.01_odp.02">
-      <value>all functions not publicly accessible</value>
-    </set-parameter>
-    <set-parameter param-id="ac-06.01_odp.05">
-      <value>all security-relevant information not publicly available</value>
-    </set-parameter>
-    <set-parameter param-id="ac-06.02_odp">
-      <value>all security functions</value>
-    </set-parameter>
-    <set-parameter param-id="ac-06.08_odp">
-      <value>any software except software explicitly documented</value>
-    </set-parameter>
-    <set-parameter param-id="au-10_odp">
-      <value>at least actions including the addition, modification, deletion, approval, sending, or receiving of data</value>
-    </set-parameter>
-    <set-parameter param-id="au-12_odp.01">
-      <value>at least all information system and network components where audit capability is deployed/available</value>
-    </set-parameter>
-    <set-parameter param-id="ca-02_odp.02">
-      <value>individuals or roles to include FedRAMP and agency customers</value>
-    </set-parameter>
-    <set-parameter param-id="ca-02.03_odp.01">
-      <value>any FedRAMP Recognized independent assessment service</value>
-    </set-parameter>
-    <set-parameter param-id="cm-11_odp.03">
-      <value>Continuously (via CM-7 (5))</value>
-    </set-parameter>
-    <set-parameter param-id="cp-02.03_odp.02">
-      <value>time period defined in service provider and organization Service Level Agreements</value>
-    </set-parameter>
-    <set-parameter param-id="cp-10.04_odp">
-      <value>time period consistent with the restoration time-periods defined in the service provider and organization Service Level Agreements</value>
-    </set-parameter>
-    <set-parameter param-id="ia-02.08_odp">
-      <value>privileged accounts; non-privileged accounts</value>
-    </set-parameter>
-    <set-parameter param-id="ia-02.06_odp.01">
-      <value>local, network and remote</value>
-    </set-parameter>
-    <set-parameter param-id="ia-02.06_odp.02">
-      <value>privileged accounts; non-privileged accounts</value>
-    </set-parameter>
-    <set-parameter param-id="ia-04.04_odp">
-      <value>contractors; foreign nationals</value>
-    </set-parameter>
-    <set-parameter param-id="sa-09.02_odp">
-      <value>all external systems where federal customer data is processed or stored</value>
-    </set-parameter>
+    <alter control-id="ac-6.1">
+      <add>
+        <prop name="assess_yearly" ns="http://fedramp.gov/ns/oscal" value="false" class="rev5-b" />
+      </add>
+      <add>
+        <prop name="assess_yearly" ns="http://fedramp.gov/ns/oscal" value="false" class="rev5-c" />
+      </add>
+      <add>
+        <prop name="assess_yearly" ns="http://fedramp.gov/ns/oscal" value="false" class="rev5-d" />
+      </add>
+    </alter>
     <alter control-id="ac-20">
-      <add position="ending">
-        <part name="guidance">
-          <p>The interrelated controls of AC-20, CA-3, and SA-9 should be differentiated as follows:</p>
-          <p>AC-20 describes system access to and from external systems.</p>
-          <p>CA-3 describes documentation of an agreement between the respective system owners when data is exchanged between the CSO and an external system.</p>
-          <p>SA-9 describes the responsibilities of external system owners. These responsibilities would typically be captured in the agreement required by CA-3.</p>
-        </part>
+      <add>
+        <prop name="assess_yearly" ns="http://fedramp.gov/ns/oscal" value="false" class="rev5-b" />
+      </add>
+      <add>
+        <prop name="assess_yearly" ns="http://fedramp.gov/ns/oscal" value="false" class="rev5-c" />
+      </add>
+      <add>
+        <prop name="assess_yearly" ns="http://fedramp.gov/ns/oscal" value="false" class="rev5-d" />
+      </add>
+    </alter>
+    <alter control-id="ac-6.2">
+      <add>
+        <prop name="assess_yearly" ns="http://fedramp.gov/ns/oscal" value="false" class="rev5-b" />
+      </add>
+      <add>
+        <prop name="assess_yearly" ns="http://fedramp.gov/ns/oscal" value="true" class="rev5-c" />
+      </add>
+      <add>
+        <prop name="assess_yearly" ns="http://fedramp.gov/ns/oscal" value="true" class="rev5-d" />
+      </add>
+    </alter>
+    <alter control-id="ac-6.8">
+      <add>
+        <prop name="assess_yearly" ns="http://fedramp.gov/ns/oscal" value="false" class="rev5-b" />
+      </add>
+      <add>
+        <prop name="assess_yearly" ns="http://fedramp.gov/ns/oscal" value="false" class="rev5-c" />
+      </add>
+      <add>
+        <prop name="assess_yearly" ns="http://fedramp.gov/ns/oscal" value="true" class="rev5-d" />
+      </add>
+    </alter>
+    <alter control-id="ac-1">
+      <add>
+        <prop name="assess_yearly" ns="http://fedramp.gov/ns/oscal" value="false" class="rev5-b" />
+      </add>
+      <add>
+        <prop name="assess_yearly" ns="http://fedramp.gov/ns/oscal" value="false" class="rev5-c" />
+      </add>
+      <add>
+        <prop name="assess_yearly" ns="http://fedramp.gov/ns/oscal" value="false" class="rev5-d" />
+      </add>
+    </alter>
+    <alter control-id="ac-2">
+      <add>
+        <prop name="assess_yearly" ns="http://fedramp.gov/ns/oscal" value="true" class="rev5-b" />
+      </add>
+      <add>
+        <prop name="assess_yearly" ns="http://fedramp.gov/ns/oscal" value="true" class="rev5-c" />
+      </add>
+      <add>
+        <prop name="assess_yearly" ns="http://fedramp.gov/ns/oscal" value="true" class="rev5-d" />
+      </add>
+    </alter>
+    <alter control-id="ac-2.1">
+      <add>
+        <prop name="assess_yearly" ns="http://fedramp.gov/ns/oscal" value="false" class="rev5-b" />
+      </add>
+      <add>
+        <prop name="assess_yearly" ns="http://fedramp.gov/ns/oscal" value="true" class="rev5-c" />
+      </add>
+      <add>
+        <prop name="assess_yearly" ns="http://fedramp.gov/ns/oscal" value="true" class="rev5-d" />
+      </add>
+    </alter>
+    <alter control-id="ac-2.2">
+      <add>
+        <prop name="assess_yearly" ns="http://fedramp.gov/ns/oscal" value="false" class="rev5-b" />
+      </add>
+      <add>
+        <prop name="assess_yearly" ns="http://fedramp.gov/ns/oscal" value="true" class="rev5-c" />
+      </add>
+      <add>
+        <prop name="assess_yearly" ns="http://fedramp.gov/ns/oscal" value="true" class="rev5-d" />
+      </add>
+    </alter>
+    <alter control-id="ac-2.3">
+      <add>
+        <prop name="assess_yearly" ns="http://fedramp.gov/ns/oscal" value="false" class="rev5-b" />
+      </add>
+      <add>
+        <prop name="assess_yearly" ns="http://fedramp.gov/ns/oscal" value="true" class="rev5-c" />
+      </add>
+      <add>
+        <prop name="assess_yearly" ns="http://fedramp.gov/ns/oscal" value="true" class="rev5-d" />
+      </add>
+    </alter>
+    <alter control-id="ac-2.4">
+      <add>
+        <prop name="assess_yearly" ns="http://fedramp.gov/ns/oscal" value="false" class="rev5-b" />
+      </add>
+      <add>
+        <prop name="assess_yearly" ns="http://fedramp.gov/ns/oscal" value="true" class="rev5-c" />
+      </add>
+      <add>
+        <prop name="assess_yearly" ns="http://fedramp.gov/ns/oscal" value="true" class="rev5-d" />
+      </add>
+    </alter>
+    <alter control-id="ac-2.5">
+      <add>
+        <prop name="assess_yearly" ns="http://fedramp.gov/ns/oscal" value="false" class="rev5-b" />
+      </add>
+      <add>
+        <prop name="assess_yearly" ns="http://fedramp.gov/ns/oscal" value="true" class="rev5-c" />
+      </add>
+      <add>
+        <prop name="assess_yearly" ns="http://fedramp.gov/ns/oscal" value="true" class="rev5-d" />
+      </add>
+    </alter>
+    <alter control-id="ac-2.7">
+      <add>
+        <prop name="assess_yearly" ns="http://fedramp.gov/ns/oscal" value="false" class="rev5-b" />
+      </add>
+      <add>
+        <prop name="assess_yearly" ns="http://fedramp.gov/ns/oscal" value="true" class="rev5-c" />
+      </add>
+      <add>
+        <prop name="assess_yearly" ns="http://fedramp.gov/ns/oscal" value="true" class="rev5-d" />
+      </add>
+    </alter>
+    <alter control-id="ac-2.9">
+      <add>
+        <prop name="assess_yearly" ns="http://fedramp.gov/ns/oscal" value="false" class="rev5-b" />
+      </add>
+      <add>
+        <prop name="assess_yearly" ns="http://fedramp.gov/ns/oscal" value="true" class="rev5-c" />
+      </add>
+      <add>
+        <prop name="assess_yearly" ns="http://fedramp.gov/ns/oscal" value="true" class="rev5-d" />
+      </add>
+    </alter>
+    <alter control-id="ac-2.11">
+      <add>
+        <prop name="assess_yearly" ns="http://fedramp.gov/ns/oscal" value="false" class="rev5-b" />
+      </add>
+      <add>
+        <prop name="assess_yearly" ns="http://fedramp.gov/ns/oscal" value="false" class="rev5-c" />
+      </add>
+      <add>
+        <prop name="assess_yearly" ns="http://fedramp.gov/ns/oscal" value="true" class="rev5-d" />
+      </add>
+    </alter>
+    <alter control-id="ac-2.12">
+      <add>
+        <prop name="assess_yearly" ns="http://fedramp.gov/ns/oscal" value="false" class="rev5-b" />
+      </add>
+      <add>
+        <prop name="assess_yearly" ns="http://fedramp.gov/ns/oscal" value="true" class="rev5-c" />
+      </add>
+      <add>
+        <prop name="assess_yearly" ns="http://fedramp.gov/ns/oscal" value="true" class="rev5-d" />
+      </add>
+    </alter>
+    <alter control-id="ac-2.13">
+      <add>
+        <prop name="assess_yearly" ns="http://fedramp.gov/ns/oscal" value="false" class="rev5-b" />
+      </add>
+      <add>
+        <prop name="assess_yearly" ns="http://fedramp.gov/ns/oscal" value="true" class="rev5-c" />
+      </add>
+      <add>
+        <prop name="assess_yearly" ns="http://fedramp.gov/ns/oscal" value="true" class="rev5-d" />
+      </add>
+    </alter>
+    <alter control-id="ac-3">
+      <add>
+        <prop name="assess_yearly" ns="http://fedramp.gov/ns/oscal" value="true" class="rev5-b" />
+      </add>
+      <add>
+        <prop name="assess_yearly" ns="http://fedramp.gov/ns/oscal" value="true" class="rev5-c" />
+      </add>
+      <add>
+        <prop name="assess_yearly" ns="http://fedramp.gov/ns/oscal" value="true" class="rev5-d" />
+      </add>
+    </alter>
+    <alter control-id="ac-4">
+      <add>
+        <prop name="assess_yearly" ns="http://fedramp.gov/ns/oscal" value="false" class="rev5-b" />
+      </add>
+      <add>
+        <prop name="assess_yearly" ns="http://fedramp.gov/ns/oscal" value="false" class="rev5-c" />
+      </add>
+      <add>
+        <prop name="assess_yearly" ns="http://fedramp.gov/ns/oscal" value="false" class="rev5-d" />
+      </add>
+    </alter>
+    <alter control-id="ac-4.4">
+      <add>
+        <prop name="assess_yearly" ns="http://fedramp.gov/ns/oscal" value="false" class="rev5-b" />
+      </add>
+      <add>
+        <prop name="assess_yearly" ns="http://fedramp.gov/ns/oscal" value="false" class="rev5-c" />
+      </add>
+      <add>
+        <prop name="assess_yearly" ns="http://fedramp.gov/ns/oscal" value="false" class="rev5-d" />
+      </add>
+    </alter>
+    <alter control-id="ac-4.21">
+      <add>
+        <prop name="assess_yearly" ns="http://fedramp.gov/ns/oscal" value="false" class="rev5-b" />
+      </add>
+      <add>
+        <prop name="assess_yearly" ns="http://fedramp.gov/ns/oscal" value="false" class="rev5-c" />
+      </add>
+      <add>
+        <prop name="assess_yearly" ns="http://fedramp.gov/ns/oscal" value="false" class="rev5-d" />
+      </add>
+    </alter>
+    <alter control-id="ac-5">
+      <add>
+        <prop name="assess_yearly" ns="http://fedramp.gov/ns/oscal" value="false" class="rev5-b" />
+      </add>
+      <add>
+        <prop name="assess_yearly" ns="http://fedramp.gov/ns/oscal" value="false" class="rev5-c" />
+      </add>
+      <add>
+        <prop name="assess_yearly" ns="http://fedramp.gov/ns/oscal" value="false" class="rev5-d" />
+      </add>
+    </alter>
+    <alter control-id="ac-6">
+      <add>
+        <prop name="assess_yearly" ns="http://fedramp.gov/ns/oscal" value="false" class="rev5-b" />
+      </add>
+      <add>
+        <prop name="assess_yearly" ns="http://fedramp.gov/ns/oscal" value="true" class="rev5-c" />
+      </add>
+      <add>
+        <prop name="assess_yearly" ns="http://fedramp.gov/ns/oscal" value="true" class="rev5-d" />
+      </add>
+    </alter>
+    <alter control-id="ac-6.3">
+      <add>
+        <prop name="assess_yearly" ns="http://fedramp.gov/ns/oscal" value="false" class="rev5-b" />
+      </add>
+      <add>
+        <prop name="assess_yearly" ns="http://fedramp.gov/ns/oscal" value="false" class="rev5-c" />
+      </add>
+      <add>
+        <prop name="assess_yearly" ns="http://fedramp.gov/ns/oscal" value="true" class="rev5-d" />
+      </add>
+    </alter>
+    <alter control-id="ac-6.5">
+      <add>
+        <prop name="assess_yearly" ns="http://fedramp.gov/ns/oscal" value="false" class="rev5-b" />
+      </add>
+      <add>
+        <prop name="assess_yearly" ns="http://fedramp.gov/ns/oscal" value="true" class="rev5-c" />
+      </add>
+      <add>
+        <prop name="assess_yearly" ns="http://fedramp.gov/ns/oscal" value="true" class="rev5-d" />
+      </add>
+    </alter>
+    <alter control-id="ac-6.7">
+      <add>
+        <prop name="assess_yearly" ns="http://fedramp.gov/ns/oscal" value="false" class="rev5-b" />
+      </add>
+      <add>
+        <prop name="assess_yearly" ns="http://fedramp.gov/ns/oscal" value="false" class="rev5-c" />
+      </add>
+      <add>
+        <prop name="assess_yearly" ns="http://fedramp.gov/ns/oscal" value="false" class="rev5-d" />
+      </add>
+    </alter>
+    <alter control-id="ac-6.9">
+      <add>
+        <prop name="assess_yearly" ns="http://fedramp.gov/ns/oscal" value="false" class="rev5-b" />
+      </add>
+      <add>
+        <prop name="assess_yearly" ns="http://fedramp.gov/ns/oscal" value="false" class="rev5-c" />
+      </add>
+      <add>
+        <prop name="assess_yearly" ns="http://fedramp.gov/ns/oscal" value="false" class="rev5-d" />
+      </add>
+    </alter>
+    <alter control-id="ac-6.10">
+      <add>
+        <prop name="assess_yearly" ns="http://fedramp.gov/ns/oscal" value="false" class="rev5-b" />
+      </add>
+      <add>
+        <prop name="assess_yearly" ns="http://fedramp.gov/ns/oscal" value="true" class="rev5-c" />
+      </add>
+      <add>
+        <prop name="assess_yearly" ns="http://fedramp.gov/ns/oscal" value="true" class="rev5-d" />
+      </add>
+    </alter>
+    <alter control-id="ac-7">
+      <add>
+        <prop name="assess_yearly" ns="http://fedramp.gov/ns/oscal" value="false" class="rev5-b" />
+      </add>
+      <add>
+        <prop name="assess_yearly" ns="http://fedramp.gov/ns/oscal" value="false" class="rev5-c" />
+      </add>
+      <add>
+        <prop name="assess_yearly" ns="http://fedramp.gov/ns/oscal" value="false" class="rev5-d" />
+      </add>
+    </alter>
+    <alter control-id="ac-8">
+      <add>
+        <prop name="assess_yearly" ns="http://fedramp.gov/ns/oscal" value="false" class="rev5-b" />
+      </add>
+      <add>
+        <prop name="assess_yearly" ns="http://fedramp.gov/ns/oscal" value="false" class="rev5-c" />
+      </add>
+      <add>
+        <prop name="assess_yearly" ns="http://fedramp.gov/ns/oscal" value="false" class="rev5-d" />
+      </add>
+    </alter>
+    <alter control-id="ac-10">
+      <add>
+        <prop name="assess_yearly" ns="http://fedramp.gov/ns/oscal" value="false" class="rev5-b" />
+      </add>
+      <add>
+        <prop name="assess_yearly" ns="http://fedramp.gov/ns/oscal" value="false" class="rev5-c" />
+      </add>
+      <add>
+        <prop name="assess_yearly" ns="http://fedramp.gov/ns/oscal" value="false" class="rev5-d" />
+      </add>
+    </alter>
+    <alter control-id="ac-11">
+      <add>
+        <prop name="assess_yearly" ns="http://fedramp.gov/ns/oscal" value="false" class="rev5-b" />
+      </add>
+      <add>
+        <prop name="assess_yearly" ns="http://fedramp.gov/ns/oscal" value="false" class="rev5-c" />
+      </add>
+      <add>
+        <prop name="assess_yearly" ns="http://fedramp.gov/ns/oscal" value="false" class="rev5-d" />
+      </add>
+    </alter>
+    <alter control-id="ac-11.1">
+      <add>
+        <prop name="assess_yearly" ns="http://fedramp.gov/ns/oscal" value="false" class="rev5-b" />
+      </add>
+      <add>
+        <prop name="assess_yearly" ns="http://fedramp.gov/ns/oscal" value="false" class="rev5-c" />
+      </add>
+      <add>
+        <prop name="assess_yearly" ns="http://fedramp.gov/ns/oscal" value="false" class="rev5-d" />
+      </add>
+    </alter>
+    <alter control-id="ac-12">
+      <add>
+        <prop name="assess_yearly" ns="http://fedramp.gov/ns/oscal" value="false" class="rev5-b" />
+      </add>
+      <add>
+        <prop name="assess_yearly" ns="http://fedramp.gov/ns/oscal" value="false" class="rev5-c" />
+      </add>
+      <add>
+        <prop name="assess_yearly" ns="http://fedramp.gov/ns/oscal" value="false" class="rev5-d" />
+      </add>
+    </alter>
+    <alter control-id="ac-14">
+      <add>
+        <prop name="assess_yearly" ns="http://fedramp.gov/ns/oscal" value="false" class="rev5-b" />
+      </add>
+      <add>
+        <prop name="assess_yearly" ns="http://fedramp.gov/ns/oscal" value="false" class="rev5-c" />
+      </add>
+      <add>
+        <prop name="assess_yearly" ns="http://fedramp.gov/ns/oscal" value="false" class="rev5-d" />
+      </add>
+    </alter>
+    <alter control-id="ac-17">
+      <add>
+        <prop name="assess_yearly" ns="http://fedramp.gov/ns/oscal" value="false" class="rev5-b" />
+      </add>
+      <add>
+        <prop name="assess_yearly" ns="http://fedramp.gov/ns/oscal" value="false" class="rev5-c" />
+      </add>
+      <add>
+        <prop name="assess_yearly" ns="http://fedramp.gov/ns/oscal" value="false" class="rev5-d" />
+      </add>
+    </alter>
+    <alter control-id="ac-17.1">
+      <add>
+        <prop name="assess_yearly" ns="http://fedramp.gov/ns/oscal" value="false" class="rev5-b" />
+      </add>
+      <add>
+        <prop name="assess_yearly" ns="http://fedramp.gov/ns/oscal" value="false" class="rev5-c" />
+      </add>
+      <add>
+        <prop name="assess_yearly" ns="http://fedramp.gov/ns/oscal" value="false" class="rev5-d" />
+      </add>
+    </alter>
+    <alter control-id="ac-17.2">
+      <add>
+        <prop name="assess_yearly" ns="http://fedramp.gov/ns/oscal" value="false" class="rev5-b" />
+      </add>
+      <add>
+        <prop name="assess_yearly" ns="http://fedramp.gov/ns/oscal" value="true" class="rev5-c" />
+      </add>
+      <add>
+        <prop name="assess_yearly" ns="http://fedramp.gov/ns/oscal" value="true" class="rev5-d" />
+      </add>
+    </alter>
+    <alter control-id="ac-17.3">
+      <add>
+        <prop name="assess_yearly" ns="http://fedramp.gov/ns/oscal" value="false" class="rev5-b" />
+      </add>
+      <add>
+        <prop name="assess_yearly" ns="http://fedramp.gov/ns/oscal" value="false" class="rev5-c" />
+      </add>
+      <add>
+        <prop name="assess_yearly" ns="http://fedramp.gov/ns/oscal" value="false" class="rev5-d" />
+      </add>
+    </alter>
+    <alter control-id="ac-17.4">
+      <add>
+        <prop name="assess_yearly" ns="http://fedramp.gov/ns/oscal" value="false" class="rev5-b" />
+      </add>
+      <add>
+        <prop name="assess_yearly" ns="http://fedramp.gov/ns/oscal" value="false" class="rev5-c" />
+      </add>
+      <add>
+        <prop name="assess_yearly" ns="http://fedramp.gov/ns/oscal" value="false" class="rev5-d" />
+      </add>
+    </alter>
+    <alter control-id="ac-18">
+      <add>
+        <prop name="assess_yearly" ns="http://fedramp.gov/ns/oscal" value="false" class="rev5-b" />
+      </add>
+      <add>
+        <prop name="assess_yearly" ns="http://fedramp.gov/ns/oscal" value="false" class="rev5-c" />
+      </add>
+      <add>
+        <prop name="assess_yearly" ns="http://fedramp.gov/ns/oscal" value="false" class="rev5-d" />
+      </add>
+    </alter>
+    <alter control-id="ac-18.1">
+      <add>
+        <prop name="assess_yearly" ns="http://fedramp.gov/ns/oscal" value="false" class="rev5-b" />
+      </add>
+      <add>
+        <prop name="assess_yearly" ns="http://fedramp.gov/ns/oscal" value="false" class="rev5-c" />
+      </add>
+      <add>
+        <prop name="assess_yearly" ns="http://fedramp.gov/ns/oscal" value="false" class="rev5-d" />
+      </add>
+    </alter>
+    <alter control-id="ac-18.3">
+      <add>
+        <prop name="assess_yearly" ns="http://fedramp.gov/ns/oscal" value="false" class="rev5-b" />
+      </add>
+      <add>
+        <prop name="assess_yearly" ns="http://fedramp.gov/ns/oscal" value="false" class="rev5-c" />
+      </add>
+      <add>
+        <prop name="assess_yearly" ns="http://fedramp.gov/ns/oscal" value="false" class="rev5-d" />
+      </add>
+    </alter>
+    <alter control-id="ac-18.4">
+      <add>
+        <prop name="assess_yearly" ns="http://fedramp.gov/ns/oscal" value="false" class="rev5-b" />
+      </add>
+      <add>
+        <prop name="assess_yearly" ns="http://fedramp.gov/ns/oscal" value="false" class="rev5-c" />
+      </add>
+      <add>
+        <prop name="assess_yearly" ns="http://fedramp.gov/ns/oscal" value="false" class="rev5-d" />
+      </add>
+    </alter>
+    <alter control-id="ac-18.5">
+      <add>
+        <prop name="assess_yearly" ns="http://fedramp.gov/ns/oscal" value="false" class="rev5-b" />
+      </add>
+      <add>
+        <prop name="assess_yearly" ns="http://fedramp.gov/ns/oscal" value="false" class="rev5-c" />
+      </add>
+      <add>
+        <prop name="assess_yearly" ns="http://fedramp.gov/ns/oscal" value="false" class="rev5-d" />
+      </add>
+    </alter>
+    <alter control-id="ac-19">
+      <add>
+        <prop name="assess_yearly" ns="http://fedramp.gov/ns/oscal" value="false" class="rev5-b" />
+      </add>
+      <add>
+        <prop name="assess_yearly" ns="http://fedramp.gov/ns/oscal" value="false" class="rev5-c" />
+      </add>
+      <add>
+        <prop name="assess_yearly" ns="http://fedramp.gov/ns/oscal" value="false" class="rev5-d" />
+      </add>
+    </alter>
+    <alter control-id="ac-19.5">
+      <add>
+        <prop name="assess_yearly" ns="http://fedramp.gov/ns/oscal" value="false" class="rev5-b" />
+      </add>
+      <add>
+        <prop name="assess_yearly" ns="http://fedramp.gov/ns/oscal" value="false" class="rev5-c" />
+      </add>
+      <add>
+        <prop name="assess_yearly" ns="http://fedramp.gov/ns/oscal" value="false" class="rev5-d" />
+      </add>
+    </alter>
+    <alter control-id="ac-20.1">
+      <add>
+        <prop name="assess_yearly" ns="http://fedramp.gov/ns/oscal" value="false" class="rev5-b" />
+      </add>
+      <add>
+        <prop name="assess_yearly" ns="http://fedramp.gov/ns/oscal" value="false" class="rev5-c" />
+      </add>
+      <add>
+        <prop name="assess_yearly" ns="http://fedramp.gov/ns/oscal" value="false" class="rev5-d" />
+      </add>
+    </alter>
+    <alter control-id="ac-20.2">
+      <add>
+        <prop name="assess_yearly" ns="http://fedramp.gov/ns/oscal" value="false" class="rev5-b" />
+      </add>
+      <add>
+        <prop name="assess_yearly" ns="http://fedramp.gov/ns/oscal" value="false" class="rev5-c" />
+      </add>
+      <add>
+        <prop name="assess_yearly" ns="http://fedramp.gov/ns/oscal" value="false" class="rev5-d" />
+      </add>
+    </alter>
+    <alter control-id="ac-21">
+      <add>
+        <prop name="assess_yearly" ns="http://fedramp.gov/ns/oscal" value="false" class="rev5-b" />
+      </add>
+      <add>
+        <prop name="assess_yearly" ns="http://fedramp.gov/ns/oscal" value="false" class="rev5-c" />
+      </add>
+      <add>
+        <prop name="assess_yearly" ns="http://fedramp.gov/ns/oscal" value="false" class="rev5-d" />
+      </add>
+    </alter>
+    <alter control-id="ac-22">
+      <add>
+        <prop name="assess_yearly" ns="http://fedramp.gov/ns/oscal" value="false" class="rev5-b" />
+      </add>
+      <add>
+        <prop name="assess_yearly" ns="http://fedramp.gov/ns/oscal" value="false" class="rev5-c" />
+      </add>
+      <add>
+        <prop name="assess_yearly" ns="http://fedramp.gov/ns/oscal" value="false" class="rev5-d" />
       </add>
     </alter>
     <alter control-id="au-6">
-      <add position="ending">
-        <part name="guidance">
-          <p>This activity is considered vulnerability detection and is subject to the Vulnerability Detection and Response rules.</p>
-        </part>
+      <add>
+        <prop name="assess_yearly" ns="http://fedramp.gov/ns/oscal" value="true" class="rev5-b" />
+      </add>
+      <add>
+        <prop name="assess_yearly" ns="http://fedramp.gov/ns/oscal" value="true" class="rev5-c" />
+      </add>
+      <add>
+        <prop name="assess_yearly" ns="http://fedramp.gov/ns/oscal" value="true" class="rev5-d" />
       </add>
     </alter>
     <alter control-id="au-6.5">
-      <add position="ending">
-        <part name="guidance">
-          <p>This activity is considered vulnerability detection and is subject to the Vulnerability Detection and Response rules.</p>
-        </part>
+      <add>
+        <prop name="assess_yearly" ns="http://fedramp.gov/ns/oscal" value="false" class="rev5-b" />
+      </add>
+      <add>
+        <prop name="assess_yearly" ns="http://fedramp.gov/ns/oscal" value="false" class="rev5-c" />
+      </add>
+      <add>
+        <prop name="assess_yearly" ns="http://fedramp.gov/ns/oscal" value="true" class="rev5-d" />
+      </add>
+    </alter>
+    <alter control-id="au-10">
+      <add>
+        <prop name="assess_yearly" ns="http://fedramp.gov/ns/oscal" value="false" class="rev5-b" />
+      </add>
+      <add>
+        <prop name="assess_yearly" ns="http://fedramp.gov/ns/oscal" value="false" class="rev5-c" />
+      </add>
+      <add>
+        <prop name="assess_yearly" ns="http://fedramp.gov/ns/oscal" value="true" class="rev5-d" />
+      </add>
+    </alter>
+    <alter control-id="au-12">
+      <add>
+        <prop name="assess_yearly" ns="http://fedramp.gov/ns/oscal" value="true" class="rev5-b" />
+      </add>
+      <add>
+        <prop name="assess_yearly" ns="http://fedramp.gov/ns/oscal" value="true" class="rev5-c" />
+      </add>
+      <add>
+        <prop name="assess_yearly" ns="http://fedramp.gov/ns/oscal" value="true" class="rev5-d" />
+      </add>
+    </alter>
+    <alter control-id="au-1">
+      <add>
+        <prop name="assess_yearly" ns="http://fedramp.gov/ns/oscal" value="false" class="rev5-b" />
+      </add>
+      <add>
+        <prop name="assess_yearly" ns="http://fedramp.gov/ns/oscal" value="false" class="rev5-c" />
+      </add>
+      <add>
+        <prop name="assess_yearly" ns="http://fedramp.gov/ns/oscal" value="false" class="rev5-d" />
+      </add>
+    </alter>
+    <alter control-id="au-2">
+      <add>
+        <prop name="assess_yearly" ns="http://fedramp.gov/ns/oscal" value="true" class="rev5-b" />
+      </add>
+      <add>
+        <prop name="assess_yearly" ns="http://fedramp.gov/ns/oscal" value="true" class="rev5-c" />
+      </add>
+      <add>
+        <prop name="assess_yearly" ns="http://fedramp.gov/ns/oscal" value="true" class="rev5-d" />
+      </add>
+    </alter>
+    <alter control-id="au-3">
+      <add>
+        <prop name="assess_yearly" ns="http://fedramp.gov/ns/oscal" value="true" class="rev5-b" />
+      </add>
+      <add>
+        <prop name="assess_yearly" ns="http://fedramp.gov/ns/oscal" value="true" class="rev5-c" />
+      </add>
+      <add>
+        <prop name="assess_yearly" ns="http://fedramp.gov/ns/oscal" value="true" class="rev5-d" />
+      </add>
+    </alter>
+    <alter control-id="au-3.1">
+      <add>
+        <prop name="assess_yearly" ns="http://fedramp.gov/ns/oscal" value="false" class="rev5-b" />
+      </add>
+      <add>
+        <prop name="assess_yearly" ns="http://fedramp.gov/ns/oscal" value="true" class="rev5-c" />
+      </add>
+      <add>
+        <prop name="assess_yearly" ns="http://fedramp.gov/ns/oscal" value="true" class="rev5-d" />
+      </add>
+    </alter>
+    <alter control-id="au-4">
+      <add>
+        <prop name="assess_yearly" ns="http://fedramp.gov/ns/oscal" value="true" class="rev5-b" />
+      </add>
+      <add>
+        <prop name="assess_yearly" ns="http://fedramp.gov/ns/oscal" value="true" class="rev5-c" />
+      </add>
+      <add>
+        <prop name="assess_yearly" ns="http://fedramp.gov/ns/oscal" value="true" class="rev5-d" />
+      </add>
+    </alter>
+    <alter control-id="au-5">
+      <add>
+        <prop name="assess_yearly" ns="http://fedramp.gov/ns/oscal" value="true" class="rev5-b" />
+      </add>
+      <add>
+        <prop name="assess_yearly" ns="http://fedramp.gov/ns/oscal" value="true" class="rev5-c" />
+      </add>
+      <add>
+        <prop name="assess_yearly" ns="http://fedramp.gov/ns/oscal" value="true" class="rev5-d" />
+      </add>
+    </alter>
+    <alter control-id="au-5.1">
+      <add>
+        <prop name="assess_yearly" ns="http://fedramp.gov/ns/oscal" value="false" class="rev5-b" />
+      </add>
+      <add>
+        <prop name="assess_yearly" ns="http://fedramp.gov/ns/oscal" value="false" class="rev5-c" />
+      </add>
+      <add>
+        <prop name="assess_yearly" ns="http://fedramp.gov/ns/oscal" value="true" class="rev5-d" />
+      </add>
+    </alter>
+    <alter control-id="au-5.2">
+      <add>
+        <prop name="assess_yearly" ns="http://fedramp.gov/ns/oscal" value="false" class="rev5-b" />
+      </add>
+      <add>
+        <prop name="assess_yearly" ns="http://fedramp.gov/ns/oscal" value="false" class="rev5-c" />
+      </add>
+      <add>
+        <prop name="assess_yearly" ns="http://fedramp.gov/ns/oscal" value="true" class="rev5-d" />
+      </add>
+    </alter>
+    <alter control-id="au-6.1">
+      <add>
+        <prop name="assess_yearly" ns="http://fedramp.gov/ns/oscal" value="false" class="rev5-b" />
+      </add>
+      <add>
+        <prop name="assess_yearly" ns="http://fedramp.gov/ns/oscal" value="true" class="rev5-c" />
+      </add>
+      <add>
+        <prop name="assess_yearly" ns="http://fedramp.gov/ns/oscal" value="true" class="rev5-d" />
+      </add>
+    </alter>
+    <alter control-id="au-6.3">
+      <add>
+        <prop name="assess_yearly" ns="http://fedramp.gov/ns/oscal" value="false" class="rev5-b" />
+      </add>
+      <add>
+        <prop name="assess_yearly" ns="http://fedramp.gov/ns/oscal" value="true" class="rev5-c" />
+      </add>
+      <add>
+        <prop name="assess_yearly" ns="http://fedramp.gov/ns/oscal" value="true" class="rev5-d" />
+      </add>
+    </alter>
+    <alter control-id="au-6.4">
+      <add>
+        <prop name="assess_yearly" ns="http://fedramp.gov/ns/oscal" value="false" class="rev5-b" />
+      </add>
+      <add>
+        <prop name="assess_yearly" ns="http://fedramp.gov/ns/oscal" value="false" class="rev5-c" />
+      </add>
+      <add>
+        <prop name="assess_yearly" ns="http://fedramp.gov/ns/oscal" value="true" class="rev5-d" />
+      </add>
+    </alter>
+    <alter control-id="au-6.6">
+      <add>
+        <prop name="assess_yearly" ns="http://fedramp.gov/ns/oscal" value="false" class="rev5-b" />
+      </add>
+      <add>
+        <prop name="assess_yearly" ns="http://fedramp.gov/ns/oscal" value="false" class="rev5-c" />
+      </add>
+      <add>
+        <prop name="assess_yearly" ns="http://fedramp.gov/ns/oscal" value="true" class="rev5-d" />
+      </add>
+    </alter>
+    <alter control-id="au-6.7">
+      <add>
+        <prop name="assess_yearly" ns="http://fedramp.gov/ns/oscal" value="false" class="rev5-b" />
+      </add>
+      <add>
+        <prop name="assess_yearly" ns="http://fedramp.gov/ns/oscal" value="false" class="rev5-c" />
+      </add>
+      <add>
+        <prop name="assess_yearly" ns="http://fedramp.gov/ns/oscal" value="true" class="rev5-d" />
+      </add>
+    </alter>
+    <alter control-id="au-7">
+      <add>
+        <prop name="assess_yearly" ns="http://fedramp.gov/ns/oscal" value="false" class="rev5-b" />
+      </add>
+      <add>
+        <prop name="assess_yearly" ns="http://fedramp.gov/ns/oscal" value="false" class="rev5-c" />
+      </add>
+      <add>
+        <prop name="assess_yearly" ns="http://fedramp.gov/ns/oscal" value="false" class="rev5-d" />
+      </add>
+    </alter>
+    <alter control-id="au-7.1">
+      <add>
+        <prop name="assess_yearly" ns="http://fedramp.gov/ns/oscal" value="false" class="rev5-b" />
+      </add>
+      <add>
+        <prop name="assess_yearly" ns="http://fedramp.gov/ns/oscal" value="false" class="rev5-c" />
+      </add>
+      <add>
+        <prop name="assess_yearly" ns="http://fedramp.gov/ns/oscal" value="false" class="rev5-d" />
+      </add>
+    </alter>
+    <alter control-id="au-8">
+      <add>
+        <prop name="assess_yearly" ns="http://fedramp.gov/ns/oscal" value="true" class="rev5-b" />
+      </add>
+      <add>
+        <prop name="assess_yearly" ns="http://fedramp.gov/ns/oscal" value="true" class="rev5-c" />
+      </add>
+      <add>
+        <prop name="assess_yearly" ns="http://fedramp.gov/ns/oscal" value="true" class="rev5-d" />
+      </add>
+    </alter>
+    <alter control-id="au-9">
+      <add>
+        <prop name="assess_yearly" ns="http://fedramp.gov/ns/oscal" value="false" class="rev5-b" />
+      </add>
+      <add>
+        <prop name="assess_yearly" ns="http://fedramp.gov/ns/oscal" value="false" class="rev5-c" />
+      </add>
+      <add>
+        <prop name="assess_yearly" ns="http://fedramp.gov/ns/oscal" value="false" class="rev5-d" />
+      </add>
+    </alter>
+    <alter control-id="au-9.2">
+      <add>
+        <prop name="assess_yearly" ns="http://fedramp.gov/ns/oscal" value="false" class="rev5-b" />
+      </add>
+      <add>
+        <prop name="assess_yearly" ns="http://fedramp.gov/ns/oscal" value="false" class="rev5-c" />
+      </add>
+      <add>
+        <prop name="assess_yearly" ns="http://fedramp.gov/ns/oscal" value="false" class="rev5-d" />
+      </add>
+    </alter>
+    <alter control-id="au-9.3">
+      <add>
+        <prop name="assess_yearly" ns="http://fedramp.gov/ns/oscal" value="false" class="rev5-b" />
+      </add>
+      <add>
+        <prop name="assess_yearly" ns="http://fedramp.gov/ns/oscal" value="false" class="rev5-c" />
+      </add>
+      <add>
+        <prop name="assess_yearly" ns="http://fedramp.gov/ns/oscal" value="false" class="rev5-d" />
+      </add>
+    </alter>
+    <alter control-id="au-9.4">
+      <add>
+        <prop name="assess_yearly" ns="http://fedramp.gov/ns/oscal" value="false" class="rev5-b" />
+      </add>
+      <add>
+        <prop name="assess_yearly" ns="http://fedramp.gov/ns/oscal" value="false" class="rev5-c" />
+      </add>
+      <add>
+        <prop name="assess_yearly" ns="http://fedramp.gov/ns/oscal" value="false" class="rev5-d" />
+      </add>
+    </alter>
+    <alter control-id="au-11">
+      <add>
+        <prop name="assess_yearly" ns="http://fedramp.gov/ns/oscal" value="true" class="rev5-b" />
+      </add>
+      <add>
+        <prop name="assess_yearly" ns="http://fedramp.gov/ns/oscal" value="true" class="rev5-c" />
+      </add>
+      <add>
+        <prop name="assess_yearly" ns="http://fedramp.gov/ns/oscal" value="true" class="rev5-d" />
+      </add>
+    </alter>
+    <alter control-id="au-12.1">
+      <add>
+        <prop name="assess_yearly" ns="http://fedramp.gov/ns/oscal" value="false" class="rev5-b" />
+      </add>
+      <add>
+        <prop name="assess_yearly" ns="http://fedramp.gov/ns/oscal" value="false" class="rev5-c" />
+      </add>
+      <add>
+        <prop name="assess_yearly" ns="http://fedramp.gov/ns/oscal" value="true" class="rev5-d" />
+      </add>
+    </alter>
+    <alter control-id="au-12.3">
+      <add>
+        <prop name="assess_yearly" ns="http://fedramp.gov/ns/oscal" value="false" class="rev5-b" />
+      </add>
+      <add>
+        <prop name="assess_yearly" ns="http://fedramp.gov/ns/oscal" value="false" class="rev5-c" />
+      </add>
+      <add>
+        <prop name="assess_yearly" ns="http://fedramp.gov/ns/oscal" value="true" class="rev5-d" />
       </add>
     </alter>
     <alter control-id="ca-7">
-      <add position="ending">
-        <part name="guidance">
-          <p>Follow the FedRAMP Continuous Collaborative Monitoring, Significant Change Notification, Vulnerability Detection and Response, and Vulnerability Evaluation and Reporting rules.</p>
-        </part>
+      <add>
+        <prop name="assess_yearly" ns="http://fedramp.gov/ns/oscal" value="false" class="rev5-b" />
+      </add>
+      <add>
+        <prop name="assess_yearly" ns="http://fedramp.gov/ns/oscal" value="false" class="rev5-c" />
+      </add>
+      <add>
+        <prop name="assess_yearly" ns="http://fedramp.gov/ns/oscal" value="false" class="rev5-d" />
       </add>
     </alter>
     <alter control-id="ca-8">
-      <add position="ending">
-        <part name="guidance">
-          <p>Penetration testing is part of vulnerability detection and is subject to the Vulnerability Detection and Response rules.</p>
-        </part>
+      <add>
+        <prop name="assess_yearly" ns="http://fedramp.gov/ns/oscal" value="true" class="rev5-b" />
+      </add>
+      <add>
+        <prop name="assess_yearly" ns="http://fedramp.gov/ns/oscal" value="false" class="rev5-c" />
+      </add>
+      <add>
+        <prop name="assess_yearly" ns="http://fedramp.gov/ns/oscal" value="false" class="rev5-d" />
+      </add>
+    </alter>
+    <alter control-id="ca-2">
+      <add>
+        <prop name="assess_yearly" ns="http://fedramp.gov/ns/oscal" value="false" class="rev5-b" />
+      </add>
+      <add>
+        <prop name="assess_yearly" ns="http://fedramp.gov/ns/oscal" value="false" class="rev5-c" />
+      </add>
+      <add>
+        <prop name="assess_yearly" ns="http://fedramp.gov/ns/oscal" value="false" class="rev5-d" />
+      </add>
+    </alter>
+    <alter control-id="ca-2.3">
+      <add>
+        <prop name="assess_yearly" ns="http://fedramp.gov/ns/oscal" value="false" class="rev5-b" />
+      </add>
+      <add>
+        <prop name="assess_yearly" ns="http://fedramp.gov/ns/oscal" value="false" class="rev5-c" />
+      </add>
+      <add>
+        <prop name="assess_yearly" ns="http://fedramp.gov/ns/oscal" value="false" class="rev5-d" />
+      </add>
+    </alter>
+    <alter control-id="ca-1">
+      <add>
+        <prop name="assess_yearly" ns="http://fedramp.gov/ns/oscal" value="false" class="rev5-b" />
+      </add>
+      <add>
+        <prop name="assess_yearly" ns="http://fedramp.gov/ns/oscal" value="false" class="rev5-c" />
+      </add>
+      <add>
+        <prop name="assess_yearly" ns="http://fedramp.gov/ns/oscal" value="false" class="rev5-d" />
+      </add>
+    </alter>
+    <alter control-id="ca-2.1">
+      <add>
+        <prop name="assess_yearly" ns="http://fedramp.gov/ns/oscal" value="false" class="rev5-b" />
+      </add>
+      <add>
+        <prop name="assess_yearly" ns="http://fedramp.gov/ns/oscal" value="false" class="rev5-c" />
+      </add>
+      <add>
+        <prop name="assess_yearly" ns="http://fedramp.gov/ns/oscal" value="false" class="rev5-d" />
+      </add>
+    </alter>
+    <alter control-id="ca-2.2">
+      <add>
+        <prop name="assess_yearly" ns="http://fedramp.gov/ns/oscal" value="false" class="rev5-b" />
+      </add>
+      <add>
+        <prop name="assess_yearly" ns="http://fedramp.gov/ns/oscal" value="false" class="rev5-c" />
+      </add>
+      <add>
+        <prop name="assess_yearly" ns="http://fedramp.gov/ns/oscal" value="false" class="rev5-d" />
+      </add>
+    </alter>
+    <alter control-id="ca-3">
+      <add>
+        <prop name="assess_yearly" ns="http://fedramp.gov/ns/oscal" value="false" class="rev5-b" />
+      </add>
+      <add>
+        <prop name="assess_yearly" ns="http://fedramp.gov/ns/oscal" value="false" class="rev5-c" />
+      </add>
+      <add>
+        <prop name="assess_yearly" ns="http://fedramp.gov/ns/oscal" value="false" class="rev5-d" />
+      </add>
+    </alter>
+    <alter control-id="ca-3.6">
+      <add>
+        <prop name="assess_yearly" ns="http://fedramp.gov/ns/oscal" value="false" class="rev5-b" />
+      </add>
+      <add>
+        <prop name="assess_yearly" ns="http://fedramp.gov/ns/oscal" value="false" class="rev5-c" />
+      </add>
+      <add>
+        <prop name="assess_yearly" ns="http://fedramp.gov/ns/oscal" value="false" class="rev5-d" />
+      </add>
+    </alter>
+    <alter control-id="ca-6">
+      <add>
+        <prop name="assess_yearly" ns="http://fedramp.gov/ns/oscal" value="false" class="rev5-b" />
+      </add>
+      <add>
+        <prop name="assess_yearly" ns="http://fedramp.gov/ns/oscal" value="false" class="rev5-c" />
+      </add>
+      <add>
+        <prop name="assess_yearly" ns="http://fedramp.gov/ns/oscal" value="false" class="rev5-d" />
+      </add>
+    </alter>
+    <alter control-id="ca-7.1">
+      <add>
+        <prop name="assess_yearly" ns="http://fedramp.gov/ns/oscal" value="false" class="rev5-b" />
+      </add>
+      <add>
+        <prop name="assess_yearly" ns="http://fedramp.gov/ns/oscal" value="false" class="rev5-c" />
+      </add>
+      <add>
+        <prop name="assess_yearly" ns="http://fedramp.gov/ns/oscal" value="false" class="rev5-d" />
+      </add>
+    </alter>
+    <alter control-id="ca-7.4">
+      <add>
+        <prop name="assess_yearly" ns="http://fedramp.gov/ns/oscal" value="false" class="rev5-b" />
+      </add>
+      <add>
+        <prop name="assess_yearly" ns="http://fedramp.gov/ns/oscal" value="false" class="rev5-c" />
+      </add>
+      <add>
+        <prop name="assess_yearly" ns="http://fedramp.gov/ns/oscal" value="false" class="rev5-d" />
+      </add>
+    </alter>
+    <alter control-id="ca-8.1">
+      <add>
+        <prop name="assess_yearly" ns="http://fedramp.gov/ns/oscal" value="false" class="rev5-b" />
+      </add>
+      <add>
+        <prop name="assess_yearly" ns="http://fedramp.gov/ns/oscal" value="true" class="rev5-c" />
+      </add>
+      <add>
+        <prop name="assess_yearly" ns="http://fedramp.gov/ns/oscal" value="true" class="rev5-d" />
+      </add>
+    </alter>
+    <alter control-id="ca-8.2">
+      <add>
+        <prop name="assess_yearly" ns="http://fedramp.gov/ns/oscal" value="false" class="rev5-b" />
+      </add>
+      <add>
+        <prop name="assess_yearly" ns="http://fedramp.gov/ns/oscal" value="true" class="rev5-c" />
+      </add>
+      <add>
+        <prop name="assess_yearly" ns="http://fedramp.gov/ns/oscal" value="true" class="rev5-d" />
+      </add>
+    </alter>
+    <alter control-id="ca-9">
+      <add>
+        <prop name="assess_yearly" ns="http://fedramp.gov/ns/oscal" value="false" class="rev5-b" />
+      </add>
+      <add>
+        <prop name="assess_yearly" ns="http://fedramp.gov/ns/oscal" value="false" class="rev5-c" />
+      </add>
+      <add>
+        <prop name="assess_yearly" ns="http://fedramp.gov/ns/oscal" value="false" class="rev5-d" />
       </add>
     </alter>
     <alter control-id="cm-1">
-      <add position="ending">
-        <part name="guidance">
-          <p>Follow the Significant Change Notification rules.</p>
-        </part>
+      <add>
+        <prop name="assess_yearly" ns="http://fedramp.gov/ns/oscal" value="false" class="rev5-b" />
+      </add>
+      <add>
+        <prop name="assess_yearly" ns="http://fedramp.gov/ns/oscal" value="false" class="rev5-c" />
+      </add>
+      <add>
+        <prop name="assess_yearly" ns="http://fedramp.gov/ns/oscal" value="false" class="rev5-d" />
       </add>
     </alter>
     <alter control-id="cm-8">
-      <add position="ending">
-        <part name="guidance">
-          <p>Follow the FedRAMP Continuous Collaborative Monitoring, Significant Change Notification, Vulnerability Detection and Response, and Vulnerability Evaluation and Reporting rules.</p>
-        </part>
+      <add>
+        <prop name="assess_yearly" ns="http://fedramp.gov/ns/oscal" value="true" class="rev5-b" />
+      </add>
+      <add>
+        <prop name="assess_yearly" ns="http://fedramp.gov/ns/oscal" value="true" class="rev5-c" />
+      </add>
+      <add>
+        <prop name="assess_yearly" ns="http://fedramp.gov/ns/oscal" value="true" class="rev5-d" />
+      </add>
+    </alter>
+    <alter control-id="cm-11">
+      <add>
+        <prop name="assess_yearly" ns="http://fedramp.gov/ns/oscal" value="false" class="rev5-b" />
+      </add>
+      <add>
+        <prop name="assess_yearly" ns="http://fedramp.gov/ns/oscal" value="false" class="rev5-c" />
+      </add>
+      <add>
+        <prop name="assess_yearly" ns="http://fedramp.gov/ns/oscal" value="false" class="rev5-d" />
       </add>
     </alter>
     <alter control-id="cm-12">
-      <add position="ending">
-        <part name="guidance">
-          <p>Follow the FedRAMP Minimum Assessment Scope rules.</p>
-        </part>
+      <add>
+        <prop name="assess_yearly" ns="http://fedramp.gov/ns/oscal" value="false" class="rev5-b" />
+      </add>
+      <add>
+        <prop name="assess_yearly" ns="http://fedramp.gov/ns/oscal" value="false" class="rev5-c" />
+      </add>
+      <add>
+        <prop name="assess_yearly" ns="http://fedramp.gov/ns/oscal" value="false" class="rev5-d" />
       </add>
     </alter>
     <alter control-id="cm-12.1">
-      <add position="ending">
-        <part name="guidance">
-          <p>Follow the FedRAMP Minimum Assessment Scope rules.</p>
-        </part>
+      <add>
+        <prop name="assess_yearly" ns="http://fedramp.gov/ns/oscal" value="false" class="rev5-b" />
+      </add>
+      <add>
+        <prop name="assess_yearly" ns="http://fedramp.gov/ns/oscal" value="false" class="rev5-c" />
+      </add>
+      <add>
+        <prop name="assess_yearly" ns="http://fedramp.gov/ns/oscal" value="false" class="rev5-d" />
       </add>
     </alter>
     <alter control-id="cm-14">
-      <add position="ending">
-        <part name="guidance">
-          <p>If digital signatures/certificates are unavailable, alternative cryptographic integrity checks (hashes, self-signed certs, etc.) can be utilized.</p>
-        </part>
+      <add>
+        <prop name="assess_yearly" ns="http://fedramp.gov/ns/oscal" value="false" class="rev5-b" />
+      </add>
+      <add>
+        <prop name="assess_yearly" ns="http://fedramp.gov/ns/oscal" value="false" class="rev5-c" />
+      </add>
+      <add>
+        <prop name="assess_yearly" ns="http://fedramp.gov/ns/oscal" value="false" class="rev5-d" />
+      </add>
+    </alter>
+    <alter control-id="cm-2">
+      <add>
+        <prop name="assess_yearly" ns="http://fedramp.gov/ns/oscal" value="false" class="rev5-b" />
+      </add>
+      <add>
+        <prop name="assess_yearly" ns="http://fedramp.gov/ns/oscal" value="false" class="rev5-c" />
+      </add>
+      <add>
+        <prop name="assess_yearly" ns="http://fedramp.gov/ns/oscal" value="false" class="rev5-d" />
+      </add>
+    </alter>
+    <alter control-id="cm-2.2">
+      <add>
+        <prop name="assess_yearly" ns="http://fedramp.gov/ns/oscal" value="false" class="rev5-b" />
+      </add>
+      <add>
+        <prop name="assess_yearly" ns="http://fedramp.gov/ns/oscal" value="false" class="rev5-c" />
+      </add>
+      <add>
+        <prop name="assess_yearly" ns="http://fedramp.gov/ns/oscal" value="false" class="rev5-d" />
+      </add>
+    </alter>
+    <alter control-id="cm-2.3">
+      <add>
+        <prop name="assess_yearly" ns="http://fedramp.gov/ns/oscal" value="false" class="rev5-b" />
+      </add>
+      <add>
+        <prop name="assess_yearly" ns="http://fedramp.gov/ns/oscal" value="false" class="rev5-c" />
+      </add>
+      <add>
+        <prop name="assess_yearly" ns="http://fedramp.gov/ns/oscal" value="false" class="rev5-d" />
+      </add>
+    </alter>
+    <alter control-id="cm-2.7">
+      <add>
+        <prop name="assess_yearly" ns="http://fedramp.gov/ns/oscal" value="false" class="rev5-b" />
+      </add>
+      <add>
+        <prop name="assess_yearly" ns="http://fedramp.gov/ns/oscal" value="false" class="rev5-c" />
+      </add>
+      <add>
+        <prop name="assess_yearly" ns="http://fedramp.gov/ns/oscal" value="false" class="rev5-d" />
+      </add>
+    </alter>
+    <alter control-id="cm-3">
+      <add>
+        <prop name="assess_yearly" ns="http://fedramp.gov/ns/oscal" value="false" class="rev5-b" />
+      </add>
+      <add>
+        <prop name="assess_yearly" ns="http://fedramp.gov/ns/oscal" value="false" class="rev5-c" />
+      </add>
+      <add>
+        <prop name="assess_yearly" ns="http://fedramp.gov/ns/oscal" value="false" class="rev5-d" />
+      </add>
+    </alter>
+    <alter control-id="cm-3.1">
+      <add>
+        <prop name="assess_yearly" ns="http://fedramp.gov/ns/oscal" value="false" class="rev5-b" />
+      </add>
+      <add>
+        <prop name="assess_yearly" ns="http://fedramp.gov/ns/oscal" value="false" class="rev5-c" />
+      </add>
+      <add>
+        <prop name="assess_yearly" ns="http://fedramp.gov/ns/oscal" value="false" class="rev5-d" />
+      </add>
+    </alter>
+    <alter control-id="cm-3.2">
+      <add>
+        <prop name="assess_yearly" ns="http://fedramp.gov/ns/oscal" value="false" class="rev5-b" />
+      </add>
+      <add>
+        <prop name="assess_yearly" ns="http://fedramp.gov/ns/oscal" value="false" class="rev5-c" />
+      </add>
+      <add>
+        <prop name="assess_yearly" ns="http://fedramp.gov/ns/oscal" value="false" class="rev5-d" />
+      </add>
+    </alter>
+    <alter control-id="cm-3.4">
+      <add>
+        <prop name="assess_yearly" ns="http://fedramp.gov/ns/oscal" value="false" class="rev5-b" />
+      </add>
+      <add>
+        <prop name="assess_yearly" ns="http://fedramp.gov/ns/oscal" value="false" class="rev5-c" />
+      </add>
+      <add>
+        <prop name="assess_yearly" ns="http://fedramp.gov/ns/oscal" value="false" class="rev5-d" />
+      </add>
+    </alter>
+    <alter control-id="cm-3.6">
+      <add>
+        <prop name="assess_yearly" ns="http://fedramp.gov/ns/oscal" value="false" class="rev5-b" />
+      </add>
+      <add>
+        <prop name="assess_yearly" ns="http://fedramp.gov/ns/oscal" value="false" class="rev5-c" />
+      </add>
+      <add>
+        <prop name="assess_yearly" ns="http://fedramp.gov/ns/oscal" value="false" class="rev5-d" />
+      </add>
+    </alter>
+    <alter control-id="cm-4">
+      <add>
+        <prop name="assess_yearly" ns="http://fedramp.gov/ns/oscal" value="false" class="rev5-b" />
+      </add>
+      <add>
+        <prop name="assess_yearly" ns="http://fedramp.gov/ns/oscal" value="false" class="rev5-c" />
+      </add>
+      <add>
+        <prop name="assess_yearly" ns="http://fedramp.gov/ns/oscal" value="false" class="rev5-d" />
+      </add>
+    </alter>
+    <alter control-id="cm-4.1">
+      <add>
+        <prop name="assess_yearly" ns="http://fedramp.gov/ns/oscal" value="false" class="rev5-b" />
+      </add>
+      <add>
+        <prop name="assess_yearly" ns="http://fedramp.gov/ns/oscal" value="false" class="rev5-c" />
+      </add>
+      <add>
+        <prop name="assess_yearly" ns="http://fedramp.gov/ns/oscal" value="false" class="rev5-d" />
+      </add>
+    </alter>
+    <alter control-id="cm-4.2">
+      <add>
+        <prop name="assess_yearly" ns="http://fedramp.gov/ns/oscal" value="false" class="rev5-b" />
+      </add>
+      <add>
+        <prop name="assess_yearly" ns="http://fedramp.gov/ns/oscal" value="false" class="rev5-c" />
+      </add>
+      <add>
+        <prop name="assess_yearly" ns="http://fedramp.gov/ns/oscal" value="false" class="rev5-d" />
+      </add>
+    </alter>
+    <alter control-id="cm-5">
+      <add>
+        <prop name="assess_yearly" ns="http://fedramp.gov/ns/oscal" value="true" class="rev5-b" />
+      </add>
+      <add>
+        <prop name="assess_yearly" ns="http://fedramp.gov/ns/oscal" value="true" class="rev5-c" />
+      </add>
+      <add>
+        <prop name="assess_yearly" ns="http://fedramp.gov/ns/oscal" value="true" class="rev5-d" />
+      </add>
+    </alter>
+    <alter control-id="cm-5.1">
+      <add>
+        <prop name="assess_yearly" ns="http://fedramp.gov/ns/oscal" value="false" class="rev5-b" />
+      </add>
+      <add>
+        <prop name="assess_yearly" ns="http://fedramp.gov/ns/oscal" value="false" class="rev5-c" />
+      </add>
+      <add>
+        <prop name="assess_yearly" ns="http://fedramp.gov/ns/oscal" value="false" class="rev5-d" />
+      </add>
+    </alter>
+    <alter control-id="cm-5.5">
+      <add>
+        <prop name="assess_yearly" ns="http://fedramp.gov/ns/oscal" value="false" class="rev5-b" />
+      </add>
+      <add>
+        <prop name="assess_yearly" ns="http://fedramp.gov/ns/oscal" value="false" class="rev5-c" />
+      </add>
+      <add>
+        <prop name="assess_yearly" ns="http://fedramp.gov/ns/oscal" value="false" class="rev5-d" />
+      </add>
+    </alter>
+    <alter control-id="cm-6">
+      <add>
+        <prop name="assess_yearly" ns="http://fedramp.gov/ns/oscal" value="true" class="rev5-b" />
+      </add>
+      <add>
+        <prop name="assess_yearly" ns="http://fedramp.gov/ns/oscal" value="true" class="rev5-c" />
+      </add>
+      <add>
+        <prop name="assess_yearly" ns="http://fedramp.gov/ns/oscal" value="true" class="rev5-d" />
+      </add>
+    </alter>
+    <alter control-id="cm-6.1">
+      <add>
+        <prop name="assess_yearly" ns="http://fedramp.gov/ns/oscal" value="false" class="rev5-b" />
+      </add>
+      <add>
+        <prop name="assess_yearly" ns="http://fedramp.gov/ns/oscal" value="true" class="rev5-c" />
+      </add>
+      <add>
+        <prop name="assess_yearly" ns="http://fedramp.gov/ns/oscal" value="true" class="rev5-d" />
+      </add>
+    </alter>
+    <alter control-id="cm-6.2">
+      <add>
+        <prop name="assess_yearly" ns="http://fedramp.gov/ns/oscal" value="false" class="rev5-b" />
+      </add>
+      <add>
+        <prop name="assess_yearly" ns="http://fedramp.gov/ns/oscal" value="false" class="rev5-c" />
+      </add>
+      <add>
+        <prop name="assess_yearly" ns="http://fedramp.gov/ns/oscal" value="true" class="rev5-d" />
+      </add>
+    </alter>
+    <alter control-id="cm-7">
+      <add>
+        <prop name="assess_yearly" ns="http://fedramp.gov/ns/oscal" value="true" class="rev5-b" />
+      </add>
+      <add>
+        <prop name="assess_yearly" ns="http://fedramp.gov/ns/oscal" value="true" class="rev5-c" />
+      </add>
+      <add>
+        <prop name="assess_yearly" ns="http://fedramp.gov/ns/oscal" value="true" class="rev5-d" />
+      </add>
+    </alter>
+    <alter control-id="cm-7.1">
+      <add>
+        <prop name="assess_yearly" ns="http://fedramp.gov/ns/oscal" value="false" class="rev5-b" />
+      </add>
+      <add>
+        <prop name="assess_yearly" ns="http://fedramp.gov/ns/oscal" value="true" class="rev5-c" />
+      </add>
+      <add>
+        <prop name="assess_yearly" ns="http://fedramp.gov/ns/oscal" value="true" class="rev5-d" />
+      </add>
+    </alter>
+    <alter control-id="cm-7.2">
+      <add>
+        <prop name="assess_yearly" ns="http://fedramp.gov/ns/oscal" value="false" class="rev5-b" />
+      </add>
+      <add>
+        <prop name="assess_yearly" ns="http://fedramp.gov/ns/oscal" value="true" class="rev5-c" />
+      </add>
+      <add>
+        <prop name="assess_yearly" ns="http://fedramp.gov/ns/oscal" value="true" class="rev5-d" />
+      </add>
+    </alter>
+    <alter control-id="cm-7.5">
+      <add>
+        <prop name="assess_yearly" ns="http://fedramp.gov/ns/oscal" value="false" class="rev5-b" />
+      </add>
+      <add>
+        <prop name="assess_yearly" ns="http://fedramp.gov/ns/oscal" value="true" class="rev5-c" />
+      </add>
+      <add>
+        <prop name="assess_yearly" ns="http://fedramp.gov/ns/oscal" value="true" class="rev5-d" />
+      </add>
+    </alter>
+    <alter control-id="cm-8.1">
+      <add>
+        <prop name="assess_yearly" ns="http://fedramp.gov/ns/oscal" value="false" class="rev5-b" />
+      </add>
+      <add>
+        <prop name="assess_yearly" ns="http://fedramp.gov/ns/oscal" value="false" class="rev5-c" />
+      </add>
+      <add>
+        <prop name="assess_yearly" ns="http://fedramp.gov/ns/oscal" value="false" class="rev5-d" />
+      </add>
+    </alter>
+    <alter control-id="cm-8.2">
+      <add>
+        <prop name="assess_yearly" ns="http://fedramp.gov/ns/oscal" value="false" class="rev5-b" />
+      </add>
+      <add>
+        <prop name="assess_yearly" ns="http://fedramp.gov/ns/oscal" value="false" class="rev5-c" />
+      </add>
+      <add>
+        <prop name="assess_yearly" ns="http://fedramp.gov/ns/oscal" value="false" class="rev5-d" />
+      </add>
+    </alter>
+    <alter control-id="cm-8.3">
+      <add>
+        <prop name="assess_yearly" ns="http://fedramp.gov/ns/oscal" value="false" class="rev5-b" />
+      </add>
+      <add>
+        <prop name="assess_yearly" ns="http://fedramp.gov/ns/oscal" value="false" class="rev5-c" />
+      </add>
+      <add>
+        <prop name="assess_yearly" ns="http://fedramp.gov/ns/oscal" value="false" class="rev5-d" />
+      </add>
+    </alter>
+    <alter control-id="cm-8.4">
+      <add>
+        <prop name="assess_yearly" ns="http://fedramp.gov/ns/oscal" value="false" class="rev5-b" />
+      </add>
+      <add>
+        <prop name="assess_yearly" ns="http://fedramp.gov/ns/oscal" value="false" class="rev5-c" />
+      </add>
+      <add>
+        <prop name="assess_yearly" ns="http://fedramp.gov/ns/oscal" value="false" class="rev5-d" />
+      </add>
+    </alter>
+    <alter control-id="cm-9">
+      <add>
+        <prop name="assess_yearly" ns="http://fedramp.gov/ns/oscal" value="false" class="rev5-b" />
+      </add>
+      <add>
+        <prop name="assess_yearly" ns="http://fedramp.gov/ns/oscal" value="false" class="rev5-c" />
+      </add>
+      <add>
+        <prop name="assess_yearly" ns="http://fedramp.gov/ns/oscal" value="false" class="rev5-d" />
+      </add>
+    </alter>
+    <alter control-id="cm-10">
+      <add>
+        <prop name="assess_yearly" ns="http://fedramp.gov/ns/oscal" value="false" class="rev5-b" />
+      </add>
+      <add>
+        <prop name="assess_yearly" ns="http://fedramp.gov/ns/oscal" value="false" class="rev5-c" />
+      </add>
+      <add>
+        <prop name="assess_yearly" ns="http://fedramp.gov/ns/oscal" value="false" class="rev5-d" />
       </add>
     </alter>
     <alter control-id="cp-7.1">
-      <add position="ending">
-        <part name="guidance">
-          <p>The service provider may determine what is considered a sufficient degree of separation between the primary and alternate processing sites, based on the types of threats that are of concern. For one particular type of threat (i.e., hostile cyber attack), the degree of separation between sites will be less relevant.</p>
-        </part>
+      <add>
+        <prop name="assess_yearly" ns="http://fedramp.gov/ns/oscal" value="false" class="rev5-b" />
+      </add>
+      <add>
+        <prop name="assess_yearly" ns="http://fedramp.gov/ns/oscal" value="false" class="rev5-c" />
+      </add>
+      <add>
+        <prop name="assess_yearly" ns="http://fedramp.gov/ns/oscal" value="false" class="rev5-d" />
+      </add>
+    </alter>
+    <alter control-id="cp-2.3">
+      <add>
+        <prop name="assess_yearly" ns="http://fedramp.gov/ns/oscal" value="false" class="rev5-b" />
+      </add>
+      <add>
+        <prop name="assess_yearly" ns="http://fedramp.gov/ns/oscal" value="false" class="rev5-c" />
+      </add>
+      <add>
+        <prop name="assess_yearly" ns="http://fedramp.gov/ns/oscal" value="false" class="rev5-d" />
+      </add>
+    </alter>
+    <alter control-id="cp-10.4">
+      <add>
+        <prop name="assess_yearly" ns="http://fedramp.gov/ns/oscal" value="false" class="rev5-b" />
+      </add>
+      <add>
+        <prop name="assess_yearly" ns="http://fedramp.gov/ns/oscal" value="false" class="rev5-c" />
+      </add>
+      <add>
+        <prop name="assess_yearly" ns="http://fedramp.gov/ns/oscal" value="false" class="rev5-d" />
+      </add>
+    </alter>
+    <alter control-id="cp-1">
+      <add>
+        <prop name="assess_yearly" ns="http://fedramp.gov/ns/oscal" value="false" class="rev5-b" />
+      </add>
+      <add>
+        <prop name="assess_yearly" ns="http://fedramp.gov/ns/oscal" value="false" class="rev5-c" />
+      </add>
+      <add>
+        <prop name="assess_yearly" ns="http://fedramp.gov/ns/oscal" value="false" class="rev5-d" />
+      </add>
+    </alter>
+    <alter control-id="cp-2">
+      <add>
+        <prop name="assess_yearly" ns="http://fedramp.gov/ns/oscal" value="false" class="rev5-b" />
+      </add>
+      <add>
+        <prop name="assess_yearly" ns="http://fedramp.gov/ns/oscal" value="false" class="rev5-c" />
+      </add>
+      <add>
+        <prop name="assess_yearly" ns="http://fedramp.gov/ns/oscal" value="false" class="rev5-d" />
+      </add>
+    </alter>
+    <alter control-id="cp-2.1">
+      <add>
+        <prop name="assess_yearly" ns="http://fedramp.gov/ns/oscal" value="false" class="rev5-b" />
+      </add>
+      <add>
+        <prop name="assess_yearly" ns="http://fedramp.gov/ns/oscal" value="false" class="rev5-c" />
+      </add>
+      <add>
+        <prop name="assess_yearly" ns="http://fedramp.gov/ns/oscal" value="false" class="rev5-d" />
+      </add>
+    </alter>
+    <alter control-id="cp-2.2">
+      <add>
+        <prop name="assess_yearly" ns="http://fedramp.gov/ns/oscal" value="false" class="rev5-b" />
+      </add>
+      <add>
+        <prop name="assess_yearly" ns="http://fedramp.gov/ns/oscal" value="false" class="rev5-c" />
+      </add>
+      <add>
+        <prop name="assess_yearly" ns="http://fedramp.gov/ns/oscal" value="false" class="rev5-d" />
+      </add>
+    </alter>
+    <alter control-id="cp-2.5">
+      <add>
+        <prop name="assess_yearly" ns="http://fedramp.gov/ns/oscal" value="false" class="rev5-b" />
+      </add>
+      <add>
+        <prop name="assess_yearly" ns="http://fedramp.gov/ns/oscal" value="false" class="rev5-c" />
+      </add>
+      <add>
+        <prop name="assess_yearly" ns="http://fedramp.gov/ns/oscal" value="false" class="rev5-d" />
+      </add>
+    </alter>
+    <alter control-id="cp-2.8">
+      <add>
+        <prop name="assess_yearly" ns="http://fedramp.gov/ns/oscal" value="false" class="rev5-b" />
+      </add>
+      <add>
+        <prop name="assess_yearly" ns="http://fedramp.gov/ns/oscal" value="false" class="rev5-c" />
+      </add>
+      <add>
+        <prop name="assess_yearly" ns="http://fedramp.gov/ns/oscal" value="false" class="rev5-d" />
+      </add>
+    </alter>
+    <alter control-id="cp-3">
+      <add>
+        <prop name="assess_yearly" ns="http://fedramp.gov/ns/oscal" value="false" class="rev5-b" />
+      </add>
+      <add>
+        <prop name="assess_yearly" ns="http://fedramp.gov/ns/oscal" value="false" class="rev5-c" />
+      </add>
+      <add>
+        <prop name="assess_yearly" ns="http://fedramp.gov/ns/oscal" value="false" class="rev5-d" />
+      </add>
+    </alter>
+    <alter control-id="cp-3.1">
+      <add>
+        <prop name="assess_yearly" ns="http://fedramp.gov/ns/oscal" value="false" class="rev5-b" />
+      </add>
+      <add>
+        <prop name="assess_yearly" ns="http://fedramp.gov/ns/oscal" value="false" class="rev5-c" />
+      </add>
+      <add>
+        <prop name="assess_yearly" ns="http://fedramp.gov/ns/oscal" value="false" class="rev5-d" />
+      </add>
+    </alter>
+    <alter control-id="cp-4">
+      <add>
+        <prop name="assess_yearly" ns="http://fedramp.gov/ns/oscal" value="true" class="rev5-b" />
+      </add>
+      <add>
+        <prop name="assess_yearly" ns="http://fedramp.gov/ns/oscal" value="true" class="rev5-c" />
+      </add>
+      <add>
+        <prop name="assess_yearly" ns="http://fedramp.gov/ns/oscal" value="true" class="rev5-d" />
+      </add>
+    </alter>
+    <alter control-id="cp-4.1">
+      <add>
+        <prop name="assess_yearly" ns="http://fedramp.gov/ns/oscal" value="false" class="rev5-b" />
+      </add>
+      <add>
+        <prop name="assess_yearly" ns="http://fedramp.gov/ns/oscal" value="false" class="rev5-c" />
+      </add>
+      <add>
+        <prop name="assess_yearly" ns="http://fedramp.gov/ns/oscal" value="false" class="rev5-d" />
+      </add>
+    </alter>
+    <alter control-id="cp-4.2">
+      <add>
+        <prop name="assess_yearly" ns="http://fedramp.gov/ns/oscal" value="false" class="rev5-b" />
+      </add>
+      <add>
+        <prop name="assess_yearly" ns="http://fedramp.gov/ns/oscal" value="false" class="rev5-c" />
+      </add>
+      <add>
+        <prop name="assess_yearly" ns="http://fedramp.gov/ns/oscal" value="false" class="rev5-d" />
+      </add>
+    </alter>
+    <alter control-id="cp-6">
+      <add>
+        <prop name="assess_yearly" ns="http://fedramp.gov/ns/oscal" value="false" class="rev5-b" />
+      </add>
+      <add>
+        <prop name="assess_yearly" ns="http://fedramp.gov/ns/oscal" value="false" class="rev5-c" />
+      </add>
+      <add>
+        <prop name="assess_yearly" ns="http://fedramp.gov/ns/oscal" value="false" class="rev5-d" />
+      </add>
+    </alter>
+    <alter control-id="cp-6.1">
+      <add>
+        <prop name="assess_yearly" ns="http://fedramp.gov/ns/oscal" value="false" class="rev5-b" />
+      </add>
+      <add>
+        <prop name="assess_yearly" ns="http://fedramp.gov/ns/oscal" value="false" class="rev5-c" />
+      </add>
+      <add>
+        <prop name="assess_yearly" ns="http://fedramp.gov/ns/oscal" value="false" class="rev5-d" />
+      </add>
+    </alter>
+    <alter control-id="cp-6.2">
+      <add>
+        <prop name="assess_yearly" ns="http://fedramp.gov/ns/oscal" value="false" class="rev5-b" />
+      </add>
+      <add>
+        <prop name="assess_yearly" ns="http://fedramp.gov/ns/oscal" value="false" class="rev5-c" />
+      </add>
+      <add>
+        <prop name="assess_yearly" ns="http://fedramp.gov/ns/oscal" value="false" class="rev5-d" />
+      </add>
+    </alter>
+    <alter control-id="cp-6.3">
+      <add>
+        <prop name="assess_yearly" ns="http://fedramp.gov/ns/oscal" value="false" class="rev5-b" />
+      </add>
+      <add>
+        <prop name="assess_yearly" ns="http://fedramp.gov/ns/oscal" value="false" class="rev5-c" />
+      </add>
+      <add>
+        <prop name="assess_yearly" ns="http://fedramp.gov/ns/oscal" value="false" class="rev5-d" />
+      </add>
+    </alter>
+    <alter control-id="cp-7">
+      <add>
+        <prop name="assess_yearly" ns="http://fedramp.gov/ns/oscal" value="false" class="rev5-b" />
+      </add>
+      <add>
+        <prop name="assess_yearly" ns="http://fedramp.gov/ns/oscal" value="false" class="rev5-c" />
+      </add>
+      <add>
+        <prop name="assess_yearly" ns="http://fedramp.gov/ns/oscal" value="false" class="rev5-d" />
+      </add>
+    </alter>
+    <alter control-id="cp-7.2">
+      <add>
+        <prop name="assess_yearly" ns="http://fedramp.gov/ns/oscal" value="false" class="rev5-b" />
+      </add>
+      <add>
+        <prop name="assess_yearly" ns="http://fedramp.gov/ns/oscal" value="false" class="rev5-c" />
+      </add>
+      <add>
+        <prop name="assess_yearly" ns="http://fedramp.gov/ns/oscal" value="false" class="rev5-d" />
+      </add>
+    </alter>
+    <alter control-id="cp-7.3">
+      <add>
+        <prop name="assess_yearly" ns="http://fedramp.gov/ns/oscal" value="false" class="rev5-b" />
+      </add>
+      <add>
+        <prop name="assess_yearly" ns="http://fedramp.gov/ns/oscal" value="false" class="rev5-c" />
+      </add>
+      <add>
+        <prop name="assess_yearly" ns="http://fedramp.gov/ns/oscal" value="false" class="rev5-d" />
+      </add>
+    </alter>
+    <alter control-id="cp-7.4">
+      <add>
+        <prop name="assess_yearly" ns="http://fedramp.gov/ns/oscal" value="false" class="rev5-b" />
+      </add>
+      <add>
+        <prop name="assess_yearly" ns="http://fedramp.gov/ns/oscal" value="false" class="rev5-c" />
+      </add>
+      <add>
+        <prop name="assess_yearly" ns="http://fedramp.gov/ns/oscal" value="false" class="rev5-d" />
+      </add>
+    </alter>
+    <alter control-id="cp-8">
+      <add>
+        <prop name="assess_yearly" ns="http://fedramp.gov/ns/oscal" value="false" class="rev5-b" />
+      </add>
+      <add>
+        <prop name="assess_yearly" ns="http://fedramp.gov/ns/oscal" value="false" class="rev5-c" />
+      </add>
+      <add>
+        <prop name="assess_yearly" ns="http://fedramp.gov/ns/oscal" value="false" class="rev5-d" />
+      </add>
+    </alter>
+    <alter control-id="cp-8.1">
+      <add>
+        <prop name="assess_yearly" ns="http://fedramp.gov/ns/oscal" value="false" class="rev5-b" />
+      </add>
+      <add>
+        <prop name="assess_yearly" ns="http://fedramp.gov/ns/oscal" value="false" class="rev5-c" />
+      </add>
+      <add>
+        <prop name="assess_yearly" ns="http://fedramp.gov/ns/oscal" value="false" class="rev5-d" />
+      </add>
+    </alter>
+    <alter control-id="cp-8.2">
+      <add>
+        <prop name="assess_yearly" ns="http://fedramp.gov/ns/oscal" value="false" class="rev5-b" />
+      </add>
+      <add>
+        <prop name="assess_yearly" ns="http://fedramp.gov/ns/oscal" value="false" class="rev5-c" />
+      </add>
+      <add>
+        <prop name="assess_yearly" ns="http://fedramp.gov/ns/oscal" value="false" class="rev5-d" />
+      </add>
+    </alter>
+    <alter control-id="cp-8.3">
+      <add>
+        <prop name="assess_yearly" ns="http://fedramp.gov/ns/oscal" value="false" class="rev5-b" />
+      </add>
+      <add>
+        <prop name="assess_yearly" ns="http://fedramp.gov/ns/oscal" value="false" class="rev5-c" />
+      </add>
+      <add>
+        <prop name="assess_yearly" ns="http://fedramp.gov/ns/oscal" value="false" class="rev5-d" />
+      </add>
+    </alter>
+    <alter control-id="cp-8.4">
+      <add>
+        <prop name="assess_yearly" ns="http://fedramp.gov/ns/oscal" value="false" class="rev5-b" />
+      </add>
+      <add>
+        <prop name="assess_yearly" ns="http://fedramp.gov/ns/oscal" value="false" class="rev5-c" />
+      </add>
+      <add>
+        <prop name="assess_yearly" ns="http://fedramp.gov/ns/oscal" value="false" class="rev5-d" />
+      </add>
+    </alter>
+    <alter control-id="cp-9">
+      <add>
+        <prop name="assess_yearly" ns="http://fedramp.gov/ns/oscal" value="false" class="rev5-b" />
+      </add>
+      <add>
+        <prop name="assess_yearly" ns="http://fedramp.gov/ns/oscal" value="false" class="rev5-c" />
+      </add>
+      <add>
+        <prop name="assess_yearly" ns="http://fedramp.gov/ns/oscal" value="false" class="rev5-d" />
+      </add>
+    </alter>
+    <alter control-id="cp-9.1">
+      <add>
+        <prop name="assess_yearly" ns="http://fedramp.gov/ns/oscal" value="false" class="rev5-b" />
+      </add>
+      <add>
+        <prop name="assess_yearly" ns="http://fedramp.gov/ns/oscal" value="false" class="rev5-c" />
+      </add>
+      <add>
+        <prop name="assess_yearly" ns="http://fedramp.gov/ns/oscal" value="false" class="rev5-d" />
+      </add>
+    </alter>
+    <alter control-id="cp-9.2">
+      <add>
+        <prop name="assess_yearly" ns="http://fedramp.gov/ns/oscal" value="false" class="rev5-b" />
+      </add>
+      <add>
+        <prop name="assess_yearly" ns="http://fedramp.gov/ns/oscal" value="false" class="rev5-c" />
+      </add>
+      <add>
+        <prop name="assess_yearly" ns="http://fedramp.gov/ns/oscal" value="false" class="rev5-d" />
+      </add>
+    </alter>
+    <alter control-id="cp-9.3">
+      <add>
+        <prop name="assess_yearly" ns="http://fedramp.gov/ns/oscal" value="false" class="rev5-b" />
+      </add>
+      <add>
+        <prop name="assess_yearly" ns="http://fedramp.gov/ns/oscal" value="false" class="rev5-c" />
+      </add>
+      <add>
+        <prop name="assess_yearly" ns="http://fedramp.gov/ns/oscal" value="false" class="rev5-d" />
+      </add>
+    </alter>
+    <alter control-id="cp-9.5">
+      <add>
+        <prop name="assess_yearly" ns="http://fedramp.gov/ns/oscal" value="false" class="rev5-b" />
+      </add>
+      <add>
+        <prop name="assess_yearly" ns="http://fedramp.gov/ns/oscal" value="false" class="rev5-c" />
+      </add>
+      <add>
+        <prop name="assess_yearly" ns="http://fedramp.gov/ns/oscal" value="false" class="rev5-d" />
+      </add>
+    </alter>
+    <alter control-id="cp-9.8">
+      <add>
+        <prop name="assess_yearly" ns="http://fedramp.gov/ns/oscal" value="false" class="rev5-b" />
+      </add>
+      <add>
+        <prop name="assess_yearly" ns="http://fedramp.gov/ns/oscal" value="false" class="rev5-c" />
+      </add>
+      <add>
+        <prop name="assess_yearly" ns="http://fedramp.gov/ns/oscal" value="false" class="rev5-d" />
+      </add>
+    </alter>
+    <alter control-id="cp-10">
+      <add>
+        <prop name="assess_yearly" ns="http://fedramp.gov/ns/oscal" value="false" class="rev5-b" />
+      </add>
+      <add>
+        <prop name="assess_yearly" ns="http://fedramp.gov/ns/oscal" value="false" class="rev5-c" />
+      </add>
+      <add>
+        <prop name="assess_yearly" ns="http://fedramp.gov/ns/oscal" value="false" class="rev5-d" />
+      </add>
+    </alter>
+    <alter control-id="cp-10.2">
+      <add>
+        <prop name="assess_yearly" ns="http://fedramp.gov/ns/oscal" value="false" class="rev5-b" />
+      </add>
+      <add>
+        <prop name="assess_yearly" ns="http://fedramp.gov/ns/oscal" value="false" class="rev5-c" />
+      </add>
+      <add>
+        <prop name="assess_yearly" ns="http://fedramp.gov/ns/oscal" value="false" class="rev5-d" />
       </add>
     </alter>
     <alter control-id="ia-2">
-      <add position="ending">
-        <part name="guidance">
-          <p>Multi-factor authentication must be phishing-resistant. In accordance with current CISA Guidance. Current CISA guidance can be found here: https://www.cisa.gov/sites/default/files/publications/fact-sheet-implementing-phishing-resistant-mfa-508c.pdf</p>
-        </part>
+      <add>
+        <prop name="assess_yearly" ns="http://fedramp.gov/ns/oscal" value="true" class="rev5-b" />
+      </add>
+      <add>
+        <prop name="assess_yearly" ns="http://fedramp.gov/ns/oscal" value="true" class="rev5-c" />
+      </add>
+      <add>
+        <prop name="assess_yearly" ns="http://fedramp.gov/ns/oscal" value="true" class="rev5-d" />
       </add>
     </alter>
     <alter control-id="ia-2.1">
-      <add position="ending">
-        <part name="guidance">
-          <p>Multi-factor authentication must be phishing-resistant. In accordance with current CISA Guidance. Current CISA guidance can be found here: https://www.cisa.gov/sites/default/files/publications/fact-sheet-implementing-phishing-resistant-mfa-508c.pdf</p>
-        </part>
+      <add>
+        <prop name="assess_yearly" ns="http://fedramp.gov/ns/oscal" value="true" class="rev5-b" />
+      </add>
+      <add>
+        <prop name="assess_yearly" ns="http://fedramp.gov/ns/oscal" value="true" class="rev5-c" />
+      </add>
+      <add>
+        <prop name="assess_yearly" ns="http://fedramp.gov/ns/oscal" value="true" class="rev5-d" />
       </add>
     </alter>
     <alter control-id="ia-2.2">
-      <add position="ending">
-        <part name="guidance">
-          <p>Multi-factor authentication must be phishing-resistant. In accordance with current CISA Guidance. Current CISA guidance can be found here: https://www.cisa.gov/sites/default/files/publications/fact-sheet-implementing-phishing-resistant-mfa-508c.pdf</p>
-        </part>
+      <add>
+        <prop name="assess_yearly" ns="http://fedramp.gov/ns/oscal" value="true" class="rev5-b" />
+      </add>
+      <add>
+        <prop name="assess_yearly" ns="http://fedramp.gov/ns/oscal" value="true" class="rev5-c" />
+      </add>
+      <add>
+        <prop name="assess_yearly" ns="http://fedramp.gov/ns/oscal" value="true" class="rev5-d" />
+      </add>
+    </alter>
+    <alter control-id="ia-2.8">
+      <add>
+        <prop name="assess_yearly" ns="http://fedramp.gov/ns/oscal" value="true" class="rev5-b" />
+      </add>
+      <add>
+        <prop name="assess_yearly" ns="http://fedramp.gov/ns/oscal" value="true" class="rev5-c" />
+      </add>
+      <add>
+        <prop name="assess_yearly" ns="http://fedramp.gov/ns/oscal" value="true" class="rev5-d" />
+      </add>
+    </alter>
+    <alter control-id="ia-5">
+      <add>
+        <prop name="assess_yearly" ns="http://fedramp.gov/ns/oscal" value="true" class="rev5-b" />
+      </add>
+      <add>
+        <prop name="assess_yearly" ns="http://fedramp.gov/ns/oscal" value="true" class="rev5-c" />
+      </add>
+      <add>
+        <prop name="assess_yearly" ns="http://fedramp.gov/ns/oscal" value="true" class="rev5-d" />
+      </add>
+    </alter>
+    <alter control-id="ia-2.6">
+      <add>
+        <prop name="assess_yearly" ns="http://fedramp.gov/ns/oscal" value="false" class="rev5-b" />
+      </add>
+      <add>
+        <prop name="assess_yearly" ns="http://fedramp.gov/ns/oscal" value="true" class="rev5-c" />
+      </add>
+      <add>
+        <prop name="assess_yearly" ns="http://fedramp.gov/ns/oscal" value="true" class="rev5-d" />
+      </add>
+    </alter>
+    <alter control-id="ia-4.4">
+      <add>
+        <prop name="assess_yearly" ns="http://fedramp.gov/ns/oscal" value="false" class="rev5-b" />
+      </add>
+      <add>
+        <prop name="assess_yearly" ns="http://fedramp.gov/ns/oscal" value="false" class="rev5-c" />
+      </add>
+      <add>
+        <prop name="assess_yearly" ns="http://fedramp.gov/ns/oscal" value="false" class="rev5-d" />
+      </add>
+    </alter>
+    <alter control-id="ia-1">
+      <add>
+        <prop name="assess_yearly" ns="http://fedramp.gov/ns/oscal" value="false" class="rev5-b" />
+      </add>
+      <add>
+        <prop name="assess_yearly" ns="http://fedramp.gov/ns/oscal" value="false" class="rev5-c" />
+      </add>
+      <add>
+        <prop name="assess_yearly" ns="http://fedramp.gov/ns/oscal" value="false" class="rev5-d" />
+      </add>
+    </alter>
+    <alter control-id="ia-2.5">
+      <add>
+        <prop name="assess_yearly" ns="http://fedramp.gov/ns/oscal" value="false" class="rev5-b" />
+      </add>
+      <add>
+        <prop name="assess_yearly" ns="http://fedramp.gov/ns/oscal" value="true" class="rev5-c" />
+      </add>
+      <add>
+        <prop name="assess_yearly" ns="http://fedramp.gov/ns/oscal" value="true" class="rev5-d" />
+      </add>
+    </alter>
+    <alter control-id="ia-2.12">
+      <add>
+        <prop name="assess_yearly" ns="http://fedramp.gov/ns/oscal" value="true" class="rev5-b" />
+      </add>
+      <add>
+        <prop name="assess_yearly" ns="http://fedramp.gov/ns/oscal" value="true" class="rev5-c" />
+      </add>
+      <add>
+        <prop name="assess_yearly" ns="http://fedramp.gov/ns/oscal" value="true" class="rev5-d" />
+      </add>
+    </alter>
+    <alter control-id="ia-3">
+      <add>
+        <prop name="assess_yearly" ns="http://fedramp.gov/ns/oscal" value="false" class="rev5-b" />
+      </add>
+      <add>
+        <prop name="assess_yearly" ns="http://fedramp.gov/ns/oscal" value="false" class="rev5-c" />
+      </add>
+      <add>
+        <prop name="assess_yearly" ns="http://fedramp.gov/ns/oscal" value="false" class="rev5-d" />
+      </add>
+    </alter>
+    <alter control-id="ia-4">
+      <add>
+        <prop name="assess_yearly" ns="http://fedramp.gov/ns/oscal" value="true" class="rev5-b" />
+      </add>
+      <add>
+        <prop name="assess_yearly" ns="http://fedramp.gov/ns/oscal" value="true" class="rev5-c" />
+      </add>
+      <add>
+        <prop name="assess_yearly" ns="http://fedramp.gov/ns/oscal" value="true" class="rev5-d" />
+      </add>
+    </alter>
+    <alter control-id="ia-5.1">
+      <add>
+        <prop name="assess_yearly" ns="http://fedramp.gov/ns/oscal" value="false" class="rev5-b" />
+      </add>
+      <add>
+        <prop name="assess_yearly" ns="http://fedramp.gov/ns/oscal" value="false" class="rev5-c" />
+      </add>
+      <add>
+        <prop name="assess_yearly" ns="http://fedramp.gov/ns/oscal" value="false" class="rev5-d" />
+      </add>
+    </alter>
+    <alter control-id="ia-5.2">
+      <add>
+        <prop name="assess_yearly" ns="http://fedramp.gov/ns/oscal" value="false" class="rev5-b" />
+      </add>
+      <add>
+        <prop name="assess_yearly" ns="http://fedramp.gov/ns/oscal" value="false" class="rev5-c" />
+      </add>
+      <add>
+        <prop name="assess_yearly" ns="http://fedramp.gov/ns/oscal" value="false" class="rev5-d" />
+      </add>
+    </alter>
+    <alter control-id="ia-5.6">
+      <add>
+        <prop name="assess_yearly" ns="http://fedramp.gov/ns/oscal" value="false" class="rev5-b" />
+      </add>
+      <add>
+        <prop name="assess_yearly" ns="http://fedramp.gov/ns/oscal" value="false" class="rev5-c" />
+      </add>
+      <add>
+        <prop name="assess_yearly" ns="http://fedramp.gov/ns/oscal" value="false" class="rev5-d" />
+      </add>
+    </alter>
+    <alter control-id="ia-5.7">
+      <add>
+        <prop name="assess_yearly" ns="http://fedramp.gov/ns/oscal" value="false" class="rev5-b" />
+      </add>
+      <add>
+        <prop name="assess_yearly" ns="http://fedramp.gov/ns/oscal" value="false" class="rev5-c" />
+      </add>
+      <add>
+        <prop name="assess_yearly" ns="http://fedramp.gov/ns/oscal" value="false" class="rev5-d" />
+      </add>
+    </alter>
+    <alter control-id="ia-5.8">
+      <add>
+        <prop name="assess_yearly" ns="http://fedramp.gov/ns/oscal" value="false" class="rev5-b" />
+      </add>
+      <add>
+        <prop name="assess_yearly" ns="http://fedramp.gov/ns/oscal" value="false" class="rev5-c" />
+      </add>
+      <add>
+        <prop name="assess_yearly" ns="http://fedramp.gov/ns/oscal" value="false" class="rev5-d" />
+      </add>
+    </alter>
+    <alter control-id="ia-5.13">
+      <add>
+        <prop name="assess_yearly" ns="http://fedramp.gov/ns/oscal" value="false" class="rev5-b" />
+      </add>
+      <add>
+        <prop name="assess_yearly" ns="http://fedramp.gov/ns/oscal" value="false" class="rev5-c" />
+      </add>
+      <add>
+        <prop name="assess_yearly" ns="http://fedramp.gov/ns/oscal" value="false" class="rev5-d" />
+      </add>
+    </alter>
+    <alter control-id="ia-6">
+      <add>
+        <prop name="assess_yearly" ns="http://fedramp.gov/ns/oscal" value="false" class="rev5-b" />
+      </add>
+      <add>
+        <prop name="assess_yearly" ns="http://fedramp.gov/ns/oscal" value="false" class="rev5-c" />
+      </add>
+      <add>
+        <prop name="assess_yearly" ns="http://fedramp.gov/ns/oscal" value="false" class="rev5-d" />
+      </add>
+    </alter>
+    <alter control-id="ia-7">
+      <add>
+        <prop name="assess_yearly" ns="http://fedramp.gov/ns/oscal" value="false" class="rev5-b" />
+      </add>
+      <add>
+        <prop name="assess_yearly" ns="http://fedramp.gov/ns/oscal" value="false" class="rev5-c" />
+      </add>
+      <add>
+        <prop name="assess_yearly" ns="http://fedramp.gov/ns/oscal" value="false" class="rev5-d" />
+      </add>
+    </alter>
+    <alter control-id="ia-8">
+      <add>
+        <prop name="assess_yearly" ns="http://fedramp.gov/ns/oscal" value="false" class="rev5-b" />
+      </add>
+      <add>
+        <prop name="assess_yearly" ns="http://fedramp.gov/ns/oscal" value="false" class="rev5-c" />
+      </add>
+      <add>
+        <prop name="assess_yearly" ns="http://fedramp.gov/ns/oscal" value="false" class="rev5-d" />
+      </add>
+    </alter>
+    <alter control-id="ia-8.1">
+      <add>
+        <prop name="assess_yearly" ns="http://fedramp.gov/ns/oscal" value="false" class="rev5-b" />
+      </add>
+      <add>
+        <prop name="assess_yearly" ns="http://fedramp.gov/ns/oscal" value="false" class="rev5-c" />
+      </add>
+      <add>
+        <prop name="assess_yearly" ns="http://fedramp.gov/ns/oscal" value="false" class="rev5-d" />
+      </add>
+    </alter>
+    <alter control-id="ia-8.2">
+      <add>
+        <prop name="assess_yearly" ns="http://fedramp.gov/ns/oscal" value="false" class="rev5-b" />
+      </add>
+      <add>
+        <prop name="assess_yearly" ns="http://fedramp.gov/ns/oscal" value="false" class="rev5-c" />
+      </add>
+      <add>
+        <prop name="assess_yearly" ns="http://fedramp.gov/ns/oscal" value="false" class="rev5-d" />
+      </add>
+    </alter>
+    <alter control-id="ia-8.4">
+      <add>
+        <prop name="assess_yearly" ns="http://fedramp.gov/ns/oscal" value="false" class="rev5-b" />
+      </add>
+      <add>
+        <prop name="assess_yearly" ns="http://fedramp.gov/ns/oscal" value="false" class="rev5-c" />
+      </add>
+      <add>
+        <prop name="assess_yearly" ns="http://fedramp.gov/ns/oscal" value="false" class="rev5-d" />
+      </add>
+    </alter>
+    <alter control-id="ia-11">
+      <add>
+        <prop name="assess_yearly" ns="http://fedramp.gov/ns/oscal" value="false" class="rev5-b" />
+      </add>
+      <add>
+        <prop name="assess_yearly" ns="http://fedramp.gov/ns/oscal" value="false" class="rev5-c" />
+      </add>
+      <add>
+        <prop name="assess_yearly" ns="http://fedramp.gov/ns/oscal" value="false" class="rev5-d" />
+      </add>
+    </alter>
+    <alter control-id="ia-12">
+      <add>
+        <prop name="assess_yearly" ns="http://fedramp.gov/ns/oscal" value="false" class="rev5-b" />
+      </add>
+      <add>
+        <prop name="assess_yearly" ns="http://fedramp.gov/ns/oscal" value="false" class="rev5-c" />
+      </add>
+      <add>
+        <prop name="assess_yearly" ns="http://fedramp.gov/ns/oscal" value="false" class="rev5-d" />
+      </add>
+    </alter>
+    <alter control-id="ia-12.2">
+      <add>
+        <prop name="assess_yearly" ns="http://fedramp.gov/ns/oscal" value="false" class="rev5-b" />
+      </add>
+      <add>
+        <prop name="assess_yearly" ns="http://fedramp.gov/ns/oscal" value="false" class="rev5-c" />
+      </add>
+      <add>
+        <prop name="assess_yearly" ns="http://fedramp.gov/ns/oscal" value="false" class="rev5-d" />
+      </add>
+    </alter>
+    <alter control-id="ia-12.3">
+      <add>
+        <prop name="assess_yearly" ns="http://fedramp.gov/ns/oscal" value="false" class="rev5-b" />
+      </add>
+      <add>
+        <prop name="assess_yearly" ns="http://fedramp.gov/ns/oscal" value="false" class="rev5-c" />
+      </add>
+      <add>
+        <prop name="assess_yearly" ns="http://fedramp.gov/ns/oscal" value="false" class="rev5-d" />
+      </add>
+    </alter>
+    <alter control-id="ia-12.4">
+      <add>
+        <prop name="assess_yearly" ns="http://fedramp.gov/ns/oscal" value="false" class="rev5-b" />
+      </add>
+      <add>
+        <prop name="assess_yearly" ns="http://fedramp.gov/ns/oscal" value="false" class="rev5-c" />
+      </add>
+      <add>
+        <prop name="assess_yearly" ns="http://fedramp.gov/ns/oscal" value="false" class="rev5-d" />
+      </add>
+    </alter>
+    <alter control-id="ia-12.5">
+      <add>
+        <prop name="assess_yearly" ns="http://fedramp.gov/ns/oscal" value="false" class="rev5-b" />
+      </add>
+      <add>
+        <prop name="assess_yearly" ns="http://fedramp.gov/ns/oscal" value="false" class="rev5-c" />
+      </add>
+      <add>
+        <prop name="assess_yearly" ns="http://fedramp.gov/ns/oscal" value="false" class="rev5-d" />
       </add>
     </alter>
     <alter control-id="ir-1">
-      <add position="ending">
-        <part name="guidance">
-          <p>Follow the FedRAMP Incident Evaluation and Communication rules.</p>
-        </part>
+      <add>
+        <prop name="assess_yearly" ns="http://fedramp.gov/ns/oscal" value="false" class="rev5-b" />
+      </add>
+      <add>
+        <prop name="assess_yearly" ns="http://fedramp.gov/ns/oscal" value="false" class="rev5-c" />
+      </add>
+      <add>
+        <prop name="assess_yearly" ns="http://fedramp.gov/ns/oscal" value="false" class="rev5-d" />
       </add>
     </alter>
     <alter control-id="ir-2">
-      <add position="ending">
-        <part name="guidance">
-          <p>Follow the FedRAMP Incident Evaluation and Communication rules.</p>
-        </part>
+      <add>
+        <prop name="assess_yearly" ns="http://fedramp.gov/ns/oscal" value="false" class="rev5-b" />
+      </add>
+      <add>
+        <prop name="assess_yearly" ns="http://fedramp.gov/ns/oscal" value="false" class="rev5-c" />
+      </add>
+      <add>
+        <prop name="assess_yearly" ns="http://fedramp.gov/ns/oscal" value="false" class="rev5-d" />
       </add>
     </alter>
     <alter control-id="ir-2.1">
-      <add position="ending">
-        <part name="guidance">
-          <p>Follow the FedRAMP Incident Evaluation and Communication rules.</p>
-        </part>
+      <add>
+        <prop name="assess_yearly" ns="http://fedramp.gov/ns/oscal" value="false" class="rev5-b" />
+      </add>
+      <add>
+        <prop name="assess_yearly" ns="http://fedramp.gov/ns/oscal" value="false" class="rev5-c" />
+      </add>
+      <add>
+        <prop name="assess_yearly" ns="http://fedramp.gov/ns/oscal" value="false" class="rev5-d" />
       </add>
     </alter>
     <alter control-id="ir-2.2">
-      <add position="ending">
-        <part name="guidance">
-          <p>Follow the FedRAMP Incident Evaluation and Communication rules.</p>
-        </part>
+      <add>
+        <prop name="assess_yearly" ns="http://fedramp.gov/ns/oscal" value="false" class="rev5-b" />
+      </add>
+      <add>
+        <prop name="assess_yearly" ns="http://fedramp.gov/ns/oscal" value="false" class="rev5-c" />
+      </add>
+      <add>
+        <prop name="assess_yearly" ns="http://fedramp.gov/ns/oscal" value="false" class="rev5-d" />
       </add>
     </alter>
     <alter control-id="ir-3">
-      <add position="ending">
-        <part name="guidance">
-          <p>Follow the FedRAMP Incident Evaluation and Communication rules.</p>
-        </part>
+      <add>
+        <prop name="assess_yearly" ns="http://fedramp.gov/ns/oscal" value="false" class="rev5-b" />
+      </add>
+      <add>
+        <prop name="assess_yearly" ns="http://fedramp.gov/ns/oscal" value="true" class="rev5-c" />
+      </add>
+      <add>
+        <prop name="assess_yearly" ns="http://fedramp.gov/ns/oscal" value="true" class="rev5-d" />
       </add>
     </alter>
     <alter control-id="ir-3.2">
-      <add position="ending">
-        <part name="guidance">
-          <p>Follow the FedRAMP Incident Evaluation and Communication rules.</p>
-        </part>
+      <add>
+        <prop name="assess_yearly" ns="http://fedramp.gov/ns/oscal" value="false" class="rev5-b" />
+      </add>
+      <add>
+        <prop name="assess_yearly" ns="http://fedramp.gov/ns/oscal" value="false" class="rev5-c" />
+      </add>
+      <add>
+        <prop name="assess_yearly" ns="http://fedramp.gov/ns/oscal" value="false" class="rev5-d" />
       </add>
     </alter>
     <alter control-id="ir-4">
-      <add position="ending">
-        <part name="guidance">
-          <p>Follow the FedRAMP Incident Evaluation and Communication rules.</p>
-        </part>
+      <add>
+        <prop name="assess_yearly" ns="http://fedramp.gov/ns/oscal" value="true" class="rev5-b" />
+      </add>
+      <add>
+        <prop name="assess_yearly" ns="http://fedramp.gov/ns/oscal" value="true" class="rev5-c" />
+      </add>
+      <add>
+        <prop name="assess_yearly" ns="http://fedramp.gov/ns/oscal" value="true" class="rev5-d" />
       </add>
     </alter>
     <alter control-id="ir-4.1">
-      <add position="ending">
-        <part name="guidance">
-          <p>Follow the FedRAMP Incident Evaluation and Communication rules.</p>
-        </part>
+      <add>
+        <prop name="assess_yearly" ns="http://fedramp.gov/ns/oscal" value="false" class="rev5-b" />
+      </add>
+      <add>
+        <prop name="assess_yearly" ns="http://fedramp.gov/ns/oscal" value="true" class="rev5-c" />
+      </add>
+      <add>
+        <prop name="assess_yearly" ns="http://fedramp.gov/ns/oscal" value="true" class="rev5-d" />
       </add>
     </alter>
     <alter control-id="ir-4.2">
-      <add position="ending">
-        <part name="guidance">
-          <p>Follow the FedRAMP Incident Evaluation and Communication rules.</p>
-        </part>
+      <add>
+        <prop name="assess_yearly" ns="http://fedramp.gov/ns/oscal" value="false" class="rev5-b" />
+      </add>
+      <add>
+        <prop name="assess_yearly" ns="http://fedramp.gov/ns/oscal" value="false" class="rev5-c" />
+      </add>
+      <add>
+        <prop name="assess_yearly" ns="http://fedramp.gov/ns/oscal" value="true" class="rev5-d" />
       </add>
     </alter>
     <alter control-id="ir-4.4">
-      <add position="ending">
-        <part name="guidance">
-          <p>Follow the FedRAMP Incident Evaluation and Communication rules.</p>
-        </part>
+      <add>
+        <prop name="assess_yearly" ns="http://fedramp.gov/ns/oscal" value="false" class="rev5-b" />
+      </add>
+      <add>
+        <prop name="assess_yearly" ns="http://fedramp.gov/ns/oscal" value="false" class="rev5-c" />
+      </add>
+      <add>
+        <prop name="assess_yearly" ns="http://fedramp.gov/ns/oscal" value="true" class="rev5-d" />
       </add>
     </alter>
     <alter control-id="ir-4.6">
-      <add position="ending">
-        <part name="guidance">
-          <p>Follow the FedRAMP Incident Evaluation and Communication rules.</p>
-        </part>
+      <add>
+        <prop name="assess_yearly" ns="http://fedramp.gov/ns/oscal" value="false" class="rev5-b" />
+      </add>
+      <add>
+        <prop name="assess_yearly" ns="http://fedramp.gov/ns/oscal" value="false" class="rev5-c" />
+      </add>
+      <add>
+        <prop name="assess_yearly" ns="http://fedramp.gov/ns/oscal" value="true" class="rev5-d" />
       </add>
     </alter>
     <alter control-id="ir-4.11">
-      <add position="ending">
-        <part name="guidance">
-          <p>Follow the FedRAMP Incident Evaluation and Communication rules.</p>
-        </part>
+      <add>
+        <prop name="assess_yearly" ns="http://fedramp.gov/ns/oscal" value="false" class="rev5-b" />
+      </add>
+      <add>
+        <prop name="assess_yearly" ns="http://fedramp.gov/ns/oscal" value="false" class="rev5-c" />
+      </add>
+      <add>
+        <prop name="assess_yearly" ns="http://fedramp.gov/ns/oscal" value="false" class="rev5-d" />
       </add>
     </alter>
     <alter control-id="ir-5">
-      <add position="ending">
-        <part name="guidance">
-          <p>Follow the FedRAMP Incident Evaluation and Communication rules.</p>
-        </part>
+      <add>
+        <prop name="assess_yearly" ns="http://fedramp.gov/ns/oscal" value="false" class="rev5-b" />
+      </add>
+      <add>
+        <prop name="assess_yearly" ns="http://fedramp.gov/ns/oscal" value="false" class="rev5-c" />
+      </add>
+      <add>
+        <prop name="assess_yearly" ns="http://fedramp.gov/ns/oscal" value="false" class="rev5-d" />
       </add>
     </alter>
     <alter control-id="ir-5.1">
-      <add position="ending">
-        <part name="guidance">
-          <p>Follow the FedRAMP Incident Evaluation and Communication rules.</p>
-        </part>
+      <add>
+        <prop name="assess_yearly" ns="http://fedramp.gov/ns/oscal" value="false" class="rev5-b" />
+      </add>
+      <add>
+        <prop name="assess_yearly" ns="http://fedramp.gov/ns/oscal" value="false" class="rev5-c" />
+      </add>
+      <add>
+        <prop name="assess_yearly" ns="http://fedramp.gov/ns/oscal" value="false" class="rev5-d" />
       </add>
     </alter>
     <alter control-id="ir-6">
-      <add position="ending">
-        <part name="guidance">
-          <p>Follow the FedRAMP Incident Evaluation and Communication rules.</p>
-        </part>
+      <add>
+        <prop name="assess_yearly" ns="http://fedramp.gov/ns/oscal" value="false" class="rev5-b" />
+      </add>
+      <add>
+        <prop name="assess_yearly" ns="http://fedramp.gov/ns/oscal" value="false" class="rev5-c" />
+      </add>
+      <add>
+        <prop name="assess_yearly" ns="http://fedramp.gov/ns/oscal" value="false" class="rev5-d" />
       </add>
     </alter>
     <alter control-id="ir-6.1">
-      <add position="ending">
-        <part name="guidance">
-          <p>Follow the FedRAMP Incident Evaluation and Communication rules.</p>
-        </part>
+      <add>
+        <prop name="assess_yearly" ns="http://fedramp.gov/ns/oscal" value="false" class="rev5-b" />
+      </add>
+      <add>
+        <prop name="assess_yearly" ns="http://fedramp.gov/ns/oscal" value="false" class="rev5-c" />
+      </add>
+      <add>
+        <prop name="assess_yearly" ns="http://fedramp.gov/ns/oscal" value="false" class="rev5-d" />
       </add>
     </alter>
     <alter control-id="ir-6.3">
-      <add position="ending">
-        <part name="guidance">
-          <p>Follow the FedRAMP Incident Evaluation and Communication rules.</p>
-        </part>
+      <add>
+        <prop name="assess_yearly" ns="http://fedramp.gov/ns/oscal" value="false" class="rev5-b" />
+      </add>
+      <add>
+        <prop name="assess_yearly" ns="http://fedramp.gov/ns/oscal" value="false" class="rev5-c" />
+      </add>
+      <add>
+        <prop name="assess_yearly" ns="http://fedramp.gov/ns/oscal" value="false" class="rev5-d" />
       </add>
     </alter>
     <alter control-id="ir-7">
-      <add position="ending">
-        <part name="guidance">
-          <p>Follow the FedRAMP Incident Evaluation and Communication rules.</p>
-        </part>
+      <add>
+        <prop name="assess_yearly" ns="http://fedramp.gov/ns/oscal" value="false" class="rev5-b" />
+      </add>
+      <add>
+        <prop name="assess_yearly" ns="http://fedramp.gov/ns/oscal" value="false" class="rev5-c" />
+      </add>
+      <add>
+        <prop name="assess_yearly" ns="http://fedramp.gov/ns/oscal" value="false" class="rev5-d" />
       </add>
     </alter>
     <alter control-id="ir-7.1">
-      <add position="ending">
-        <part name="guidance">
-          <p>Follow the FedRAMP Incident Evaluation and Communication rules.</p>
-        </part>
+      <add>
+        <prop name="assess_yearly" ns="http://fedramp.gov/ns/oscal" value="false" class="rev5-b" />
+      </add>
+      <add>
+        <prop name="assess_yearly" ns="http://fedramp.gov/ns/oscal" value="false" class="rev5-c" />
+      </add>
+      <add>
+        <prop name="assess_yearly" ns="http://fedramp.gov/ns/oscal" value="false" class="rev5-d" />
       </add>
     </alter>
     <alter control-id="ir-8">
-      <add position="ending">
-        <part name="guidance">
-          <p>Follow the FedRAMP Incident Evaluation and Communication rules.</p>
-        </part>
+      <add>
+        <prop name="assess_yearly" ns="http://fedramp.gov/ns/oscal" value="false" class="rev5-b" />
+      </add>
+      <add>
+        <prop name="assess_yearly" ns="http://fedramp.gov/ns/oscal" value="false" class="rev5-c" />
+      </add>
+      <add>
+        <prop name="assess_yearly" ns="http://fedramp.gov/ns/oscal" value="false" class="rev5-d" />
       </add>
     </alter>
     <alter control-id="ir-9">
-      <add position="ending">
-        <part name="guidance">
-          <p>Follow the FedRAMP Incident Evaluation and Communication rules.</p>
-        </part>
+      <add>
+        <prop name="assess_yearly" ns="http://fedramp.gov/ns/oscal" value="false" class="rev5-b" />
+      </add>
+      <add>
+        <prop name="assess_yearly" ns="http://fedramp.gov/ns/oscal" value="false" class="rev5-c" />
+      </add>
+      <add>
+        <prop name="assess_yearly" ns="http://fedramp.gov/ns/oscal" value="false" class="rev5-d" />
       </add>
     </alter>
     <alter control-id="ir-9.2">
-      <add position="ending">
-        <part name="guidance">
-          <p>Follow the FedRAMP Incident Evaluation and Communication rules.</p>
-        </part>
+      <add>
+        <prop name="assess_yearly" ns="http://fedramp.gov/ns/oscal" value="false" class="rev5-b" />
+      </add>
+      <add>
+        <prop name="assess_yearly" ns="http://fedramp.gov/ns/oscal" value="false" class="rev5-c" />
+      </add>
+      <add>
+        <prop name="assess_yearly" ns="http://fedramp.gov/ns/oscal" value="false" class="rev5-d" />
       </add>
     </alter>
     <alter control-id="ir-9.3">
-      <add position="ending">
-        <part name="guidance">
-          <p>Follow the FedRAMP Incident Evaluation and Communication rules.</p>
-        </part>
+      <add>
+        <prop name="assess_yearly" ns="http://fedramp.gov/ns/oscal" value="false" class="rev5-b" />
+      </add>
+      <add>
+        <prop name="assess_yearly" ns="http://fedramp.gov/ns/oscal" value="false" class="rev5-c" />
+      </add>
+      <add>
+        <prop name="assess_yearly" ns="http://fedramp.gov/ns/oscal" value="false" class="rev5-d" />
       </add>
     </alter>
     <alter control-id="ir-9.4">
-      <add position="ending">
-        <part name="guidance">
-          <p>Follow the FedRAMP Incident Evaluation and Communication rules.</p>
-        </part>
+      <add>
+        <prop name="assess_yearly" ns="http://fedramp.gov/ns/oscal" value="false" class="rev5-b" />
+      </add>
+      <add>
+        <prop name="assess_yearly" ns="http://fedramp.gov/ns/oscal" value="false" class="rev5-c" />
+      </add>
+      <add>
+        <prop name="assess_yearly" ns="http://fedramp.gov/ns/oscal" value="false" class="rev5-d" />
       </add>
     </alter>
     <alter control-id="ma-5">
-      <add position="ending">
-        <part name="guidance">
-          <p>CSPs should clearly document nationality requirements (or lack of) for maintenance personnel where applicable.</p>
-        </part>
+      <add>
+        <prop name="assess_yearly" ns="http://fedramp.gov/ns/oscal" value="false" class="rev5-b" />
+      </add>
+      <add>
+        <prop name="assess_yearly" ns="http://fedramp.gov/ns/oscal" value="false" class="rev5-c" />
+      </add>
+      <add>
+        <prop name="assess_yearly" ns="http://fedramp.gov/ns/oscal" value="false" class="rev5-d" />
       </add>
     </alter>
     <alter control-id="ma-5.1">
-      <add position="ending">
-        <part name="guidance">
-          <p>Only MA-5 (1) (a) (1) is required by FedRAMP Class C Baseline.</p>
-        </part>
+      <add>
+        <prop name="assess_yearly" ns="http://fedramp.gov/ns/oscal" value="false" class="rev5-b" />
+      </add>
+      <add>
+        <prop name="assess_yearly" ns="http://fedramp.gov/ns/oscal" value="false" class="rev5-c" />
+      </add>
+      <add>
+        <prop name="assess_yearly" ns="http://fedramp.gov/ns/oscal" value="false" class="rev5-d" />
+      </add>
+    </alter>
+    <alter control-id="ma-1">
+      <add>
+        <prop name="assess_yearly" ns="http://fedramp.gov/ns/oscal" value="false" class="rev5-b" />
+      </add>
+      <add>
+        <prop name="assess_yearly" ns="http://fedramp.gov/ns/oscal" value="false" class="rev5-c" />
+      </add>
+      <add>
+        <prop name="assess_yearly" ns="http://fedramp.gov/ns/oscal" value="false" class="rev5-d" />
+      </add>
+    </alter>
+    <alter control-id="ma-2">
+      <add>
+        <prop name="assess_yearly" ns="http://fedramp.gov/ns/oscal" value="false" class="rev5-b" />
+      </add>
+      <add>
+        <prop name="assess_yearly" ns="http://fedramp.gov/ns/oscal" value="false" class="rev5-c" />
+      </add>
+      <add>
+        <prop name="assess_yearly" ns="http://fedramp.gov/ns/oscal" value="false" class="rev5-d" />
+      </add>
+    </alter>
+    <alter control-id="ma-2.2">
+      <add>
+        <prop name="assess_yearly" ns="http://fedramp.gov/ns/oscal" value="false" class="rev5-b" />
+      </add>
+      <add>
+        <prop name="assess_yearly" ns="http://fedramp.gov/ns/oscal" value="false" class="rev5-c" />
+      </add>
+      <add>
+        <prop name="assess_yearly" ns="http://fedramp.gov/ns/oscal" value="false" class="rev5-d" />
+      </add>
+    </alter>
+    <alter control-id="ma-3">
+      <add>
+        <prop name="assess_yearly" ns="http://fedramp.gov/ns/oscal" value="false" class="rev5-b" />
+      </add>
+      <add>
+        <prop name="assess_yearly" ns="http://fedramp.gov/ns/oscal" value="false" class="rev5-c" />
+      </add>
+      <add>
+        <prop name="assess_yearly" ns="http://fedramp.gov/ns/oscal" value="false" class="rev5-d" />
+      </add>
+    </alter>
+    <alter control-id="ma-3.1">
+      <add>
+        <prop name="assess_yearly" ns="http://fedramp.gov/ns/oscal" value="false" class="rev5-b" />
+      </add>
+      <add>
+        <prop name="assess_yearly" ns="http://fedramp.gov/ns/oscal" value="false" class="rev5-c" />
+      </add>
+      <add>
+        <prop name="assess_yearly" ns="http://fedramp.gov/ns/oscal" value="false" class="rev5-d" />
+      </add>
+    </alter>
+    <alter control-id="ma-3.2">
+      <add>
+        <prop name="assess_yearly" ns="http://fedramp.gov/ns/oscal" value="false" class="rev5-b" />
+      </add>
+      <add>
+        <prop name="assess_yearly" ns="http://fedramp.gov/ns/oscal" value="true" class="rev5-c" />
+      </add>
+      <add>
+        <prop name="assess_yearly" ns="http://fedramp.gov/ns/oscal" value="true" class="rev5-d" />
+      </add>
+    </alter>
+    <alter control-id="ma-3.3">
+      <add>
+        <prop name="assess_yearly" ns="http://fedramp.gov/ns/oscal" value="false" class="rev5-b" />
+      </add>
+      <add>
+        <prop name="assess_yearly" ns="http://fedramp.gov/ns/oscal" value="false" class="rev5-c" />
+      </add>
+      <add>
+        <prop name="assess_yearly" ns="http://fedramp.gov/ns/oscal" value="false" class="rev5-d" />
+      </add>
+    </alter>
+    <alter control-id="ma-4">
+      <add>
+        <prop name="assess_yearly" ns="http://fedramp.gov/ns/oscal" value="false" class="rev5-b" />
+      </add>
+      <add>
+        <prop name="assess_yearly" ns="http://fedramp.gov/ns/oscal" value="false" class="rev5-c" />
+      </add>
+      <add>
+        <prop name="assess_yearly" ns="http://fedramp.gov/ns/oscal" value="false" class="rev5-d" />
+      </add>
+    </alter>
+    <alter control-id="ma-4.3">
+      <add>
+        <prop name="assess_yearly" ns="http://fedramp.gov/ns/oscal" value="false" class="rev5-b" />
+      </add>
+      <add>
+        <prop name="assess_yearly" ns="http://fedramp.gov/ns/oscal" value="false" class="rev5-c" />
+      </add>
+      <add>
+        <prop name="assess_yearly" ns="http://fedramp.gov/ns/oscal" value="false" class="rev5-d" />
+      </add>
+    </alter>
+    <alter control-id="ma-6">
+      <add>
+        <prop name="assess_yearly" ns="http://fedramp.gov/ns/oscal" value="false" class="rev5-b" />
+      </add>
+      <add>
+        <prop name="assess_yearly" ns="http://fedramp.gov/ns/oscal" value="false" class="rev5-c" />
+      </add>
+      <add>
+        <prop name="assess_yearly" ns="http://fedramp.gov/ns/oscal" value="false" class="rev5-d" />
       </add>
     </alter>
     <alter control-id="ps-7">
-      <add position="ending">
-        <part name="guidance">
-          <p>CSPs MUST clearly document any nationality requirements for any account type within its platform. If none exists, this must also be explicitly stated.</p>
-        </part>
+      <add>
+        <prop name="assess_yearly" ns="http://fedramp.gov/ns/oscal" value="false" class="rev5-b" />
+      </add>
+      <add>
+        <prop name="assess_yearly" ns="http://fedramp.gov/ns/oscal" value="false" class="rev5-c" />
+      </add>
+      <add>
+        <prop name="assess_yearly" ns="http://fedramp.gov/ns/oscal" value="false" class="rev5-d" />
+      </add>
+    </alter>
+    <alter control-id="ps-1">
+      <add>
+        <prop name="assess_yearly" ns="http://fedramp.gov/ns/oscal" value="false" class="rev5-b" />
+      </add>
+      <add>
+        <prop name="assess_yearly" ns="http://fedramp.gov/ns/oscal" value="false" class="rev5-c" />
+      </add>
+      <add>
+        <prop name="assess_yearly" ns="http://fedramp.gov/ns/oscal" value="false" class="rev5-d" />
+      </add>
+    </alter>
+    <alter control-id="ps-2">
+      <add>
+        <prop name="assess_yearly" ns="http://fedramp.gov/ns/oscal" value="false" class="rev5-b" />
+      </add>
+      <add>
+        <prop name="assess_yearly" ns="http://fedramp.gov/ns/oscal" value="false" class="rev5-c" />
+      </add>
+      <add>
+        <prop name="assess_yearly" ns="http://fedramp.gov/ns/oscal" value="false" class="rev5-d" />
+      </add>
+    </alter>
+    <alter control-id="ps-3">
+      <add>
+        <prop name="assess_yearly" ns="http://fedramp.gov/ns/oscal" value="false" class="rev5-b" />
+      </add>
+      <add>
+        <prop name="assess_yearly" ns="http://fedramp.gov/ns/oscal" value="false" class="rev5-c" />
+      </add>
+      <add>
+        <prop name="assess_yearly" ns="http://fedramp.gov/ns/oscal" value="false" class="rev5-d" />
+      </add>
+    </alter>
+    <alter control-id="ps-3.3">
+      <add>
+        <prop name="assess_yearly" ns="http://fedramp.gov/ns/oscal" value="false" class="rev5-b" />
+      </add>
+      <add>
+        <prop name="assess_yearly" ns="http://fedramp.gov/ns/oscal" value="false" class="rev5-c" />
+      </add>
+      <add>
+        <prop name="assess_yearly" ns="http://fedramp.gov/ns/oscal" value="false" class="rev5-d" />
+      </add>
+    </alter>
+    <alter control-id="ps-4">
+      <add>
+        <prop name="assess_yearly" ns="http://fedramp.gov/ns/oscal" value="false" class="rev5-b" />
+      </add>
+      <add>
+        <prop name="assess_yearly" ns="http://fedramp.gov/ns/oscal" value="false" class="rev5-c" />
+      </add>
+      <add>
+        <prop name="assess_yearly" ns="http://fedramp.gov/ns/oscal" value="false" class="rev5-d" />
+      </add>
+    </alter>
+    <alter control-id="ps-4.2">
+      <add>
+        <prop name="assess_yearly" ns="http://fedramp.gov/ns/oscal" value="false" class="rev5-b" />
+      </add>
+      <add>
+        <prop name="assess_yearly" ns="http://fedramp.gov/ns/oscal" value="false" class="rev5-c" />
+      </add>
+      <add>
+        <prop name="assess_yearly" ns="http://fedramp.gov/ns/oscal" value="false" class="rev5-d" />
+      </add>
+    </alter>
+    <alter control-id="ps-5">
+      <add>
+        <prop name="assess_yearly" ns="http://fedramp.gov/ns/oscal" value="false" class="rev5-b" />
+      </add>
+      <add>
+        <prop name="assess_yearly" ns="http://fedramp.gov/ns/oscal" value="false" class="rev5-c" />
+      </add>
+      <add>
+        <prop name="assess_yearly" ns="http://fedramp.gov/ns/oscal" value="false" class="rev5-d" />
+      </add>
+    </alter>
+    <alter control-id="ps-6">
+      <add>
+        <prop name="assess_yearly" ns="http://fedramp.gov/ns/oscal" value="false" class="rev5-b" />
+      </add>
+      <add>
+        <prop name="assess_yearly" ns="http://fedramp.gov/ns/oscal" value="false" class="rev5-c" />
+      </add>
+      <add>
+        <prop name="assess_yearly" ns="http://fedramp.gov/ns/oscal" value="false" class="rev5-d" />
+      </add>
+    </alter>
+    <alter control-id="ps-8">
+      <add>
+        <prop name="assess_yearly" ns="http://fedramp.gov/ns/oscal" value="false" class="rev5-b" />
+      </add>
+      <add>
+        <prop name="assess_yearly" ns="http://fedramp.gov/ns/oscal" value="false" class="rev5-c" />
+      </add>
+      <add>
+        <prop name="assess_yearly" ns="http://fedramp.gov/ns/oscal" value="false" class="rev5-d" />
+      </add>
+    </alter>
+    <alter control-id="ps-9">
+      <add>
+        <prop name="assess_yearly" ns="http://fedramp.gov/ns/oscal" value="false" class="rev5-b" />
+      </add>
+      <add>
+        <prop name="assess_yearly" ns="http://fedramp.gov/ns/oscal" value="false" class="rev5-c" />
+      </add>
+      <add>
+        <prop name="assess_yearly" ns="http://fedramp.gov/ns/oscal" value="false" class="rev5-d" />
       </add>
     </alter>
     <alter control-id="ra-5">
-      <add position="ending">
-        <part name="guidance">
-          <p>Follow the FedRAMP Vulnerability Detection and Response and Vulnerability Evaluation and Reporting rules.</p>
-        </part>
+      <add>
+        <prop name="assess_yearly" ns="http://fedramp.gov/ns/oscal" value="true" class="rev5-b" />
+      </add>
+      <add>
+        <prop name="assess_yearly" ns="http://fedramp.gov/ns/oscal" value="true" class="rev5-c" />
+      </add>
+      <add>
+        <prop name="assess_yearly" ns="http://fedramp.gov/ns/oscal" value="true" class="rev5-d" />
       </add>
     </alter>
     <alter control-id="ra-5.2">
-      <add position="ending">
-        <part name="guidance">
-          <p>Follow the FedRAMP Vulnerability Detection and Response and Vulnerability Evaluation and Reporting rules.</p>
-        </part>
+      <add>
+        <prop name="assess_yearly" ns="http://fedramp.gov/ns/oscal" value="true" class="rev5-b" />
+      </add>
+      <add>
+        <prop name="assess_yearly" ns="http://fedramp.gov/ns/oscal" value="true" class="rev5-c" />
+      </add>
+      <add>
+        <prop name="assess_yearly" ns="http://fedramp.gov/ns/oscal" value="true" class="rev5-d" />
       </add>
     </alter>
     <alter control-id="ra-5.3">
-      <add position="ending">
-        <part name="guidance">
-          <p>Follow the FedRAMP Vulnerability Detection and Response and Vulnerability Evaluation and Reporting rules.</p>
-        </part>
+      <add>
+        <prop name="assess_yearly" ns="http://fedramp.gov/ns/oscal" value="false" class="rev5-b" />
+      </add>
+      <add>
+        <prop name="assess_yearly" ns="http://fedramp.gov/ns/oscal" value="true" class="rev5-c" />
+      </add>
+      <add>
+        <prop name="assess_yearly" ns="http://fedramp.gov/ns/oscal" value="true" class="rev5-d" />
       </add>
     </alter>
     <alter control-id="ra-5.4">
-      <add position="ending">
-        <part name="guidance">
-          <p>Follow the FedRAMP Vulnerability Detection and Response and Vulnerability Evaluation and Reporting rules.</p>
-        </part>
+      <add>
+        <prop name="assess_yearly" ns="http://fedramp.gov/ns/oscal" value="false" class="rev5-b" />
+      </add>
+      <add>
+        <prop name="assess_yearly" ns="http://fedramp.gov/ns/oscal" value="false" class="rev5-c" />
+      </add>
+      <add>
+        <prop name="assess_yearly" ns="http://fedramp.gov/ns/oscal" value="false" class="rev5-d" />
       </add>
     </alter>
     <alter control-id="ra-5.5">
-      <add position="ending">
-        <part name="guidance">
-          <p>Follow the FedRAMP Vulnerability Detection and Response and Vulnerability Evaluation and Reporting rules.</p>
-        </part>
+      <add>
+        <prop name="assess_yearly" ns="http://fedramp.gov/ns/oscal" value="false" class="rev5-b" />
+      </add>
+      <add>
+        <prop name="assess_yearly" ns="http://fedramp.gov/ns/oscal" value="false" class="rev5-c" />
+      </add>
+      <add>
+        <prop name="assess_yearly" ns="http://fedramp.gov/ns/oscal" value="false" class="rev5-d" />
       </add>
     </alter>
     <alter control-id="ra-5.8">
-      <add position="ending">
-        <part name="guidance">
-          <p>Follow the FedRAMP Vulnerability Detection and Response and Vulnerability Evaluation and Reporting rules.</p>
-        </part>
+      <add>
+        <prop name="assess_yearly" ns="http://fedramp.gov/ns/oscal" value="false" class="rev5-b" />
+      </add>
+      <add>
+        <prop name="assess_yearly" ns="http://fedramp.gov/ns/oscal" value="false" class="rev5-c" />
+      </add>
+      <add>
+        <prop name="assess_yearly" ns="http://fedramp.gov/ns/oscal" value="false" class="rev5-d" />
       </add>
     </alter>
     <alter control-id="ra-5.11">
-      <add position="ending">
-        <part name="guidance">
-          <p>Follow the FedRAMP Vulnerability Detection and Response and Vulnerability Evaluation and Reporting rules.</p>
-        </part>
+      <add>
+        <prop name="assess_yearly" ns="http://fedramp.gov/ns/oscal" value="false" class="rev5-b" />
+      </add>
+      <add>
+        <prop name="assess_yearly" ns="http://fedramp.gov/ns/oscal" value="false" class="rev5-c" />
+      </add>
+      <add>
+        <prop name="assess_yearly" ns="http://fedramp.gov/ns/oscal" value="false" class="rev5-d" />
       </add>
     </alter>
     <alter control-id="ra-7">
-      <add position="ending">
-        <part name="guidance">
-          <p>Follow the FedRAMP Vulnerability Detection and Response and Vulnerability Evaluation and Reporting rules.</p>
-        </part>
+      <add>
+        <prop name="assess_yearly" ns="http://fedramp.gov/ns/oscal" value="false" class="rev5-b" />
+      </add>
+      <add>
+        <prop name="assess_yearly" ns="http://fedramp.gov/ns/oscal" value="false" class="rev5-c" />
+      </add>
+      <add>
+        <prop name="assess_yearly" ns="http://fedramp.gov/ns/oscal" value="false" class="rev5-d" />
+      </add>
+    </alter>
+    <alter control-id="ra-1">
+      <add>
+        <prop name="assess_yearly" ns="http://fedramp.gov/ns/oscal" value="false" class="rev5-b" />
+      </add>
+      <add>
+        <prop name="assess_yearly" ns="http://fedramp.gov/ns/oscal" value="false" class="rev5-c" />
+      </add>
+      <add>
+        <prop name="assess_yearly" ns="http://fedramp.gov/ns/oscal" value="false" class="rev5-d" />
+      </add>
+    </alter>
+    <alter control-id="ra-2">
+      <add>
+        <prop name="assess_yearly" ns="http://fedramp.gov/ns/oscal" value="false" class="rev5-b" />
+      </add>
+      <add>
+        <prop name="assess_yearly" ns="http://fedramp.gov/ns/oscal" value="false" class="rev5-c" />
+      </add>
+      <add>
+        <prop name="assess_yearly" ns="http://fedramp.gov/ns/oscal" value="false" class="rev5-d" />
+      </add>
+    </alter>
+    <alter control-id="ra-3">
+      <add>
+        <prop name="assess_yearly" ns="http://fedramp.gov/ns/oscal" value="false" class="rev5-b" />
+      </add>
+      <add>
+        <prop name="assess_yearly" ns="http://fedramp.gov/ns/oscal" value="false" class="rev5-c" />
+      </add>
+      <add>
+        <prop name="assess_yearly" ns="http://fedramp.gov/ns/oscal" value="false" class="rev5-d" />
+      </add>
+    </alter>
+    <alter control-id="ra-3.1">
+      <add>
+        <prop name="assess_yearly" ns="http://fedramp.gov/ns/oscal" value="false" class="rev5-b" />
+      </add>
+      <add>
+        <prop name="assess_yearly" ns="http://fedramp.gov/ns/oscal" value="false" class="rev5-c" />
+      </add>
+      <add>
+        <prop name="assess_yearly" ns="http://fedramp.gov/ns/oscal" value="false" class="rev5-d" />
+      </add>
+    </alter>
+    <alter control-id="ra-9">
+      <add>
+        <prop name="assess_yearly" ns="http://fedramp.gov/ns/oscal" value="false" class="rev5-b" />
+      </add>
+      <add>
+        <prop name="assess_yearly" ns="http://fedramp.gov/ns/oscal" value="false" class="rev5-c" />
+      </add>
+      <add>
+        <prop name="assess_yearly" ns="http://fedramp.gov/ns/oscal" value="false" class="rev5-d" />
       </add>
     </alter>
     <alter control-id="sa-5">
-      <add position="ending">
-        <part name="guidance">
-          <p>Follow the FedRAMP Secure Configuration Guide rules.</p>
-        </part>
+      <add>
+        <prop name="assess_yearly" ns="http://fedramp.gov/ns/oscal" value="false" class="rev5-b" />
+      </add>
+      <add>
+        <prop name="assess_yearly" ns="http://fedramp.gov/ns/oscal" value="false" class="rev5-c" />
+      </add>
+      <add>
+        <prop name="assess_yearly" ns="http://fedramp.gov/ns/oscal" value="false" class="rev5-d" />
+      </add>
+    </alter>
+    <alter control-id="sa-9.5">
+      <add>
+        <prop name="assess_yearly" ns="http://fedramp.gov/ns/oscal" value="false" class="rev5-b" />
+      </add>
+      <add>
+        <prop name="assess_yearly" ns="http://fedramp.gov/ns/oscal" value="false" class="rev5-c" />
+      </add>
+      <add>
+        <prop name="assess_yearly" ns="http://fedramp.gov/ns/oscal" value="false" class="rev5-d" />
+      </add>
+    </alter>
+    <alter control-id="sa-9.2">
+      <add>
+        <prop name="assess_yearly" ns="http://fedramp.gov/ns/oscal" value="false" class="rev5-b" />
+      </add>
+      <add>
+        <prop name="assess_yearly" ns="http://fedramp.gov/ns/oscal" value="false" class="rev5-c" />
+      </add>
+      <add>
+        <prop name="assess_yearly" ns="http://fedramp.gov/ns/oscal" value="false" class="rev5-d" />
+      </add>
+    </alter>
+    <alter control-id="sa-1">
+      <add>
+        <prop name="assess_yearly" ns="http://fedramp.gov/ns/oscal" value="false" class="rev5-b" />
+      </add>
+      <add>
+        <prop name="assess_yearly" ns="http://fedramp.gov/ns/oscal" value="false" class="rev5-c" />
+      </add>
+      <add>
+        <prop name="assess_yearly" ns="http://fedramp.gov/ns/oscal" value="false" class="rev5-d" />
+      </add>
+    </alter>
+    <alter control-id="sa-2">
+      <add>
+        <prop name="assess_yearly" ns="http://fedramp.gov/ns/oscal" value="false" class="rev5-b" />
+      </add>
+      <add>
+        <prop name="assess_yearly" ns="http://fedramp.gov/ns/oscal" value="false" class="rev5-c" />
+      </add>
+      <add>
+        <prop name="assess_yearly" ns="http://fedramp.gov/ns/oscal" value="false" class="rev5-d" />
+      </add>
+    </alter>
+    <alter control-id="sa-3">
+      <add>
+        <prop name="assess_yearly" ns="http://fedramp.gov/ns/oscal" value="false" class="rev5-b" />
+      </add>
+      <add>
+        <prop name="assess_yearly" ns="http://fedramp.gov/ns/oscal" value="false" class="rev5-c" />
+      </add>
+      <add>
+        <prop name="assess_yearly" ns="http://fedramp.gov/ns/oscal" value="false" class="rev5-d" />
+      </add>
+    </alter>
+    <alter control-id="sa-4">
+      <add>
+        <prop name="assess_yearly" ns="http://fedramp.gov/ns/oscal" value="false" class="rev5-b" />
+      </add>
+      <add>
+        <prop name="assess_yearly" ns="http://fedramp.gov/ns/oscal" value="false" class="rev5-c" />
+      </add>
+      <add>
+        <prop name="assess_yearly" ns="http://fedramp.gov/ns/oscal" value="false" class="rev5-d" />
+      </add>
+    </alter>
+    <alter control-id="sa-4.1">
+      <add>
+        <prop name="assess_yearly" ns="http://fedramp.gov/ns/oscal" value="false" class="rev5-b" />
+      </add>
+      <add>
+        <prop name="assess_yearly" ns="http://fedramp.gov/ns/oscal" value="false" class="rev5-c" />
+      </add>
+      <add>
+        <prop name="assess_yearly" ns="http://fedramp.gov/ns/oscal" value="false" class="rev5-d" />
+      </add>
+    </alter>
+    <alter control-id="sa-4.2">
+      <add>
+        <prop name="assess_yearly" ns="http://fedramp.gov/ns/oscal" value="false" class="rev5-b" />
+      </add>
+      <add>
+        <prop name="assess_yearly" ns="http://fedramp.gov/ns/oscal" value="false" class="rev5-c" />
+      </add>
+      <add>
+        <prop name="assess_yearly" ns="http://fedramp.gov/ns/oscal" value="false" class="rev5-d" />
+      </add>
+    </alter>
+    <alter control-id="sa-4.5">
+      <add>
+        <prop name="assess_yearly" ns="http://fedramp.gov/ns/oscal" value="false" class="rev5-b" />
+      </add>
+      <add>
+        <prop name="assess_yearly" ns="http://fedramp.gov/ns/oscal" value="false" class="rev5-c" />
+      </add>
+      <add>
+        <prop name="assess_yearly" ns="http://fedramp.gov/ns/oscal" value="false" class="rev5-d" />
+      </add>
+    </alter>
+    <alter control-id="sa-4.9">
+      <add>
+        <prop name="assess_yearly" ns="http://fedramp.gov/ns/oscal" value="false" class="rev5-b" />
+      </add>
+      <add>
+        <prop name="assess_yearly" ns="http://fedramp.gov/ns/oscal" value="false" class="rev5-c" />
+      </add>
+      <add>
+        <prop name="assess_yearly" ns="http://fedramp.gov/ns/oscal" value="false" class="rev5-d" />
+      </add>
+    </alter>
+    <alter control-id="sa-4.10">
+      <add>
+        <prop name="assess_yearly" ns="http://fedramp.gov/ns/oscal" value="false" class="rev5-b" />
+      </add>
+      <add>
+        <prop name="assess_yearly" ns="http://fedramp.gov/ns/oscal" value="false" class="rev5-c" />
+      </add>
+      <add>
+        <prop name="assess_yearly" ns="http://fedramp.gov/ns/oscal" value="false" class="rev5-d" />
+      </add>
+    </alter>
+    <alter control-id="sa-8">
+      <add>
+        <prop name="assess_yearly" ns="http://fedramp.gov/ns/oscal" value="false" class="rev5-b" />
+      </add>
+      <add>
+        <prop name="assess_yearly" ns="http://fedramp.gov/ns/oscal" value="false" class="rev5-c" />
+      </add>
+      <add>
+        <prop name="assess_yearly" ns="http://fedramp.gov/ns/oscal" value="false" class="rev5-d" />
+      </add>
+    </alter>
+    <alter control-id="sa-9">
+      <add>
+        <prop name="assess_yearly" ns="http://fedramp.gov/ns/oscal" value="true" class="rev5-b" />
+      </add>
+      <add>
+        <prop name="assess_yearly" ns="http://fedramp.gov/ns/oscal" value="true" class="rev5-c" />
+      </add>
+      <add>
+        <prop name="assess_yearly" ns="http://fedramp.gov/ns/oscal" value="true" class="rev5-d" />
+      </add>
+    </alter>
+    <alter control-id="sa-9.1">
+      <add>
+        <prop name="assess_yearly" ns="http://fedramp.gov/ns/oscal" value="false" class="rev5-b" />
+      </add>
+      <add>
+        <prop name="assess_yearly" ns="http://fedramp.gov/ns/oscal" value="false" class="rev5-c" />
+      </add>
+      <add>
+        <prop name="assess_yearly" ns="http://fedramp.gov/ns/oscal" value="false" class="rev5-d" />
+      </add>
+    </alter>
+    <alter control-id="sa-10">
+      <add>
+        <prop name="assess_yearly" ns="http://fedramp.gov/ns/oscal" value="false" class="rev5-b" />
+      </add>
+      <add>
+        <prop name="assess_yearly" ns="http://fedramp.gov/ns/oscal" value="false" class="rev5-c" />
+      </add>
+      <add>
+        <prop name="assess_yearly" ns="http://fedramp.gov/ns/oscal" value="false" class="rev5-d" />
+      </add>
+    </alter>
+    <alter control-id="sa-11">
+      <add>
+        <prop name="assess_yearly" ns="http://fedramp.gov/ns/oscal" value="false" class="rev5-b" />
+      </add>
+      <add>
+        <prop name="assess_yearly" ns="http://fedramp.gov/ns/oscal" value="false" class="rev5-c" />
+      </add>
+      <add>
+        <prop name="assess_yearly" ns="http://fedramp.gov/ns/oscal" value="false" class="rev5-d" />
+      </add>
+    </alter>
+    <alter control-id="sa-11.1">
+      <add>
+        <prop name="assess_yearly" ns="http://fedramp.gov/ns/oscal" value="false" class="rev5-b" />
+      </add>
+      <add>
+        <prop name="assess_yearly" ns="http://fedramp.gov/ns/oscal" value="true" class="rev5-c" />
+      </add>
+      <add>
+        <prop name="assess_yearly" ns="http://fedramp.gov/ns/oscal" value="true" class="rev5-d" />
+      </add>
+    </alter>
+    <alter control-id="sa-11.2">
+      <add>
+        <prop name="assess_yearly" ns="http://fedramp.gov/ns/oscal" value="false" class="rev5-b" />
+      </add>
+      <add>
+        <prop name="assess_yearly" ns="http://fedramp.gov/ns/oscal" value="false" class="rev5-c" />
+      </add>
+      <add>
+        <prop name="assess_yearly" ns="http://fedramp.gov/ns/oscal" value="false" class="rev5-d" />
+      </add>
+    </alter>
+    <alter control-id="sa-15">
+      <add>
+        <prop name="assess_yearly" ns="http://fedramp.gov/ns/oscal" value="false" class="rev5-b" />
+      </add>
+      <add>
+        <prop name="assess_yearly" ns="http://fedramp.gov/ns/oscal" value="false" class="rev5-c" />
+      </add>
+      <add>
+        <prop name="assess_yearly" ns="http://fedramp.gov/ns/oscal" value="false" class="rev5-d" />
+      </add>
+    </alter>
+    <alter control-id="sa-15.3">
+      <add>
+        <prop name="assess_yearly" ns="http://fedramp.gov/ns/oscal" value="false" class="rev5-b" />
+      </add>
+      <add>
+        <prop name="assess_yearly" ns="http://fedramp.gov/ns/oscal" value="false" class="rev5-c" />
+      </add>
+      <add>
+        <prop name="assess_yearly" ns="http://fedramp.gov/ns/oscal" value="false" class="rev5-d" />
+      </add>
+    </alter>
+    <alter control-id="sa-16">
+      <add>
+        <prop name="assess_yearly" ns="http://fedramp.gov/ns/oscal" value="false" class="rev5-b" />
+      </add>
+      <add>
+        <prop name="assess_yearly" ns="http://fedramp.gov/ns/oscal" value="false" class="rev5-c" />
+      </add>
+      <add>
+        <prop name="assess_yearly" ns="http://fedramp.gov/ns/oscal" value="false" class="rev5-d" />
+      </add>
+    </alter>
+    <alter control-id="sa-17">
+      <add>
+        <prop name="assess_yearly" ns="http://fedramp.gov/ns/oscal" value="false" class="rev5-b" />
+      </add>
+      <add>
+        <prop name="assess_yearly" ns="http://fedramp.gov/ns/oscal" value="false" class="rev5-c" />
+      </add>
+      <add>
+        <prop name="assess_yearly" ns="http://fedramp.gov/ns/oscal" value="false" class="rev5-d" />
+      </add>
+    </alter>
+    <alter control-id="sa-21">
+      <add>
+        <prop name="assess_yearly" ns="http://fedramp.gov/ns/oscal" value="false" class="rev5-b" />
+      </add>
+      <add>
+        <prop name="assess_yearly" ns="http://fedramp.gov/ns/oscal" value="false" class="rev5-c" />
+      </add>
+      <add>
+        <prop name="assess_yearly" ns="http://fedramp.gov/ns/oscal" value="false" class="rev5-d" />
+      </add>
+    </alter>
+    <alter control-id="sa-22">
+      <add>
+        <prop name="assess_yearly" ns="http://fedramp.gov/ns/oscal" value="false" class="rev5-b" />
+      </add>
+      <add>
+        <prop name="assess_yearly" ns="http://fedramp.gov/ns/oscal" value="false" class="rev5-c" />
+      </add>
+      <add>
+        <prop name="assess_yearly" ns="http://fedramp.gov/ns/oscal" value="false" class="rev5-d" />
       </add>
     </alter>
     <alter control-id="sc-7">
-      <add position="ending">
-        <part name="guidance">
-          <p>SC-7 (b) may be met by using any technical capability or complement of capabilities that ensures logical separation between publicly accessible components and internal networks by preventing traversal without inspection and authorization; traffic may not flow unrestricted from publicly accessible components to internal networks.</p>
-        </part>
+      <add>
+        <prop name="assess_yearly" ns="http://fedramp.gov/ns/oscal" value="true" class="rev5-b" />
+      </add>
+      <add>
+        <prop name="assess_yearly" ns="http://fedramp.gov/ns/oscal" value="true" class="rev5-c" />
+      </add>
+      <add>
+        <prop name="assess_yearly" ns="http://fedramp.gov/ns/oscal" value="true" class="rev5-d" />
       </add>
     </alter>
     <alter control-id="sc-13">
-      <add position="ending">
-        <part name="guidance">
-          <p>Follow the FedRAMP Cryptographic Module Use rules.</p>
-        </part>
+      <add>
+        <prop name="assess_yearly" ns="http://fedramp.gov/ns/oscal" value="true" class="rev5-b" />
+      </add>
+      <add>
+        <prop name="assess_yearly" ns="http://fedramp.gov/ns/oscal" value="true" class="rev5-c" />
+      </add>
+      <add>
+        <prop name="assess_yearly" ns="http://fedramp.gov/ns/oscal" value="true" class="rev5-d" />
+      </add>
+    </alter>
+    <alter control-id="sc-1">
+      <add>
+        <prop name="assess_yearly" ns="http://fedramp.gov/ns/oscal" value="false" class="rev5-b" />
+      </add>
+      <add>
+        <prop name="assess_yearly" ns="http://fedramp.gov/ns/oscal" value="false" class="rev5-c" />
+      </add>
+      <add>
+        <prop name="assess_yearly" ns="http://fedramp.gov/ns/oscal" value="false" class="rev5-d" />
+      </add>
+    </alter>
+    <alter control-id="sc-2">
+      <add>
+        <prop name="assess_yearly" ns="http://fedramp.gov/ns/oscal" value="false" class="rev5-b" />
+      </add>
+      <add>
+        <prop name="assess_yearly" ns="http://fedramp.gov/ns/oscal" value="false" class="rev5-c" />
+      </add>
+      <add>
+        <prop name="assess_yearly" ns="http://fedramp.gov/ns/oscal" value="false" class="rev5-d" />
+      </add>
+    </alter>
+    <alter control-id="sc-3">
+      <add>
+        <prop name="assess_yearly" ns="http://fedramp.gov/ns/oscal" value="false" class="rev5-b" />
+      </add>
+      <add>
+        <prop name="assess_yearly" ns="http://fedramp.gov/ns/oscal" value="false" class="rev5-c" />
+      </add>
+      <add>
+        <prop name="assess_yearly" ns="http://fedramp.gov/ns/oscal" value="false" class="rev5-d" />
+      </add>
+    </alter>
+    <alter control-id="sc-4">
+      <add>
+        <prop name="assess_yearly" ns="http://fedramp.gov/ns/oscal" value="false" class="rev5-b" />
+      </add>
+      <add>
+        <prop name="assess_yearly" ns="http://fedramp.gov/ns/oscal" value="false" class="rev5-c" />
+      </add>
+      <add>
+        <prop name="assess_yearly" ns="http://fedramp.gov/ns/oscal" value="false" class="rev5-d" />
+      </add>
+    </alter>
+    <alter control-id="sc-5">
+      <add>
+        <prop name="assess_yearly" ns="http://fedramp.gov/ns/oscal" value="false" class="rev5-b" />
+      </add>
+      <add>
+        <prop name="assess_yearly" ns="http://fedramp.gov/ns/oscal" value="false" class="rev5-c" />
+      </add>
+      <add>
+        <prop name="assess_yearly" ns="http://fedramp.gov/ns/oscal" value="false" class="rev5-d" />
+      </add>
+    </alter>
+    <alter control-id="sc-7.3">
+      <add>
+        <prop name="assess_yearly" ns="http://fedramp.gov/ns/oscal" value="false" class="rev5-b" />
+      </add>
+      <add>
+        <prop name="assess_yearly" ns="http://fedramp.gov/ns/oscal" value="true" class="rev5-c" />
+      </add>
+      <add>
+        <prop name="assess_yearly" ns="http://fedramp.gov/ns/oscal" value="true" class="rev5-d" />
+      </add>
+    </alter>
+    <alter control-id="sc-7.4">
+      <add>
+        <prop name="assess_yearly" ns="http://fedramp.gov/ns/oscal" value="false" class="rev5-b" />
+      </add>
+      <add>
+        <prop name="assess_yearly" ns="http://fedramp.gov/ns/oscal" value="true" class="rev5-c" />
+      </add>
+      <add>
+        <prop name="assess_yearly" ns="http://fedramp.gov/ns/oscal" value="true" class="rev5-d" />
+      </add>
+    </alter>
+    <alter control-id="sc-7.5">
+      <add>
+        <prop name="assess_yearly" ns="http://fedramp.gov/ns/oscal" value="false" class="rev5-b" />
+      </add>
+      <add>
+        <prop name="assess_yearly" ns="http://fedramp.gov/ns/oscal" value="true" class="rev5-c" />
+      </add>
+      <add>
+        <prop name="assess_yearly" ns="http://fedramp.gov/ns/oscal" value="true" class="rev5-d" />
+      </add>
+    </alter>
+    <alter control-id="sc-7.7">
+      <add>
+        <prop name="assess_yearly" ns="http://fedramp.gov/ns/oscal" value="false" class="rev5-b" />
+      </add>
+      <add>
+        <prop name="assess_yearly" ns="http://fedramp.gov/ns/oscal" value="true" class="rev5-c" />
+      </add>
+      <add>
+        <prop name="assess_yearly" ns="http://fedramp.gov/ns/oscal" value="true" class="rev5-d" />
+      </add>
+    </alter>
+    <alter control-id="sc-7.8">
+      <add>
+        <prop name="assess_yearly" ns="http://fedramp.gov/ns/oscal" value="false" class="rev5-b" />
+      </add>
+      <add>
+        <prop name="assess_yearly" ns="http://fedramp.gov/ns/oscal" value="true" class="rev5-c" />
+      </add>
+      <add>
+        <prop name="assess_yearly" ns="http://fedramp.gov/ns/oscal" value="true" class="rev5-d" />
+      </add>
+    </alter>
+    <alter control-id="sc-7.10">
+      <add>
+        <prop name="assess_yearly" ns="http://fedramp.gov/ns/oscal" value="false" class="rev5-b" />
+      </add>
+      <add>
+        <prop name="assess_yearly" ns="http://fedramp.gov/ns/oscal" value="false" class="rev5-c" />
+      </add>
+      <add>
+        <prop name="assess_yearly" ns="http://fedramp.gov/ns/oscal" value="false" class="rev5-d" />
+      </add>
+    </alter>
+    <alter control-id="sc-7.12">
+      <add>
+        <prop name="assess_yearly" ns="http://fedramp.gov/ns/oscal" value="false" class="rev5-b" />
+      </add>
+      <add>
+        <prop name="assess_yearly" ns="http://fedramp.gov/ns/oscal" value="true" class="rev5-c" />
+      </add>
+      <add>
+        <prop name="assess_yearly" ns="http://fedramp.gov/ns/oscal" value="true" class="rev5-d" />
+      </add>
+    </alter>
+    <alter control-id="sc-7.18">
+      <add>
+        <prop name="assess_yearly" ns="http://fedramp.gov/ns/oscal" value="false" class="rev5-b" />
+      </add>
+      <add>
+        <prop name="assess_yearly" ns="http://fedramp.gov/ns/oscal" value="true" class="rev5-c" />
+      </add>
+      <add>
+        <prop name="assess_yearly" ns="http://fedramp.gov/ns/oscal" value="true" class="rev5-d" />
+      </add>
+    </alter>
+    <alter control-id="sc-7.20">
+      <add>
+        <prop name="assess_yearly" ns="http://fedramp.gov/ns/oscal" value="false" class="rev5-b" />
+      </add>
+      <add>
+        <prop name="assess_yearly" ns="http://fedramp.gov/ns/oscal" value="false" class="rev5-c" />
+      </add>
+      <add>
+        <prop name="assess_yearly" ns="http://fedramp.gov/ns/oscal" value="true" class="rev5-d" />
+      </add>
+    </alter>
+    <alter control-id="sc-7.21">
+      <add>
+        <prop name="assess_yearly" ns="http://fedramp.gov/ns/oscal" value="false" class="rev5-b" />
+      </add>
+      <add>
+        <prop name="assess_yearly" ns="http://fedramp.gov/ns/oscal" value="false" class="rev5-c" />
+      </add>
+      <add>
+        <prop name="assess_yearly" ns="http://fedramp.gov/ns/oscal" value="true" class="rev5-d" />
+      </add>
+    </alter>
+    <alter control-id="sc-8">
+      <add>
+        <prop name="assess_yearly" ns="http://fedramp.gov/ns/oscal" value="true" class="rev5-b" />
+      </add>
+      <add>
+        <prop name="assess_yearly" ns="http://fedramp.gov/ns/oscal" value="true" class="rev5-c" />
+      </add>
+      <add>
+        <prop name="assess_yearly" ns="http://fedramp.gov/ns/oscal" value="true" class="rev5-d" />
+      </add>
+    </alter>
+    <alter control-id="sc-8.1">
+      <add>
+        <prop name="assess_yearly" ns="http://fedramp.gov/ns/oscal" value="false" class="rev5-b" />
+      </add>
+      <add>
+        <prop name="assess_yearly" ns="http://fedramp.gov/ns/oscal" value="false" class="rev5-c" />
+      </add>
+      <add>
+        <prop name="assess_yearly" ns="http://fedramp.gov/ns/oscal" value="false" class="rev5-d" />
+      </add>
+    </alter>
+    <alter control-id="sc-10">
+      <add>
+        <prop name="assess_yearly" ns="http://fedramp.gov/ns/oscal" value="false" class="rev5-b" />
+      </add>
+      <add>
+        <prop name="assess_yearly" ns="http://fedramp.gov/ns/oscal" value="false" class="rev5-c" />
+      </add>
+      <add>
+        <prop name="assess_yearly" ns="http://fedramp.gov/ns/oscal" value="false" class="rev5-d" />
+      </add>
+    </alter>
+    <alter control-id="sc-12">
+      <add>
+        <prop name="assess_yearly" ns="http://fedramp.gov/ns/oscal" value="true" class="rev5-b" />
+      </add>
+      <add>
+        <prop name="assess_yearly" ns="http://fedramp.gov/ns/oscal" value="true" class="rev5-c" />
+      </add>
+      <add>
+        <prop name="assess_yearly" ns="http://fedramp.gov/ns/oscal" value="true" class="rev5-d" />
+      </add>
+    </alter>
+    <alter control-id="sc-12.1">
+      <add>
+        <prop name="assess_yearly" ns="http://fedramp.gov/ns/oscal" value="false" class="rev5-b" />
+      </add>
+      <add>
+        <prop name="assess_yearly" ns="http://fedramp.gov/ns/oscal" value="false" class="rev5-c" />
+      </add>
+      <add>
+        <prop name="assess_yearly" ns="http://fedramp.gov/ns/oscal" value="false" class="rev5-d" />
+      </add>
+    </alter>
+    <alter control-id="sc-15">
+      <add>
+        <prop name="assess_yearly" ns="http://fedramp.gov/ns/oscal" value="false" class="rev5-b" />
+      </add>
+      <add>
+        <prop name="assess_yearly" ns="http://fedramp.gov/ns/oscal" value="false" class="rev5-c" />
+      </add>
+      <add>
+        <prop name="assess_yearly" ns="http://fedramp.gov/ns/oscal" value="false" class="rev5-d" />
+      </add>
+    </alter>
+    <alter control-id="sc-17">
+      <add>
+        <prop name="assess_yearly" ns="http://fedramp.gov/ns/oscal" value="false" class="rev5-b" />
+      </add>
+      <add>
+        <prop name="assess_yearly" ns="http://fedramp.gov/ns/oscal" value="false" class="rev5-c" />
+      </add>
+      <add>
+        <prop name="assess_yearly" ns="http://fedramp.gov/ns/oscal" value="false" class="rev5-d" />
+      </add>
+    </alter>
+    <alter control-id="sc-18">
+      <add>
+        <prop name="assess_yearly" ns="http://fedramp.gov/ns/oscal" value="false" class="rev5-b" />
+      </add>
+      <add>
+        <prop name="assess_yearly" ns="http://fedramp.gov/ns/oscal" value="false" class="rev5-c" />
+      </add>
+      <add>
+        <prop name="assess_yearly" ns="http://fedramp.gov/ns/oscal" value="false" class="rev5-d" />
+      </add>
+    </alter>
+    <alter control-id="sc-20">
+      <add>
+        <prop name="assess_yearly" ns="http://fedramp.gov/ns/oscal" value="false" class="rev5-b" />
+      </add>
+      <add>
+        <prop name="assess_yearly" ns="http://fedramp.gov/ns/oscal" value="false" class="rev5-c" />
+      </add>
+      <add>
+        <prop name="assess_yearly" ns="http://fedramp.gov/ns/oscal" value="false" class="rev5-d" />
+      </add>
+    </alter>
+    <alter control-id="sc-21">
+      <add>
+        <prop name="assess_yearly" ns="http://fedramp.gov/ns/oscal" value="true" class="rev5-b" />
+      </add>
+      <add>
+        <prop name="assess_yearly" ns="http://fedramp.gov/ns/oscal" value="true" class="rev5-c" />
+      </add>
+      <add>
+        <prop name="assess_yearly" ns="http://fedramp.gov/ns/oscal" value="true" class="rev5-d" />
+      </add>
+    </alter>
+    <alter control-id="sc-22">
+      <add>
+        <prop name="assess_yearly" ns="http://fedramp.gov/ns/oscal" value="false" class="rev5-b" />
+      </add>
+      <add>
+        <prop name="assess_yearly" ns="http://fedramp.gov/ns/oscal" value="false" class="rev5-c" />
+      </add>
+      <add>
+        <prop name="assess_yearly" ns="http://fedramp.gov/ns/oscal" value="false" class="rev5-d" />
+      </add>
+    </alter>
+    <alter control-id="sc-23">
+      <add>
+        <prop name="assess_yearly" ns="http://fedramp.gov/ns/oscal" value="false" class="rev5-b" />
+      </add>
+      <add>
+        <prop name="assess_yearly" ns="http://fedramp.gov/ns/oscal" value="false" class="rev5-c" />
+      </add>
+      <add>
+        <prop name="assess_yearly" ns="http://fedramp.gov/ns/oscal" value="false" class="rev5-d" />
+      </add>
+    </alter>
+    <alter control-id="sc-24">
+      <add>
+        <prop name="assess_yearly" ns="http://fedramp.gov/ns/oscal" value="false" class="rev5-b" />
+      </add>
+      <add>
+        <prop name="assess_yearly" ns="http://fedramp.gov/ns/oscal" value="false" class="rev5-c" />
+      </add>
+      <add>
+        <prop name="assess_yearly" ns="http://fedramp.gov/ns/oscal" value="false" class="rev5-d" />
+      </add>
+    </alter>
+    <alter control-id="sc-28">
+      <add>
+        <prop name="assess_yearly" ns="http://fedramp.gov/ns/oscal" value="true" class="rev5-b" />
+      </add>
+      <add>
+        <prop name="assess_yearly" ns="http://fedramp.gov/ns/oscal" value="true" class="rev5-c" />
+      </add>
+      <add>
+        <prop name="assess_yearly" ns="http://fedramp.gov/ns/oscal" value="true" class="rev5-d" />
+      </add>
+    </alter>
+    <alter control-id="sc-28.1">
+      <add>
+        <prop name="assess_yearly" ns="http://fedramp.gov/ns/oscal" value="false" class="rev5-b" />
+      </add>
+      <add>
+        <prop name="assess_yearly" ns="http://fedramp.gov/ns/oscal" value="false" class="rev5-c" />
+      </add>
+      <add>
+        <prop name="assess_yearly" ns="http://fedramp.gov/ns/oscal" value="false" class="rev5-d" />
+      </add>
+    </alter>
+    <alter control-id="sc-39">
+      <add>
+        <prop name="assess_yearly" ns="http://fedramp.gov/ns/oscal" value="false" class="rev5-b" />
+      </add>
+      <add>
+        <prop name="assess_yearly" ns="http://fedramp.gov/ns/oscal" value="false" class="rev5-c" />
+      </add>
+      <add>
+        <prop name="assess_yearly" ns="http://fedramp.gov/ns/oscal" value="false" class="rev5-d" />
+      </add>
+    </alter>
+    <alter control-id="sc-45">
+      <add>
+        <prop name="assess_yearly" ns="http://fedramp.gov/ns/oscal" value="false" class="rev5-b" />
+      </add>
+      <add>
+        <prop name="assess_yearly" ns="http://fedramp.gov/ns/oscal" value="false" class="rev5-c" />
+      </add>
+      <add>
+        <prop name="assess_yearly" ns="http://fedramp.gov/ns/oscal" value="false" class="rev5-d" />
+      </add>
+    </alter>
+    <alter control-id="sc-45.1">
+      <add>
+        <prop name="assess_yearly" ns="http://fedramp.gov/ns/oscal" value="false" class="rev5-b" />
+      </add>
+      <add>
+        <prop name="assess_yearly" ns="http://fedramp.gov/ns/oscal" value="true" class="rev5-c" />
+      </add>
+      <add>
+        <prop name="assess_yearly" ns="http://fedramp.gov/ns/oscal" value="true" class="rev5-d" />
       </add>
     </alter>
     <alter control-id="si-2">
-      <add position="ending">
-        <part name="guidance">
-          <p>Follow the FedRAMP Vulnerability Detection and Response and Vulnerability Evaluation and Reporting rules.</p>
-        </part>
+      <add>
+        <prop name="assess_yearly" ns="http://fedramp.gov/ns/oscal" value="false" class="rev5-b" />
+      </add>
+      <add>
+        <prop name="assess_yearly" ns="http://fedramp.gov/ns/oscal" value="false" class="rev5-c" />
+      </add>
+      <add>
+        <prop name="assess_yearly" ns="http://fedramp.gov/ns/oscal" value="false" class="rev5-d" />
       </add>
     </alter>
     <alter control-id="si-2.2">
-      <add position="ending">
-        <part name="guidance">
-          <p>Follow the FedRAMP Vulnerability Detection and Response and Vulnerability Evaluation and Reporting rules.</p>
-        </part>
+      <add>
+        <prop name="assess_yearly" ns="http://fedramp.gov/ns/oscal" value="false" class="rev5-b" />
+      </add>
+      <add>
+        <prop name="assess_yearly" ns="http://fedramp.gov/ns/oscal" value="false" class="rev5-c" />
+      </add>
+      <add>
+        <prop name="assess_yearly" ns="http://fedramp.gov/ns/oscal" value="false" class="rev5-d" />
       </add>
     </alter>
     <alter control-id="si-4">
-      <add position="ending">
-        <part name="guidance">
-          <p>Follow all applicable rules within the Vulnerability and Detection Response and Incident Communication Procedure guidance.</p>
-        </part>
+      <add>
+        <prop name="assess_yearly" ns="http://fedramp.gov/ns/oscal" value="false" class="rev5-b" />
+      </add>
+      <add>
+        <prop name="assess_yearly" ns="http://fedramp.gov/ns/oscal" value="false" class="rev5-c" />
+      </add>
+      <add>
+        <prop name="assess_yearly" ns="http://fedramp.gov/ns/oscal" value="false" class="rev5-d" />
       </add>
     </alter>
     <alter control-id="si-4.1">
-      <add position="ending">
-        <part name="guidance">
-          <p>Follow the FedRAMP Vulnerability Detection and Response and Vulnerability Evaluation and Reporting rules.</p>
-        </part>
+      <add>
+        <prop name="assess_yearly" ns="http://fedramp.gov/ns/oscal" value="false" class="rev5-b" />
+      </add>
+      <add>
+        <prop name="assess_yearly" ns="http://fedramp.gov/ns/oscal" value="true" class="rev5-c" />
+      </add>
+      <add>
+        <prop name="assess_yearly" ns="http://fedramp.gov/ns/oscal" value="true" class="rev5-d" />
       </add>
     </alter>
     <alter control-id="si-4.2">
-      <add position="ending">
-        <part name="guidance">
-          <p>Follow the FedRAMP Vulnerability Detection and Response and Vulnerability Evaluation and Reporting rules.</p>
-        </part>
+      <add>
+        <prop name="assess_yearly" ns="http://fedramp.gov/ns/oscal" value="false" class="rev5-b" />
+      </add>
+      <add>
+        <prop name="assess_yearly" ns="http://fedramp.gov/ns/oscal" value="true" class="rev5-c" />
+      </add>
+      <add>
+        <prop name="assess_yearly" ns="http://fedramp.gov/ns/oscal" value="true" class="rev5-d" />
       </add>
     </alter>
     <alter control-id="si-4.4">
-      <add position="ending">
-        <part name="guidance">
-          <p>Follow the FedRAMP Vulnerability Detection and Response and Vulnerability Evaluation and Reporting rules.</p>
-        </part>
+      <add>
+        <prop name="assess_yearly" ns="http://fedramp.gov/ns/oscal" value="false" class="rev5-b" />
+      </add>
+      <add>
+        <prop name="assess_yearly" ns="http://fedramp.gov/ns/oscal" value="false" class="rev5-c" />
+      </add>
+      <add>
+        <prop name="assess_yearly" ns="http://fedramp.gov/ns/oscal" value="false" class="rev5-d" />
       </add>
     </alter>
     <alter control-id="si-4.5">
-      <add position="ending">
-        <part name="guidance">
-          <p>Follow the FedRAMP Vulnerability Detection and Response and Vulnerability Evaluation and Reporting rules.</p>
-        </part>
+      <add>
+        <prop name="assess_yearly" ns="http://fedramp.gov/ns/oscal" value="false" class="rev5-b" />
+      </add>
+      <add>
+        <prop name="assess_yearly" ns="http://fedramp.gov/ns/oscal" value="false" class="rev5-c" />
+      </add>
+      <add>
+        <prop name="assess_yearly" ns="http://fedramp.gov/ns/oscal" value="false" class="rev5-d" />
       </add>
     </alter>
     <alter control-id="si-5">
-      <add position="ending">
-        <part name="guidance">
-          <p>Follow the FedRAMP Addressing FedRAMP Communication rules.</p>
-        </part>
+      <add>
+        <prop name="assess_yearly" ns="http://fedramp.gov/ns/oscal" value="false" class="rev5-b" />
+      </add>
+      <add>
+        <prop name="assess_yearly" ns="http://fedramp.gov/ns/oscal" value="false" class="rev5-c" />
+      </add>
+      <add>
+        <prop name="assess_yearly" ns="http://fedramp.gov/ns/oscal" value="false" class="rev5-d" />
       </add>
     </alter>
     <alter control-id="si-8">
-      <add position="ending">
-        <part name="guidance">
-          <p>When CSO sends email on behalf of the government as part of the business offering, Control Description should include implementation of Domain-based Message Authentication, Reporting &amp; Conformance (DMARC) on the sending domain for outgoing messages as described in DHS Binding Operational Directive (BOD) 18-01. https://www.cisa.gov/news-events/directives</p>
-          <p>SI-8 Guidance: CSPs should confirm DMARC configuration (where appropriate) to ensure that policy=reject and the rua parameter includes reports@dmarc.cyber.dhs.gov.  DMARC compliance should be documented in the SI-08 control implementation solution description, and list the FROM: domain(s) when emails are sent on behalf of the government.</p>
-        </part>
+      <add>
+        <prop name="assess_yearly" ns="http://fedramp.gov/ns/oscal" value="false" class="rev5-b" />
+      </add>
+      <add>
+        <prop name="assess_yearly" ns="http://fedramp.gov/ns/oscal" value="false" class="rev5-c" />
+      </add>
+      <add>
+        <prop name="assess_yearly" ns="http://fedramp.gov/ns/oscal" value="false" class="rev5-d" />
+      </add>
+    </alter>
+    <alter control-id="si-1">
+      <add>
+        <prop name="assess_yearly" ns="http://fedramp.gov/ns/oscal" value="false" class="rev5-b" />
+      </add>
+      <add>
+        <prop name="assess_yearly" ns="http://fedramp.gov/ns/oscal" value="false" class="rev5-c" />
+      </add>
+      <add>
+        <prop name="assess_yearly" ns="http://fedramp.gov/ns/oscal" value="false" class="rev5-d" />
+      </add>
+    </alter>
+    <alter control-id="si-2.3">
+      <add>
+        <prop name="assess_yearly" ns="http://fedramp.gov/ns/oscal" value="false" class="rev5-b" />
+      </add>
+      <add>
+        <prop name="assess_yearly" ns="http://fedramp.gov/ns/oscal" value="false" class="rev5-c" />
+      </add>
+      <add>
+        <prop name="assess_yearly" ns="http://fedramp.gov/ns/oscal" value="false" class="rev5-d" />
+      </add>
+    </alter>
+    <alter control-id="si-3">
+      <add>
+        <prop name="assess_yearly" ns="http://fedramp.gov/ns/oscal" value="true" class="rev5-b" />
+      </add>
+      <add>
+        <prop name="assess_yearly" ns="http://fedramp.gov/ns/oscal" value="true" class="rev5-c" />
+      </add>
+      <add>
+        <prop name="assess_yearly" ns="http://fedramp.gov/ns/oscal" value="true" class="rev5-d" />
+      </add>
+    </alter>
+    <alter control-id="si-4.10">
+      <add>
+        <prop name="assess_yearly" ns="http://fedramp.gov/ns/oscal" value="false" class="rev5-b" />
+      </add>
+      <add>
+        <prop name="assess_yearly" ns="http://fedramp.gov/ns/oscal" value="false" class="rev5-c" />
+      </add>
+      <add>
+        <prop name="assess_yearly" ns="http://fedramp.gov/ns/oscal" value="true" class="rev5-d" />
+      </add>
+    </alter>
+    <alter control-id="si-4.11">
+      <add>
+        <prop name="assess_yearly" ns="http://fedramp.gov/ns/oscal" value="false" class="rev5-b" />
+      </add>
+      <add>
+        <prop name="assess_yearly" ns="http://fedramp.gov/ns/oscal" value="false" class="rev5-c" />
+      </add>
+      <add>
+        <prop name="assess_yearly" ns="http://fedramp.gov/ns/oscal" value="false" class="rev5-d" />
+      </add>
+    </alter>
+    <alter control-id="si-4.12">
+      <add>
+        <prop name="assess_yearly" ns="http://fedramp.gov/ns/oscal" value="false" class="rev5-b" />
+      </add>
+      <add>
+        <prop name="assess_yearly" ns="http://fedramp.gov/ns/oscal" value="false" class="rev5-c" />
+      </add>
+      <add>
+        <prop name="assess_yearly" ns="http://fedramp.gov/ns/oscal" value="false" class="rev5-d" />
+      </add>
+    </alter>
+    <alter control-id="si-4.14">
+      <add>
+        <prop name="assess_yearly" ns="http://fedramp.gov/ns/oscal" value="false" class="rev5-b" />
+      </add>
+      <add>
+        <prop name="assess_yearly" ns="http://fedramp.gov/ns/oscal" value="false" class="rev5-c" />
+      </add>
+      <add>
+        <prop name="assess_yearly" ns="http://fedramp.gov/ns/oscal" value="false" class="rev5-d" />
+      </add>
+    </alter>
+    <alter control-id="si-4.16">
+      <add>
+        <prop name="assess_yearly" ns="http://fedramp.gov/ns/oscal" value="false" class="rev5-b" />
+      </add>
+      <add>
+        <prop name="assess_yearly" ns="http://fedramp.gov/ns/oscal" value="true" class="rev5-c" />
+      </add>
+      <add>
+        <prop name="assess_yearly" ns="http://fedramp.gov/ns/oscal" value="true" class="rev5-d" />
+      </add>
+    </alter>
+    <alter control-id="si-4.18">
+      <add>
+        <prop name="assess_yearly" ns="http://fedramp.gov/ns/oscal" value="false" class="rev5-b" />
+      </add>
+      <add>
+        <prop name="assess_yearly" ns="http://fedramp.gov/ns/oscal" value="false" class="rev5-c" />
+      </add>
+      <add>
+        <prop name="assess_yearly" ns="http://fedramp.gov/ns/oscal" value="false" class="rev5-d" />
+      </add>
+    </alter>
+    <alter control-id="si-4.19">
+      <add>
+        <prop name="assess_yearly" ns="http://fedramp.gov/ns/oscal" value="false" class="rev5-b" />
+      </add>
+      <add>
+        <prop name="assess_yearly" ns="http://fedramp.gov/ns/oscal" value="false" class="rev5-c" />
+      </add>
+      <add>
+        <prop name="assess_yearly" ns="http://fedramp.gov/ns/oscal" value="true" class="rev5-d" />
+      </add>
+    </alter>
+    <alter control-id="si-4.20">
+      <add>
+        <prop name="assess_yearly" ns="http://fedramp.gov/ns/oscal" value="false" class="rev5-b" />
+      </add>
+      <add>
+        <prop name="assess_yearly" ns="http://fedramp.gov/ns/oscal" value="false" class="rev5-c" />
+      </add>
+      <add>
+        <prop name="assess_yearly" ns="http://fedramp.gov/ns/oscal" value="true" class="rev5-d" />
+      </add>
+    </alter>
+    <alter control-id="si-4.22">
+      <add>
+        <prop name="assess_yearly" ns="http://fedramp.gov/ns/oscal" value="false" class="rev5-b" />
+      </add>
+      <add>
+        <prop name="assess_yearly" ns="http://fedramp.gov/ns/oscal" value="false" class="rev5-c" />
+      </add>
+      <add>
+        <prop name="assess_yearly" ns="http://fedramp.gov/ns/oscal" value="false" class="rev5-d" />
+      </add>
+    </alter>
+    <alter control-id="si-4.23">
+      <add>
+        <prop name="assess_yearly" ns="http://fedramp.gov/ns/oscal" value="false" class="rev5-b" />
+      </add>
+      <add>
+        <prop name="assess_yearly" ns="http://fedramp.gov/ns/oscal" value="true" class="rev5-c" />
+      </add>
+      <add>
+        <prop name="assess_yearly" ns="http://fedramp.gov/ns/oscal" value="true" class="rev5-d" />
+      </add>
+    </alter>
+    <alter control-id="si-5.1">
+      <add>
+        <prop name="assess_yearly" ns="http://fedramp.gov/ns/oscal" value="false" class="rev5-b" />
+      </add>
+      <add>
+        <prop name="assess_yearly" ns="http://fedramp.gov/ns/oscal" value="false" class="rev5-c" />
+      </add>
+      <add>
+        <prop name="assess_yearly" ns="http://fedramp.gov/ns/oscal" value="false" class="rev5-d" />
+      </add>
+    </alter>
+    <alter control-id="si-6">
+      <add>
+        <prop name="assess_yearly" ns="http://fedramp.gov/ns/oscal" value="false" class="rev5-b" />
+      </add>
+      <add>
+        <prop name="assess_yearly" ns="http://fedramp.gov/ns/oscal" value="true" class="rev5-c" />
+      </add>
+      <add>
+        <prop name="assess_yearly" ns="http://fedramp.gov/ns/oscal" value="true" class="rev5-d" />
+      </add>
+    </alter>
+    <alter control-id="si-7">
+      <add>
+        <prop name="assess_yearly" ns="http://fedramp.gov/ns/oscal" value="false" class="rev5-b" />
+      </add>
+      <add>
+        <prop name="assess_yearly" ns="http://fedramp.gov/ns/oscal" value="true" class="rev5-c" />
+      </add>
+      <add>
+        <prop name="assess_yearly" ns="http://fedramp.gov/ns/oscal" value="true" class="rev5-d" />
+      </add>
+    </alter>
+    <alter control-id="si-7.1">
+      <add>
+        <prop name="assess_yearly" ns="http://fedramp.gov/ns/oscal" value="false" class="rev5-b" />
+      </add>
+      <add>
+        <prop name="assess_yearly" ns="http://fedramp.gov/ns/oscal" value="true" class="rev5-c" />
+      </add>
+      <add>
+        <prop name="assess_yearly" ns="http://fedramp.gov/ns/oscal" value="true" class="rev5-d" />
+      </add>
+    </alter>
+    <alter control-id="si-7.2">
+      <add>
+        <prop name="assess_yearly" ns="http://fedramp.gov/ns/oscal" value="false" class="rev5-b" />
+      </add>
+      <add>
+        <prop name="assess_yearly" ns="http://fedramp.gov/ns/oscal" value="false" class="rev5-c" />
+      </add>
+      <add>
+        <prop name="assess_yearly" ns="http://fedramp.gov/ns/oscal" value="false" class="rev5-d" />
+      </add>
+    </alter>
+    <alter control-id="si-7.5">
+      <add>
+        <prop name="assess_yearly" ns="http://fedramp.gov/ns/oscal" value="false" class="rev5-b" />
+      </add>
+      <add>
+        <prop name="assess_yearly" ns="http://fedramp.gov/ns/oscal" value="false" class="rev5-c" />
+      </add>
+      <add>
+        <prop name="assess_yearly" ns="http://fedramp.gov/ns/oscal" value="false" class="rev5-d" />
+      </add>
+    </alter>
+    <alter control-id="si-7.7">
+      <add>
+        <prop name="assess_yearly" ns="http://fedramp.gov/ns/oscal" value="false" class="rev5-b" />
+      </add>
+      <add>
+        <prop name="assess_yearly" ns="http://fedramp.gov/ns/oscal" value="false" class="rev5-c" />
+      </add>
+      <add>
+        <prop name="assess_yearly" ns="http://fedramp.gov/ns/oscal" value="false" class="rev5-d" />
+      </add>
+    </alter>
+    <alter control-id="si-7.15">
+      <add>
+        <prop name="assess_yearly" ns="http://fedramp.gov/ns/oscal" value="false" class="rev5-b" />
+      </add>
+      <add>
+        <prop name="assess_yearly" ns="http://fedramp.gov/ns/oscal" value="false" class="rev5-c" />
+      </add>
+      <add>
+        <prop name="assess_yearly" ns="http://fedramp.gov/ns/oscal" value="false" class="rev5-d" />
+      </add>
+    </alter>
+    <alter control-id="si-8.2">
+      <add>
+        <prop name="assess_yearly" ns="http://fedramp.gov/ns/oscal" value="false" class="rev5-b" />
+      </add>
+      <add>
+        <prop name="assess_yearly" ns="http://fedramp.gov/ns/oscal" value="false" class="rev5-c" />
+      </add>
+      <add>
+        <prop name="assess_yearly" ns="http://fedramp.gov/ns/oscal" value="false" class="rev5-d" />
+      </add>
+    </alter>
+    <alter control-id="si-10">
+      <add>
+        <prop name="assess_yearly" ns="http://fedramp.gov/ns/oscal" value="false" class="rev5-b" />
+      </add>
+      <add>
+        <prop name="assess_yearly" ns="http://fedramp.gov/ns/oscal" value="true" class="rev5-c" />
+      </add>
+      <add>
+        <prop name="assess_yearly" ns="http://fedramp.gov/ns/oscal" value="true" class="rev5-d" />
+      </add>
+    </alter>
+    <alter control-id="si-11">
+      <add>
+        <prop name="assess_yearly" ns="http://fedramp.gov/ns/oscal" value="false" class="rev5-b" />
+      </add>
+      <add>
+        <prop name="assess_yearly" ns="http://fedramp.gov/ns/oscal" value="false" class="rev5-c" />
+      </add>
+      <add>
+        <prop name="assess_yearly" ns="http://fedramp.gov/ns/oscal" value="false" class="rev5-d" />
+      </add>
+    </alter>
+    <alter control-id="si-12">
+      <add>
+        <prop name="assess_yearly" ns="http://fedramp.gov/ns/oscal" value="false" class="rev5-b" />
+      </add>
+      <add>
+        <prop name="assess_yearly" ns="http://fedramp.gov/ns/oscal" value="false" class="rev5-c" />
+      </add>
+      <add>
+        <prop name="assess_yearly" ns="http://fedramp.gov/ns/oscal" value="false" class="rev5-d" />
+      </add>
+    </alter>
+    <alter control-id="si-16">
+      <add>
+        <prop name="assess_yearly" ns="http://fedramp.gov/ns/oscal" value="false" class="rev5-b" />
+      </add>
+      <add>
+        <prop name="assess_yearly" ns="http://fedramp.gov/ns/oscal" value="false" class="rev5-c" />
+      </add>
+      <add>
+        <prop name="assess_yearly" ns="http://fedramp.gov/ns/oscal" value="false" class="rev5-d" />
       </add>
     </alter>
     <alter control-id="sr-3">
-      <add position="ending">
-        <part name="guidance">
-          <p>CSO must document and maintain the supply chain custody, including replacement devices, to ensure the integrity of the devices before being introduced to the boundary.</p>
-        </part>
+      <add>
+        <prop name="assess_yearly" ns="http://fedramp.gov/ns/oscal" value="false" class="rev5-b" />
+      </add>
+      <add>
+        <prop name="assess_yearly" ns="http://fedramp.gov/ns/oscal" value="false" class="rev5-c" />
+      </add>
+      <add>
+        <prop name="assess_yearly" ns="http://fedramp.gov/ns/oscal" value="false" class="rev5-d" />
       </add>
     </alter>
     <alter control-id="sr-8">
-      <add position="ending">
-        <part name="guidance">
-          <p>Follow the FedRAMP Incident Evaluation and Communication rules.</p>
-        </part>
+      <add>
+        <prop name="assess_yearly" ns="http://fedramp.gov/ns/oscal" value="false" class="rev5-b" />
+      </add>
+      <add>
+        <prop name="assess_yearly" ns="http://fedramp.gov/ns/oscal" value="false" class="rev5-c" />
+      </add>
+      <add>
+        <prop name="assess_yearly" ns="http://fedramp.gov/ns/oscal" value="false" class="rev5-d" />
+      </add>
+    </alter>
+    <alter control-id="sr-1">
+      <add>
+        <prop name="assess_yearly" ns="http://fedramp.gov/ns/oscal" value="false" class="rev5-b" />
+      </add>
+      <add>
+        <prop name="assess_yearly" ns="http://fedramp.gov/ns/oscal" value="false" class="rev5-c" />
+      </add>
+      <add>
+        <prop name="assess_yearly" ns="http://fedramp.gov/ns/oscal" value="false" class="rev5-d" />
+      </add>
+    </alter>
+    <alter control-id="sr-2">
+      <add>
+        <prop name="assess_yearly" ns="http://fedramp.gov/ns/oscal" value="false" class="rev5-b" />
+      </add>
+      <add>
+        <prop name="assess_yearly" ns="http://fedramp.gov/ns/oscal" value="false" class="rev5-c" />
+      </add>
+      <add>
+        <prop name="assess_yearly" ns="http://fedramp.gov/ns/oscal" value="false" class="rev5-d" />
+      </add>
+    </alter>
+    <alter control-id="sr-2.1">
+      <add>
+        <prop name="assess_yearly" ns="http://fedramp.gov/ns/oscal" value="false" class="rev5-b" />
+      </add>
+      <add>
+        <prop name="assess_yearly" ns="http://fedramp.gov/ns/oscal" value="false" class="rev5-c" />
+      </add>
+      <add>
+        <prop name="assess_yearly" ns="http://fedramp.gov/ns/oscal" value="false" class="rev5-d" />
+      </add>
+    </alter>
+    <alter control-id="sr-5">
+      <add>
+        <prop name="assess_yearly" ns="http://fedramp.gov/ns/oscal" value="false" class="rev5-b" />
+      </add>
+      <add>
+        <prop name="assess_yearly" ns="http://fedramp.gov/ns/oscal" value="false" class="rev5-c" />
+      </add>
+      <add>
+        <prop name="assess_yearly" ns="http://fedramp.gov/ns/oscal" value="false" class="rev5-d" />
+      </add>
+    </alter>
+    <alter control-id="sr-6">
+      <add>
+        <prop name="assess_yearly" ns="http://fedramp.gov/ns/oscal" value="false" class="rev5-b" />
+      </add>
+      <add>
+        <prop name="assess_yearly" ns="http://fedramp.gov/ns/oscal" value="false" class="rev5-c" />
+      </add>
+      <add>
+        <prop name="assess_yearly" ns="http://fedramp.gov/ns/oscal" value="false" class="rev5-d" />
+      </add>
+    </alter>
+    <alter control-id="sr-9">
+      <add>
+        <prop name="assess_yearly" ns="http://fedramp.gov/ns/oscal" value="false" class="rev5-b" />
+      </add>
+      <add>
+        <prop name="assess_yearly" ns="http://fedramp.gov/ns/oscal" value="false" class="rev5-c" />
+      </add>
+      <add>
+        <prop name="assess_yearly" ns="http://fedramp.gov/ns/oscal" value="false" class="rev5-d" />
+      </add>
+    </alter>
+    <alter control-id="sr-9.1">
+      <add>
+        <prop name="assess_yearly" ns="http://fedramp.gov/ns/oscal" value="false" class="rev5-b" />
+      </add>
+      <add>
+        <prop name="assess_yearly" ns="http://fedramp.gov/ns/oscal" value="false" class="rev5-c" />
+      </add>
+      <add>
+        <prop name="assess_yearly" ns="http://fedramp.gov/ns/oscal" value="false" class="rev5-d" />
+      </add>
+    </alter>
+    <alter control-id="sr-10">
+      <add>
+        <prop name="assess_yearly" ns="http://fedramp.gov/ns/oscal" value="false" class="rev5-b" />
+      </add>
+      <add>
+        <prop name="assess_yearly" ns="http://fedramp.gov/ns/oscal" value="false" class="rev5-c" />
+      </add>
+      <add>
+        <prop name="assess_yearly" ns="http://fedramp.gov/ns/oscal" value="false" class="rev5-d" />
+      </add>
+    </alter>
+    <alter control-id="sr-11">
+      <add>
+        <prop name="assess_yearly" ns="http://fedramp.gov/ns/oscal" value="false" class="rev5-b" />
+      </add>
+      <add>
+        <prop name="assess_yearly" ns="http://fedramp.gov/ns/oscal" value="false" class="rev5-c" />
+      </add>
+      <add>
+        <prop name="assess_yearly" ns="http://fedramp.gov/ns/oscal" value="false" class="rev5-d" />
+      </add>
+    </alter>
+    <alter control-id="sr-11.1">
+      <add>
+        <prop name="assess_yearly" ns="http://fedramp.gov/ns/oscal" value="false" class="rev5-b" />
+      </add>
+      <add>
+        <prop name="assess_yearly" ns="http://fedramp.gov/ns/oscal" value="false" class="rev5-c" />
+      </add>
+      <add>
+        <prop name="assess_yearly" ns="http://fedramp.gov/ns/oscal" value="false" class="rev5-d" />
+      </add>
+    </alter>
+    <alter control-id="sr-11.2">
+      <add>
+        <prop name="assess_yearly" ns="http://fedramp.gov/ns/oscal" value="false" class="rev5-b" />
+      </add>
+      <add>
+        <prop name="assess_yearly" ns="http://fedramp.gov/ns/oscal" value="false" class="rev5-c" />
+      </add>
+      <add>
+        <prop name="assess_yearly" ns="http://fedramp.gov/ns/oscal" value="false" class="rev5-d" />
+      </add>
+    </alter>
+    <alter control-id="sr-12">
+      <add>
+        <prop name="assess_yearly" ns="http://fedramp.gov/ns/oscal" value="false" class="rev5-b" />
+      </add>
+      <add>
+        <prop name="assess_yearly" ns="http://fedramp.gov/ns/oscal" value="false" class="rev5-c" />
+      </add>
+      <add>
+        <prop name="assess_yearly" ns="http://fedramp.gov/ns/oscal" value="false" class="rev5-d" />
+      </add>
+    </alter>
+    <alter control-id="at-1">
+      <add>
+        <prop name="assess_yearly" ns="http://fedramp.gov/ns/oscal" value="false" class="rev5-b" />
+      </add>
+      <add>
+        <prop name="assess_yearly" ns="http://fedramp.gov/ns/oscal" value="false" class="rev5-c" />
+      </add>
+      <add>
+        <prop name="assess_yearly" ns="http://fedramp.gov/ns/oscal" value="false" class="rev5-d" />
+      </add>
+    </alter>
+    <alter control-id="at-2">
+      <add>
+        <prop name="assess_yearly" ns="http://fedramp.gov/ns/oscal" value="false" class="rev5-b" />
+      </add>
+      <add>
+        <prop name="assess_yearly" ns="http://fedramp.gov/ns/oscal" value="false" class="rev5-c" />
+      </add>
+      <add>
+        <prop name="assess_yearly" ns="http://fedramp.gov/ns/oscal" value="false" class="rev5-d" />
+      </add>
+    </alter>
+    <alter control-id="at-2.2">
+      <add>
+        <prop name="assess_yearly" ns="http://fedramp.gov/ns/oscal" value="false" class="rev5-b" />
+      </add>
+      <add>
+        <prop name="assess_yearly" ns="http://fedramp.gov/ns/oscal" value="false" class="rev5-c" />
+      </add>
+      <add>
+        <prop name="assess_yearly" ns="http://fedramp.gov/ns/oscal" value="false" class="rev5-d" />
+      </add>
+    </alter>
+    <alter control-id="at-2.3">
+      <add>
+        <prop name="assess_yearly" ns="http://fedramp.gov/ns/oscal" value="false" class="rev5-b" />
+      </add>
+      <add>
+        <prop name="assess_yearly" ns="http://fedramp.gov/ns/oscal" value="false" class="rev5-c" />
+      </add>
+      <add>
+        <prop name="assess_yearly" ns="http://fedramp.gov/ns/oscal" value="false" class="rev5-d" />
+      </add>
+    </alter>
+    <alter control-id="at-3">
+      <add>
+        <prop name="assess_yearly" ns="http://fedramp.gov/ns/oscal" value="false" class="rev5-b" />
+      </add>
+      <add>
+        <prop name="assess_yearly" ns="http://fedramp.gov/ns/oscal" value="false" class="rev5-c" />
+      </add>
+      <add>
+        <prop name="assess_yearly" ns="http://fedramp.gov/ns/oscal" value="false" class="rev5-d" />
+      </add>
+    </alter>
+    <alter control-id="at-4">
+      <add>
+        <prop name="assess_yearly" ns="http://fedramp.gov/ns/oscal" value="false" class="rev5-b" />
+      </add>
+      <add>
+        <prop name="assess_yearly" ns="http://fedramp.gov/ns/oscal" value="false" class="rev5-c" />
+      </add>
+      <add>
+        <prop name="assess_yearly" ns="http://fedramp.gov/ns/oscal" value="false" class="rev5-d" />
+      </add>
+    </alter>
+    <alter control-id="mp-1">
+      <add>
+        <prop name="assess_yearly" ns="http://fedramp.gov/ns/oscal" value="false" class="rev5-b" />
+      </add>
+      <add>
+        <prop name="assess_yearly" ns="http://fedramp.gov/ns/oscal" value="false" class="rev5-c" />
+      </add>
+      <add>
+        <prop name="assess_yearly" ns="http://fedramp.gov/ns/oscal" value="false" class="rev5-d" />
+      </add>
+    </alter>
+    <alter control-id="mp-2">
+      <add>
+        <prop name="assess_yearly" ns="http://fedramp.gov/ns/oscal" value="false" class="rev5-b" />
+      </add>
+      <add>
+        <prop name="assess_yearly" ns="http://fedramp.gov/ns/oscal" value="false" class="rev5-c" />
+      </add>
+      <add>
+        <prop name="assess_yearly" ns="http://fedramp.gov/ns/oscal" value="false" class="rev5-d" />
+      </add>
+    </alter>
+    <alter control-id="mp-3">
+      <add>
+        <prop name="assess_yearly" ns="http://fedramp.gov/ns/oscal" value="false" class="rev5-b" />
+      </add>
+      <add>
+        <prop name="assess_yearly" ns="http://fedramp.gov/ns/oscal" value="false" class="rev5-c" />
+      </add>
+      <add>
+        <prop name="assess_yearly" ns="http://fedramp.gov/ns/oscal" value="false" class="rev5-d" />
+      </add>
+    </alter>
+    <alter control-id="mp-4">
+      <add>
+        <prop name="assess_yearly" ns="http://fedramp.gov/ns/oscal" value="false" class="rev5-b" />
+      </add>
+      <add>
+        <prop name="assess_yearly" ns="http://fedramp.gov/ns/oscal" value="false" class="rev5-c" />
+      </add>
+      <add>
+        <prop name="assess_yearly" ns="http://fedramp.gov/ns/oscal" value="false" class="rev5-d" />
+      </add>
+    </alter>
+    <alter control-id="mp-5">
+      <add>
+        <prop name="assess_yearly" ns="http://fedramp.gov/ns/oscal" value="false" class="rev5-b" />
+      </add>
+      <add>
+        <prop name="assess_yearly" ns="http://fedramp.gov/ns/oscal" value="false" class="rev5-c" />
+      </add>
+      <add>
+        <prop name="assess_yearly" ns="http://fedramp.gov/ns/oscal" value="false" class="rev5-d" />
+      </add>
+    </alter>
+    <alter control-id="mp-6">
+      <add>
+        <prop name="assess_yearly" ns="http://fedramp.gov/ns/oscal" value="false" class="rev5-b" />
+      </add>
+      <add>
+        <prop name="assess_yearly" ns="http://fedramp.gov/ns/oscal" value="false" class="rev5-c" />
+      </add>
+      <add>
+        <prop name="assess_yearly" ns="http://fedramp.gov/ns/oscal" value="false" class="rev5-d" />
+      </add>
+    </alter>
+    <alter control-id="mp-6.1">
+      <add>
+        <prop name="assess_yearly" ns="http://fedramp.gov/ns/oscal" value="false" class="rev5-b" />
+      </add>
+      <add>
+        <prop name="assess_yearly" ns="http://fedramp.gov/ns/oscal" value="false" class="rev5-c" />
+      </add>
+      <add>
+        <prop name="assess_yearly" ns="http://fedramp.gov/ns/oscal" value="false" class="rev5-d" />
+      </add>
+    </alter>
+    <alter control-id="mp-6.2">
+      <add>
+        <prop name="assess_yearly" ns="http://fedramp.gov/ns/oscal" value="false" class="rev5-b" />
+      </add>
+      <add>
+        <prop name="assess_yearly" ns="http://fedramp.gov/ns/oscal" value="false" class="rev5-c" />
+      </add>
+      <add>
+        <prop name="assess_yearly" ns="http://fedramp.gov/ns/oscal" value="false" class="rev5-d" />
+      </add>
+    </alter>
+    <alter control-id="mp-6.3">
+      <add>
+        <prop name="assess_yearly" ns="http://fedramp.gov/ns/oscal" value="false" class="rev5-b" />
+      </add>
+      <add>
+        <prop name="assess_yearly" ns="http://fedramp.gov/ns/oscal" value="false" class="rev5-c" />
+      </add>
+      <add>
+        <prop name="assess_yearly" ns="http://fedramp.gov/ns/oscal" value="false" class="rev5-d" />
+      </add>
+    </alter>
+    <alter control-id="mp-7">
+      <add>
+        <prop name="assess_yearly" ns="http://fedramp.gov/ns/oscal" value="false" class="rev5-b" />
+      </add>
+      <add>
+        <prop name="assess_yearly" ns="http://fedramp.gov/ns/oscal" value="false" class="rev5-c" />
+      </add>
+      <add>
+        <prop name="assess_yearly" ns="http://fedramp.gov/ns/oscal" value="false" class="rev5-d" />
+      </add>
+    </alter>
+    <alter control-id="pe-1">
+      <add>
+        <prop name="assess_yearly" ns="http://fedramp.gov/ns/oscal" value="false" class="rev5-b" />
+      </add>
+      <add>
+        <prop name="assess_yearly" ns="http://fedramp.gov/ns/oscal" value="false" class="rev5-c" />
+      </add>
+      <add>
+        <prop name="assess_yearly" ns="http://fedramp.gov/ns/oscal" value="false" class="rev5-d" />
+      </add>
+    </alter>
+    <alter control-id="pe-2">
+      <add>
+        <prop name="assess_yearly" ns="http://fedramp.gov/ns/oscal" value="false" class="rev5-b" />
+      </add>
+      <add>
+        <prop name="assess_yearly" ns="http://fedramp.gov/ns/oscal" value="false" class="rev5-c" />
+      </add>
+      <add>
+        <prop name="assess_yearly" ns="http://fedramp.gov/ns/oscal" value="false" class="rev5-d" />
+      </add>
+    </alter>
+    <alter control-id="pe-3">
+      <add>
+        <prop name="assess_yearly" ns="http://fedramp.gov/ns/oscal" value="true" class="rev5-b" />
+      </add>
+      <add>
+        <prop name="assess_yearly" ns="http://fedramp.gov/ns/oscal" value="true" class="rev5-c" />
+      </add>
+      <add>
+        <prop name="assess_yearly" ns="http://fedramp.gov/ns/oscal" value="true" class="rev5-d" />
+      </add>
+    </alter>
+    <alter control-id="pe-3.1">
+      <add>
+        <prop name="assess_yearly" ns="http://fedramp.gov/ns/oscal" value="false" class="rev5-b" />
+      </add>
+      <add>
+        <prop name="assess_yearly" ns="http://fedramp.gov/ns/oscal" value="false" class="rev5-c" />
+      </add>
+      <add>
+        <prop name="assess_yearly" ns="http://fedramp.gov/ns/oscal" value="false" class="rev5-d" />
+      </add>
+    </alter>
+    <alter control-id="pe-4">
+      <add>
+        <prop name="assess_yearly" ns="http://fedramp.gov/ns/oscal" value="false" class="rev5-b" />
+      </add>
+      <add>
+        <prop name="assess_yearly" ns="http://fedramp.gov/ns/oscal" value="false" class="rev5-c" />
+      </add>
+      <add>
+        <prop name="assess_yearly" ns="http://fedramp.gov/ns/oscal" value="false" class="rev5-d" />
+      </add>
+    </alter>
+    <alter control-id="pe-5">
+      <add>
+        <prop name="assess_yearly" ns="http://fedramp.gov/ns/oscal" value="false" class="rev5-b" />
+      </add>
+      <add>
+        <prop name="assess_yearly" ns="http://fedramp.gov/ns/oscal" value="false" class="rev5-c" />
+      </add>
+      <add>
+        <prop name="assess_yearly" ns="http://fedramp.gov/ns/oscal" value="false" class="rev5-d" />
+      </add>
+    </alter>
+    <alter control-id="pe-6">
+      <add>
+        <prop name="assess_yearly" ns="http://fedramp.gov/ns/oscal" value="false" class="rev5-b" />
+      </add>
+      <add>
+        <prop name="assess_yearly" ns="http://fedramp.gov/ns/oscal" value="false" class="rev5-c" />
+      </add>
+      <add>
+        <prop name="assess_yearly" ns="http://fedramp.gov/ns/oscal" value="false" class="rev5-d" />
+      </add>
+    </alter>
+    <alter control-id="pe-6.1">
+      <add>
+        <prop name="assess_yearly" ns="http://fedramp.gov/ns/oscal" value="false" class="rev5-b" />
+      </add>
+      <add>
+        <prop name="assess_yearly" ns="http://fedramp.gov/ns/oscal" value="false" class="rev5-c" />
+      </add>
+      <add>
+        <prop name="assess_yearly" ns="http://fedramp.gov/ns/oscal" value="false" class="rev5-d" />
+      </add>
+    </alter>
+    <alter control-id="pe-6.4">
+      <add>
+        <prop name="assess_yearly" ns="http://fedramp.gov/ns/oscal" value="false" class="rev5-b" />
+      </add>
+      <add>
+        <prop name="assess_yearly" ns="http://fedramp.gov/ns/oscal" value="false" class="rev5-c" />
+      </add>
+      <add>
+        <prop name="assess_yearly" ns="http://fedramp.gov/ns/oscal" value="false" class="rev5-d" />
+      </add>
+    </alter>
+    <alter control-id="pe-8">
+      <add>
+        <prop name="assess_yearly" ns="http://fedramp.gov/ns/oscal" value="false" class="rev5-b" />
+      </add>
+      <add>
+        <prop name="assess_yearly" ns="http://fedramp.gov/ns/oscal" value="false" class="rev5-c" />
+      </add>
+      <add>
+        <prop name="assess_yearly" ns="http://fedramp.gov/ns/oscal" value="false" class="rev5-d" />
+      </add>
+    </alter>
+    <alter control-id="pe-8.1">
+      <add>
+        <prop name="assess_yearly" ns="http://fedramp.gov/ns/oscal" value="false" class="rev5-b" />
+      </add>
+      <add>
+        <prop name="assess_yearly" ns="http://fedramp.gov/ns/oscal" value="false" class="rev5-c" />
+      </add>
+      <add>
+        <prop name="assess_yearly" ns="http://fedramp.gov/ns/oscal" value="false" class="rev5-d" />
+      </add>
+    </alter>
+    <alter control-id="pe-9">
+      <add>
+        <prop name="assess_yearly" ns="http://fedramp.gov/ns/oscal" value="false" class="rev5-b" />
+      </add>
+      <add>
+        <prop name="assess_yearly" ns="http://fedramp.gov/ns/oscal" value="false" class="rev5-c" />
+      </add>
+      <add>
+        <prop name="assess_yearly" ns="http://fedramp.gov/ns/oscal" value="false" class="rev5-d" />
+      </add>
+    </alter>
+    <alter control-id="pe-10">
+      <add>
+        <prop name="assess_yearly" ns="http://fedramp.gov/ns/oscal" value="false" class="rev5-b" />
+      </add>
+      <add>
+        <prop name="assess_yearly" ns="http://fedramp.gov/ns/oscal" value="false" class="rev5-c" />
+      </add>
+      <add>
+        <prop name="assess_yearly" ns="http://fedramp.gov/ns/oscal" value="false" class="rev5-d" />
+      </add>
+    </alter>
+    <alter control-id="pe-11">
+      <add>
+        <prop name="assess_yearly" ns="http://fedramp.gov/ns/oscal" value="false" class="rev5-b" />
+      </add>
+      <add>
+        <prop name="assess_yearly" ns="http://fedramp.gov/ns/oscal" value="false" class="rev5-c" />
+      </add>
+      <add>
+        <prop name="assess_yearly" ns="http://fedramp.gov/ns/oscal" value="false" class="rev5-d" />
+      </add>
+    </alter>
+    <alter control-id="pe-11.1">
+      <add>
+        <prop name="assess_yearly" ns="http://fedramp.gov/ns/oscal" value="false" class="rev5-b" />
+      </add>
+      <add>
+        <prop name="assess_yearly" ns="http://fedramp.gov/ns/oscal" value="false" class="rev5-c" />
+      </add>
+      <add>
+        <prop name="assess_yearly" ns="http://fedramp.gov/ns/oscal" value="false" class="rev5-d" />
+      </add>
+    </alter>
+    <alter control-id="pe-12">
+      <add>
+        <prop name="assess_yearly" ns="http://fedramp.gov/ns/oscal" value="false" class="rev5-b" />
+      </add>
+      <add>
+        <prop name="assess_yearly" ns="http://fedramp.gov/ns/oscal" value="false" class="rev5-c" />
+      </add>
+      <add>
+        <prop name="assess_yearly" ns="http://fedramp.gov/ns/oscal" value="false" class="rev5-d" />
+      </add>
+    </alter>
+    <alter control-id="pe-13">
+      <add>
+        <prop name="assess_yearly" ns="http://fedramp.gov/ns/oscal" value="false" class="rev5-b" />
+      </add>
+      <add>
+        <prop name="assess_yearly" ns="http://fedramp.gov/ns/oscal" value="false" class="rev5-c" />
+      </add>
+      <add>
+        <prop name="assess_yearly" ns="http://fedramp.gov/ns/oscal" value="false" class="rev5-d" />
+      </add>
+    </alter>
+    <alter control-id="pe-13.1">
+      <add>
+        <prop name="assess_yearly" ns="http://fedramp.gov/ns/oscal" value="false" class="rev5-b" />
+      </add>
+      <add>
+        <prop name="assess_yearly" ns="http://fedramp.gov/ns/oscal" value="false" class="rev5-c" />
+      </add>
+      <add>
+        <prop name="assess_yearly" ns="http://fedramp.gov/ns/oscal" value="false" class="rev5-d" />
+      </add>
+    </alter>
+    <alter control-id="pe-13.2">
+      <add>
+        <prop name="assess_yearly" ns="http://fedramp.gov/ns/oscal" value="false" class="rev5-b" />
+      </add>
+      <add>
+        <prop name="assess_yearly" ns="http://fedramp.gov/ns/oscal" value="false" class="rev5-c" />
+      </add>
+      <add>
+        <prop name="assess_yearly" ns="http://fedramp.gov/ns/oscal" value="false" class="rev5-d" />
+      </add>
+    </alter>
+    <alter control-id="pe-14">
+      <add>
+        <prop name="assess_yearly" ns="http://fedramp.gov/ns/oscal" value="false" class="rev5-b" />
+      </add>
+      <add>
+        <prop name="assess_yearly" ns="http://fedramp.gov/ns/oscal" value="false" class="rev5-c" />
+      </add>
+      <add>
+        <prop name="assess_yearly" ns="http://fedramp.gov/ns/oscal" value="false" class="rev5-d" />
+      </add>
+    </alter>
+    <alter control-id="pe-14.2">
+      <add>
+        <prop name="assess_yearly" ns="http://fedramp.gov/ns/oscal" value="false" class="rev5-b" />
+      </add>
+      <add>
+        <prop name="assess_yearly" ns="http://fedramp.gov/ns/oscal" value="false" class="rev5-c" />
+      </add>
+      <add>
+        <prop name="assess_yearly" ns="http://fedramp.gov/ns/oscal" value="false" class="rev5-d" />
+      </add>
+    </alter>
+    <alter control-id="pe-15">
+      <add>
+        <prop name="assess_yearly" ns="http://fedramp.gov/ns/oscal" value="false" class="rev5-b" />
+      </add>
+      <add>
+        <prop name="assess_yearly" ns="http://fedramp.gov/ns/oscal" value="false" class="rev5-c" />
+      </add>
+      <add>
+        <prop name="assess_yearly" ns="http://fedramp.gov/ns/oscal" value="false" class="rev5-d" />
+      </add>
+    </alter>
+    <alter control-id="pe-15.1">
+      <add>
+        <prop name="assess_yearly" ns="http://fedramp.gov/ns/oscal" value="false" class="rev5-b" />
+      </add>
+      <add>
+        <prop name="assess_yearly" ns="http://fedramp.gov/ns/oscal" value="false" class="rev5-c" />
+      </add>
+      <add>
+        <prop name="assess_yearly" ns="http://fedramp.gov/ns/oscal" value="false" class="rev5-d" />
+      </add>
+    </alter>
+    <alter control-id="pe-16">
+      <add>
+        <prop name="assess_yearly" ns="http://fedramp.gov/ns/oscal" value="false" class="rev5-b" />
+      </add>
+      <add>
+        <prop name="assess_yearly" ns="http://fedramp.gov/ns/oscal" value="false" class="rev5-c" />
+      </add>
+      <add>
+        <prop name="assess_yearly" ns="http://fedramp.gov/ns/oscal" value="false" class="rev5-d" />
+      </add>
+    </alter>
+    <alter control-id="pe-17">
+      <add>
+        <prop name="assess_yearly" ns="http://fedramp.gov/ns/oscal" value="false" class="rev5-b" />
+      </add>
+      <add>
+        <prop name="assess_yearly" ns="http://fedramp.gov/ns/oscal" value="false" class="rev5-c" />
+      </add>
+      <add>
+        <prop name="assess_yearly" ns="http://fedramp.gov/ns/oscal" value="false" class="rev5-d" />
+      </add>
+    </alter>
+    <alter control-id="pe-18">
+      <add>
+        <prop name="assess_yearly" ns="http://fedramp.gov/ns/oscal" value="false" class="rev5-b" />
+      </add>
+      <add>
+        <prop name="assess_yearly" ns="http://fedramp.gov/ns/oscal" value="false" class="rev5-c" />
+      </add>
+      <add>
+        <prop name="assess_yearly" ns="http://fedramp.gov/ns/oscal" value="false" class="rev5-d" />
+      </add>
+    </alter>
+    <alter control-id="pl-1">
+      <add>
+        <prop name="assess_yearly" ns="http://fedramp.gov/ns/oscal" value="false" class="rev5-b" />
+      </add>
+      <add>
+        <prop name="assess_yearly" ns="http://fedramp.gov/ns/oscal" value="false" class="rev5-c" />
+      </add>
+      <add>
+        <prop name="assess_yearly" ns="http://fedramp.gov/ns/oscal" value="false" class="rev5-d" />
+      </add>
+    </alter>
+    <alter control-id="pl-2">
+      <add>
+        <prop name="assess_yearly" ns="http://fedramp.gov/ns/oscal" value="false" class="rev5-b" />
+      </add>
+      <add>
+        <prop name="assess_yearly" ns="http://fedramp.gov/ns/oscal" value="false" class="rev5-c" />
+      </add>
+      <add>
+        <prop name="assess_yearly" ns="http://fedramp.gov/ns/oscal" value="false" class="rev5-d" />
+      </add>
+    </alter>
+    <alter control-id="pl-4">
+      <add>
+        <prop name="assess_yearly" ns="http://fedramp.gov/ns/oscal" value="false" class="rev5-b" />
+      </add>
+      <add>
+        <prop name="assess_yearly" ns="http://fedramp.gov/ns/oscal" value="false" class="rev5-c" />
+      </add>
+      <add>
+        <prop name="assess_yearly" ns="http://fedramp.gov/ns/oscal" value="false" class="rev5-d" />
+      </add>
+    </alter>
+    <alter control-id="pl-4.1">
+      <add>
+        <prop name="assess_yearly" ns="http://fedramp.gov/ns/oscal" value="false" class="rev5-b" />
+      </add>
+      <add>
+        <prop name="assess_yearly" ns="http://fedramp.gov/ns/oscal" value="false" class="rev5-c" />
+      </add>
+      <add>
+        <prop name="assess_yearly" ns="http://fedramp.gov/ns/oscal" value="false" class="rev5-d" />
+      </add>
+    </alter>
+    <alter control-id="pl-8">
+      <add>
+        <prop name="assess_yearly" ns="http://fedramp.gov/ns/oscal" value="false" class="rev5-b" />
+      </add>
+      <add>
+        <prop name="assess_yearly" ns="http://fedramp.gov/ns/oscal" value="false" class="rev5-c" />
+      </add>
+      <add>
+        <prop name="assess_yearly" ns="http://fedramp.gov/ns/oscal" value="false" class="rev5-d" />
+      </add>
+    </alter>
+    <alter control-id="pl-10">
+      <add>
+        <prop name="assess_yearly" ns="http://fedramp.gov/ns/oscal" value="false" class="rev5-b" />
+      </add>
+      <add>
+        <prop name="assess_yearly" ns="http://fedramp.gov/ns/oscal" value="false" class="rev5-c" />
+      </add>
+      <add>
+        <prop name="assess_yearly" ns="http://fedramp.gov/ns/oscal" value="false" class="rev5-d" />
+      </add>
+    </alter>
+    <alter control-id="pl-11">
+      <add>
+        <prop name="assess_yearly" ns="http://fedramp.gov/ns/oscal" value="false" class="rev5-b" />
+      </add>
+      <add>
+        <prop name="assess_yearly" ns="http://fedramp.gov/ns/oscal" value="false" class="rev5-c" />
+      </add>
+      <add>
+        <prop name="assess_yearly" ns="http://fedramp.gov/ns/oscal" value="false" class="rev5-d" />
       </add>
     </alter>
   </modify>
   <back-matter>
-    <resource uuid="28916eb7-9359-44db-bc1c-f66ceeff876e">
+    <resource uuid="28618de5-22ab-4b52-92a4-0bf01a80c4ae">
       <title>NIST SP 800-53 Revision 5</title>
       <rlink href="https://raw.githubusercontent.com/usnistgov/oscal-content/refs/heads/main/nist.gov/SP800-53/rev5/json/NIST_SP-800-53_rev5_catalog.json" media-type="application/json" />
     </resource>

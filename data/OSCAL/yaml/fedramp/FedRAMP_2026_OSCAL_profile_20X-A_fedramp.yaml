@@ -1,10 +1,10 @@
 profile:
-  uuid: 2e001dfa-9f21-46d3-a73f-81d992c15c59
+  uuid: 79df6038-0c69-4a03-a5ef-e457d22827fe
   metadata:
     title: "FedRAMP 20X \u2014 Class A"
-    published: '2026-11-02T00:00:00Z'
-    last-modified: '2026-11-17T04:10:57Z'
-    version: 2026.11.02.01
+    published: '2026-12-03T00:00:00Z'
+    last-modified: '2026-12-08T05:56:04Z'
+    version: CR26.v33
     oscal-version: 1.2.3
     props:
     - name: presentation-id
@@ -15,11 +15,20 @@ profile:
       rel: canonical
     - href: https://www.fedramp.gov/2026/
       rel: alternate
-    remarks: Acquired 2026-11-06T14:54:09Z
+    remarks: Acquired 2026-12-08T05:46:38Z
   imports:
-  - href: '#ad73d23c-e0bb-4a8b-8ac8-f5ac900b4744'
+  - href: '#c924e2ef-0aa9-41e8-b8cb-d0604f3377f9'
     include-controls:
     - with-ids:
+      - AFC-FRP-CDS
+      - AFC-FRP-COR
+      - AFC-FRP-ERT
+      - AFC-FRP-PNT
+      - AFC-FRP-RPM
+      - AFC-FRP-RQA
+      - AFC-FRP-UFS
+      - AFC-FRP-VRE
+      - IEC-FRP-ORV
       - MKT-FRP-SOF
       - REC-FRP-DRD
       - REC-FRP-FOC
@@ -30,7 +39,7 @@ profile:
     as-is: true
   back-matter:
     resources:
-    - uuid: ad73d23c-e0bb-4a8b-8ac8-f5ac900b4744
+    - uuid: c924e2ef-0aa9-41e8-b8cb-d0604f3377f9
       title: FedRAMP Consolidated Rules OSCAL Catalog
       rlinks:
       - href: ../FedRAMP_2026_OSCAL_catalog.yaml

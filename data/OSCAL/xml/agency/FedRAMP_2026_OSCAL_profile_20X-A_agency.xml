@@ -1,18 +1,18 @@
-<profile xmlns="http://csrc.nist.gov/ns/oscal/1.0" uuid="d61c3cba-b06b-48fe-af00-99339debaec1">
+<profile xmlns="http://csrc.nist.gov/ns/oscal/1.0" uuid="f60685a4-a10a-4155-bbec-0fe1fffa5841">
   <metadata>
     <title>FedRAMP 20X — Class A</title>
-    <published>2026-11-02T00:00:00Z</published>
-    <last-modified>2026-11-17T04:10:56Z</last-modified>
-    <version>2026.11.02.01</version>
+    <published>2026-12-03T00:00:00Z</published>
+    <last-modified>2026-12-08T05:55:59Z</last-modified>
+    <version>CR26.v33</version>
     <oscal-version>1.2.3</oscal-version>
     <prop name="presentation-id" ns="http://cybercraft.app/ns/oscal" value="fedramp-cr26" />
     <link href="https://raw.githubusercontent.com/FedRAMP/rules/main/fedramp-consolidated-rules.json" rel="canonical" />
     <link href="https://www.fedramp.gov/2026/" rel="alternate" />
     <remarks>
-      <p>Acquired 2026-11-06T14:54:09Z</p>
+      <p>Acquired 2026-12-08T05:46:38Z</p>
     </remarks>
   </metadata>
-  <import href="#d156ea4b-7743-4d9a-a518-1515ca6aaf0e">
+  <import href="#58346e82-0647-47b9-9639-a6ccfd96de0a">
     <include-controls>
       <with-id>AGU-AGC-AIP</with-id>
       <with-id>AGU-AGC-GRC</with-id>
@@ -40,7 +40,7 @@
     <as-is>true</as-is>
   </merge>
   <back-matter>
-    <resource uuid="d156ea4b-7743-4d9a-a518-1515ca6aaf0e">
+    <resource uuid="58346e82-0647-47b9-9639-a6ccfd96de0a">
       <title>FedRAMP Consolidated Rules OSCAL Catalog</title>
       <rlink href="../FedRAMP_2026_OSCAL_catalog.xml" media-type="application/xml" />
     </resource>

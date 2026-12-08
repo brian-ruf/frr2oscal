@@ -1,18 +1,18 @@
-<profile xmlns="http://csrc.nist.gov/ns/oscal/1.0" uuid="1b603f0d-8279-47aa-bc2e-d1d51b7f9f27">
+<profile xmlns="http://csrc.nist.gov/ns/oscal/1.0" uuid="20202438-cf49-4ddb-9e5e-84d8d07b6a10">
   <metadata>
     <title>FedRAMP Rev 5 — Class C</title>
-    <published>2026-11-02T00:00:00Z</published>
-    <last-modified>2026-11-17T04:10:56Z</last-modified>
-    <version>2026.11.02.01</version>
+    <published>2026-12-03T00:00:00Z</published>
+    <last-modified>2026-12-08T05:56:00Z</last-modified>
+    <version>CR26.v33</version>
     <oscal-version>1.2.3</oscal-version>
     <prop name="presentation-id" ns="http://cybercraft.app/ns/oscal" value="fedramp-cr26" />
     <link href="https://raw.githubusercontent.com/FedRAMP/rules/main/fedramp-consolidated-rules.json" rel="canonical" />
     <link href="https://www.fedramp.gov/2026/" rel="alternate" />
     <remarks>
-      <p>Acquired 2026-11-06T14:54:09Z</p>
+      <p>Acquired 2026-12-08T05:46:38Z</p>
     </remarks>
   </metadata>
-  <import href="#9aa4612b-b738-4e2f-ae62-6c325439e4c9">
+  <import href="#61bd6bf0-589d-4a49-9813-a96602ffbcc5">
     <include-controls>
       <with-id>AFC-FRP-CDS</with-id>
       <with-id>AFC-FRP-COR</with-id>
@@ -32,7 +32,7 @@
       <with-id>VER-FRP-ARP</with-id>
     </include-controls>
   </import>
-  <import href="#3e8801cf-f590-4bdb-8a48-7425c1eb58ed">
+  <import href="#83ac62ce-6a54-45ad-a651-84f7efa57b6e">
     <include-controls>
       <with-id>ac-1</with-id>
       <with-id>ac-11</with-id>
@@ -369,6 +369,831 @@
     <set-parameter param-id="sa-09.05_odp.03">
       <value>all federal customer data</value>
     </set-parameter>
+    <alter control-id="ac-6.1">
+      <add>
+        <prop name="force" ns="http://fedramp.gov/ns/oscal" value="MUST" />
+      </add>
+    </alter>
+    <alter control-id="ac-20">
+      <add>
+        <prop name="force" ns="http://fedramp.gov/ns/oscal" value="MUST" />
+      </add>
+    </alter>
+    <alter control-id="ac-6.2">
+      <add>
+        <prop name="force" ns="http://fedramp.gov/ns/oscal" value="MUST" />
+      </add>
+    </alter>
+    <alter control-id="ac-6.8">
+      <add>
+        <prop name="force" ns="http://fedramp.gov/ns/oscal" value="MAY" />
+      </add>
+    </alter>
+    <alter control-id="ac-1">
+      <add>
+        <prop name="force" ns="http://fedramp.gov/ns/oscal" value="MUST" />
+      </add>
+    </alter>
+    <alter control-id="ac-2">
+      <add>
+        <prop name="force" ns="http://fedramp.gov/ns/oscal" value="MUST" />
+      </add>
+    </alter>
+    <alter control-id="ac-2.1">
+      <add>
+        <prop name="force" ns="http://fedramp.gov/ns/oscal" value="MUST" />
+      </add>
+    </alter>
+    <alter control-id="ac-2.2">
+      <add>
+        <prop name="force" ns="http://fedramp.gov/ns/oscal" value="MUST" />
+      </add>
+    </alter>
+    <alter control-id="ac-2.3">
+      <add>
+        <prop name="force" ns="http://fedramp.gov/ns/oscal" value="MUST" />
+      </add>
+    </alter>
+    <alter control-id="ac-2.4">
+      <add>
+        <prop name="force" ns="http://fedramp.gov/ns/oscal" value="MUST" />
+      </add>
+    </alter>
+    <alter control-id="ac-2.5">
+      <add>
+        <prop name="force" ns="http://fedramp.gov/ns/oscal" value="MUST" />
+      </add>
+    </alter>
+    <alter control-id="ac-2.7">
+      <add>
+        <prop name="force" ns="http://fedramp.gov/ns/oscal" value="MUST" />
+      </add>
+    </alter>
+    <alter control-id="ac-2.9">
+      <add>
+        <prop name="force" ns="http://fedramp.gov/ns/oscal" value="MUST" />
+      </add>
+    </alter>
+    <alter control-id="ac-2.11">
+      <add>
+        <prop name="force" ns="http://fedramp.gov/ns/oscal" value="MAY" />
+      </add>
+    </alter>
+    <alter control-id="ac-2.12">
+      <add>
+        <prop name="force" ns="http://fedramp.gov/ns/oscal" value="MUST" />
+      </add>
+    </alter>
+    <alter control-id="ac-2.13">
+      <add>
+        <prop name="force" ns="http://fedramp.gov/ns/oscal" value="MUST" />
+      </add>
+    </alter>
+    <alter control-id="ac-3">
+      <add>
+        <prop name="force" ns="http://fedramp.gov/ns/oscal" value="MUST" />
+      </add>
+    </alter>
+    <alter control-id="ac-4">
+      <add>
+        <prop name="force" ns="http://fedramp.gov/ns/oscal" value="MUST" />
+      </add>
+    </alter>
+    <alter control-id="ac-4.4">
+      <add>
+        <prop name="force" ns="http://fedramp.gov/ns/oscal" value="MAY" />
+      </add>
+    </alter>
+    <alter control-id="ac-4.21">
+      <add>
+        <prop name="force" ns="http://fedramp.gov/ns/oscal" value="MUST" />
+      </add>
+    </alter>
+    <alter control-id="ac-5">
+      <add>
+        <prop name="force" ns="http://fedramp.gov/ns/oscal" value="MUST" />
+      </add>
+    </alter>
+    <alter control-id="ac-6">
+      <add>
+        <prop name="force" ns="http://fedramp.gov/ns/oscal" value="MUST" />
+      </add>
+    </alter>
+    <alter control-id="ac-6.3">
+      <add>
+        <prop name="force" ns="http://fedramp.gov/ns/oscal" value="MAY" />
+      </add>
+    </alter>
+    <alter control-id="ac-6.5">
+      <add>
+        <prop name="force" ns="http://fedramp.gov/ns/oscal" value="MUST" />
+      </add>
+    </alter>
+    <alter control-id="ac-6.7">
+      <add>
+        <prop name="force" ns="http://fedramp.gov/ns/oscal" value="MUST" />
+      </add>
+    </alter>
+    <alter control-id="ac-6.9">
+      <add>
+        <prop name="force" ns="http://fedramp.gov/ns/oscal" value="MUST" />
+      </add>
+    </alter>
+    <alter control-id="ac-6.10">
+      <add>
+        <prop name="force" ns="http://fedramp.gov/ns/oscal" value="MUST" />
+      </add>
+    </alter>
+    <alter control-id="ac-7">
+      <add>
+        <prop name="force" ns="http://fedramp.gov/ns/oscal" value="MUST" />
+      </add>
+    </alter>
+    <alter control-id="ac-8">
+      <add>
+        <prop name="force" ns="http://fedramp.gov/ns/oscal" value="MUST" />
+      </add>
+    </alter>
+    <alter control-id="ac-10">
+      <add>
+        <prop name="force" ns="http://fedramp.gov/ns/oscal" value="MAY" />
+      </add>
+    </alter>
+    <alter control-id="ac-11">
+      <add>
+        <prop name="force" ns="http://fedramp.gov/ns/oscal" value="MUST" />
+      </add>
+    </alter>
+    <alter control-id="ac-11.1">
+      <add>
+        <prop name="force" ns="http://fedramp.gov/ns/oscal" value="MUST" />
+      </add>
+    </alter>
+    <alter control-id="ac-12">
+      <add>
+        <prop name="force" ns="http://fedramp.gov/ns/oscal" value="MUST" />
+      </add>
+    </alter>
+    <alter control-id="ac-14">
+      <add>
+        <prop name="force" ns="http://fedramp.gov/ns/oscal" value="MUST" />
+      </add>
+    </alter>
+    <alter control-id="ac-17">
+      <add>
+        <prop name="force" ns="http://fedramp.gov/ns/oscal" value="MUST" />
+      </add>
+    </alter>
+    <alter control-id="ac-17.1">
+      <add>
+        <prop name="force" ns="http://fedramp.gov/ns/oscal" value="MUST" />
+      </add>
+    </alter>
+    <alter control-id="ac-17.2">
+      <add>
+        <prop name="force" ns="http://fedramp.gov/ns/oscal" value="MUST" />
+      </add>
+    </alter>
+    <alter control-id="ac-17.3">
+      <add>
+        <prop name="force" ns="http://fedramp.gov/ns/oscal" value="MUST" />
+      </add>
+    </alter>
+    <alter control-id="ac-17.4">
+      <add>
+        <prop name="force" ns="http://fedramp.gov/ns/oscal" value="MUST" />
+      </add>
+    </alter>
+    <alter control-id="ac-18">
+      <add>
+        <prop name="force" ns="http://fedramp.gov/ns/oscal" value="MUST" />
+      </add>
+    </alter>
+    <alter control-id="ac-18.1">
+      <add>
+        <prop name="force" ns="http://fedramp.gov/ns/oscal" value="MUST" />
+      </add>
+    </alter>
+    <alter control-id="ac-18.3">
+      <add>
+        <prop name="force" ns="http://fedramp.gov/ns/oscal" value="MUST" />
+      </add>
+    </alter>
+    <alter control-id="ac-18.4">
+      <add>
+        <prop name="force" ns="http://fedramp.gov/ns/oscal" value="MAY" />
+      </add>
+    </alter>
+    <alter control-id="ac-18.5">
+      <add>
+        <prop name="force" ns="http://fedramp.gov/ns/oscal" value="MAY" />
+      </add>
+    </alter>
+    <alter control-id="ac-19">
+      <add>
+        <prop name="force" ns="http://fedramp.gov/ns/oscal" value="MUST" />
+      </add>
+    </alter>
+    <alter control-id="ac-19.5">
+      <add>
+        <prop name="force" ns="http://fedramp.gov/ns/oscal" value="MUST" />
+      </add>
+    </alter>
+    <alter control-id="ac-20.1">
+      <add>
+        <prop name="force" ns="http://fedramp.gov/ns/oscal" value="MUST" />
+      </add>
+    </alter>
+    <alter control-id="ac-20.2">
+      <add>
+        <prop name="force" ns="http://fedramp.gov/ns/oscal" value="MUST" />
+      </add>
+    </alter>
+    <alter control-id="ac-21">
+      <add>
+        <prop name="force" ns="http://fedramp.gov/ns/oscal" value="MUST" />
+      </add>
+    </alter>
+    <alter control-id="ac-22">
+      <add>
+        <prop name="force" ns="http://fedramp.gov/ns/oscal" value="MUST" />
+      </add>
+    </alter>
+    <alter control-id="au-6">
+      <add>
+        <prop name="force" ns="http://fedramp.gov/ns/oscal" value="MUST" />
+      </add>
+    </alter>
+    <alter control-id="au-6.5">
+      <add>
+        <prop name="force" ns="http://fedramp.gov/ns/oscal" value="MAY" />
+      </add>
+    </alter>
+    <alter control-id="au-10">
+      <add>
+        <prop name="force" ns="http://fedramp.gov/ns/oscal" value="MAY" />
+      </add>
+    </alter>
+    <alter control-id="au-12">
+      <add>
+        <prop name="force" ns="http://fedramp.gov/ns/oscal" value="MUST" />
+      </add>
+    </alter>
+    <alter control-id="au-1">
+      <add>
+        <prop name="force" ns="http://fedramp.gov/ns/oscal" value="MUST" />
+      </add>
+    </alter>
+    <alter control-id="au-2">
+      <add>
+        <prop name="force" ns="http://fedramp.gov/ns/oscal" value="MUST" />
+      </add>
+    </alter>
+    <alter control-id="au-3">
+      <add>
+        <prop name="force" ns="http://fedramp.gov/ns/oscal" value="MUST" />
+      </add>
+    </alter>
+    <alter control-id="au-3.1">
+      <add>
+        <prop name="force" ns="http://fedramp.gov/ns/oscal" value="MUST" />
+      </add>
+    </alter>
+    <alter control-id="au-4">
+      <add>
+        <prop name="force" ns="http://fedramp.gov/ns/oscal" value="MUST" />
+      </add>
+    </alter>
+    <alter control-id="au-5">
+      <add>
+        <prop name="force" ns="http://fedramp.gov/ns/oscal" value="MUST" />
+      </add>
+    </alter>
+    <alter control-id="au-5.1">
+      <add>
+        <prop name="force" ns="http://fedramp.gov/ns/oscal" value="MAY" />
+      </add>
+    </alter>
+    <alter control-id="au-5.2">
+      <add>
+        <prop name="force" ns="http://fedramp.gov/ns/oscal" value="MAY" />
+      </add>
+    </alter>
+    <alter control-id="au-6.1">
+      <add>
+        <prop name="force" ns="http://fedramp.gov/ns/oscal" value="MUST" />
+      </add>
+    </alter>
+    <alter control-id="au-6.3">
+      <add>
+        <prop name="force" ns="http://fedramp.gov/ns/oscal" value="MUST" />
+      </add>
+    </alter>
+    <alter control-id="au-6.4">
+      <add>
+        <prop name="force" ns="http://fedramp.gov/ns/oscal" value="MAY" />
+      </add>
+    </alter>
+    <alter control-id="au-6.6">
+      <add>
+        <prop name="force" ns="http://fedramp.gov/ns/oscal" value="MAY" />
+      </add>
+    </alter>
+    <alter control-id="au-6.7">
+      <add>
+        <prop name="force" ns="http://fedramp.gov/ns/oscal" value="MAY" />
+      </add>
+    </alter>
+    <alter control-id="au-7">
+      <add>
+        <prop name="force" ns="http://fedramp.gov/ns/oscal" value="MUST" />
+      </add>
+    </alter>
+    <alter control-id="au-7.1">
+      <add>
+        <prop name="force" ns="http://fedramp.gov/ns/oscal" value="MUST" />
+      </add>
+    </alter>
+    <alter control-id="au-8">
+      <add>
+        <prop name="force" ns="http://fedramp.gov/ns/oscal" value="MUST" />
+      </add>
+    </alter>
+    <alter control-id="au-9">
+      <add>
+        <prop name="force" ns="http://fedramp.gov/ns/oscal" value="MUST" />
+      </add>
+    </alter>
+    <alter control-id="au-9.2">
+      <add>
+        <prop name="force" ns="http://fedramp.gov/ns/oscal" value="MAY" />
+      </add>
+    </alter>
+    <alter control-id="au-9.3">
+      <add>
+        <prop name="force" ns="http://fedramp.gov/ns/oscal" value="MAY" />
+      </add>
+    </alter>
+    <alter control-id="au-9.4">
+      <add>
+        <prop name="force" ns="http://fedramp.gov/ns/oscal" value="MUST" />
+      </add>
+    </alter>
+    <alter control-id="au-11">
+      <add>
+        <prop name="force" ns="http://fedramp.gov/ns/oscal" value="MUST" />
+      </add>
+    </alter>
+    <alter control-id="au-12.1">
+      <add>
+        <prop name="force" ns="http://fedramp.gov/ns/oscal" value="MAY" />
+      </add>
+    </alter>
+    <alter control-id="au-12.3">
+      <add>
+        <prop name="force" ns="http://fedramp.gov/ns/oscal" value="MAY" />
+      </add>
+    </alter>
+    <alter control-id="ca-7">
+      <add>
+        <prop name="force" ns="http://fedramp.gov/ns/oscal" value="MUST" />
+      </add>
+    </alter>
+    <alter control-id="ca-8">
+      <add>
+        <prop name="force" ns="http://fedramp.gov/ns/oscal" value="MUST" />
+      </add>
+    </alter>
+    <alter control-id="ca-2">
+      <add>
+        <prop name="force" ns="http://fedramp.gov/ns/oscal" value="MUST" />
+      </add>
+    </alter>
+    <alter control-id="ca-2.3">
+      <add>
+        <prop name="force" ns="http://fedramp.gov/ns/oscal" value="MUST" />
+      </add>
+    </alter>
+    <alter control-id="ca-1">
+      <add>
+        <prop name="force" ns="http://fedramp.gov/ns/oscal" value="MUST" />
+      </add>
+    </alter>
+    <alter control-id="ca-2.1">
+      <add>
+        <prop name="force" ns="http://fedramp.gov/ns/oscal" value="MUST" />
+      </add>
+    </alter>
+    <alter control-id="ca-2.2">
+      <add>
+        <prop name="force" ns="http://fedramp.gov/ns/oscal" value="MAY" />
+      </add>
+    </alter>
+    <alter control-id="ca-3">
+      <add>
+        <prop name="force" ns="http://fedramp.gov/ns/oscal" value="MUST" />
+      </add>
+    </alter>
+    <alter control-id="ca-3.6">
+      <add>
+        <prop name="force" ns="http://fedramp.gov/ns/oscal" value="MAY" />
+      </add>
+    </alter>
+    <alter control-id="ca-6">
+      <add>
+        <prop name="force" ns="http://fedramp.gov/ns/oscal" value="MUST" />
+      </add>
+    </alter>
+    <alter control-id="ca-7.1">
+      <add>
+        <prop name="force" ns="http://fedramp.gov/ns/oscal" value="MUST" />
+      </add>
+    </alter>
+    <alter control-id="ca-7.4">
+      <add>
+        <prop name="force" ns="http://fedramp.gov/ns/oscal" value="MUST" />
+      </add>
+    </alter>
+    <alter control-id="ca-8.1">
+      <add>
+        <prop name="force" ns="http://fedramp.gov/ns/oscal" value="MUST" />
+      </add>
+    </alter>
+    <alter control-id="ca-8.2">
+      <add>
+        <prop name="force" ns="http://fedramp.gov/ns/oscal" value="MUST" />
+      </add>
+    </alter>
+    <alter control-id="ca-9">
+      <add>
+        <prop name="force" ns="http://fedramp.gov/ns/oscal" value="MUST" />
+      </add>
+    </alter>
+    <alter control-id="cm-1">
+      <add>
+        <prop name="force" ns="http://fedramp.gov/ns/oscal" value="MUST" />
+      </add>
+    </alter>
+    <alter control-id="cm-8">
+      <add>
+        <prop name="force" ns="http://fedramp.gov/ns/oscal" value="MUST" />
+      </add>
+    </alter>
+    <alter control-id="cm-11">
+      <add>
+        <prop name="force" ns="http://fedramp.gov/ns/oscal" value="MUST" />
+      </add>
+    </alter>
+    <alter control-id="cm-12">
+      <add>
+        <prop name="force" ns="http://fedramp.gov/ns/oscal" value="MUST" />
+      </add>
+    </alter>
+    <alter control-id="cm-12.1">
+      <add>
+        <prop name="force" ns="http://fedramp.gov/ns/oscal" value="MUST" />
+      </add>
+    </alter>
+    <alter control-id="cm-14">
+      <add>
+        <prop name="force" ns="http://fedramp.gov/ns/oscal" value="MAY" />
+      </add>
+    </alter>
+    <alter control-id="cm-2">
+      <add>
+        <prop name="force" ns="http://fedramp.gov/ns/oscal" value="MUST" />
+      </add>
+    </alter>
+    <alter control-id="cm-2.2">
+      <add>
+        <prop name="force" ns="http://fedramp.gov/ns/oscal" value="MUST" />
+      </add>
+    </alter>
+    <alter control-id="cm-2.3">
+      <add>
+        <prop name="force" ns="http://fedramp.gov/ns/oscal" value="MUST" />
+      </add>
+    </alter>
+    <alter control-id="cm-2.7">
+      <add>
+        <prop name="force" ns="http://fedramp.gov/ns/oscal" value="MUST" />
+      </add>
+    </alter>
+    <alter control-id="cm-3">
+      <add>
+        <prop name="force" ns="http://fedramp.gov/ns/oscal" value="MUST" />
+      </add>
+    </alter>
+    <alter control-id="cm-3.1">
+      <add>
+        <prop name="force" ns="http://fedramp.gov/ns/oscal" value="MAY" />
+      </add>
+    </alter>
+    <alter control-id="cm-3.2">
+      <add>
+        <prop name="force" ns="http://fedramp.gov/ns/oscal" value="MUST" />
+      </add>
+    </alter>
+    <alter control-id="cm-3.4">
+      <add>
+        <prop name="force" ns="http://fedramp.gov/ns/oscal" value="MUST" />
+      </add>
+    </alter>
+    <alter control-id="cm-3.6">
+      <add>
+        <prop name="force" ns="http://fedramp.gov/ns/oscal" value="MAY" />
+      </add>
+    </alter>
+    <alter control-id="cm-4">
+      <add>
+        <prop name="force" ns="http://fedramp.gov/ns/oscal" value="MUST" />
+      </add>
+    </alter>
+    <alter control-id="cm-4.1">
+      <add>
+        <prop name="force" ns="http://fedramp.gov/ns/oscal" value="MAY" />
+      </add>
+    </alter>
+    <alter control-id="cm-4.2">
+      <add>
+        <prop name="force" ns="http://fedramp.gov/ns/oscal" value="MUST" />
+      </add>
+    </alter>
+    <alter control-id="cm-5">
+      <add>
+        <prop name="force" ns="http://fedramp.gov/ns/oscal" value="MUST" />
+      </add>
+    </alter>
+    <alter control-id="cm-5.1">
+      <add>
+        <prop name="force" ns="http://fedramp.gov/ns/oscal" value="MUST" />
+      </add>
+    </alter>
+    <alter control-id="cm-5.5">
+      <add>
+        <prop name="force" ns="http://fedramp.gov/ns/oscal" value="MUST" />
+      </add>
+    </alter>
+    <alter control-id="cm-6">
+      <add>
+        <prop name="force" ns="http://fedramp.gov/ns/oscal" value="MUST" />
+      </add>
+    </alter>
+    <alter control-id="cm-6.1">
+      <add>
+        <prop name="force" ns="http://fedramp.gov/ns/oscal" value="MUST" />
+      </add>
+    </alter>
+    <alter control-id="cm-6.2">
+      <add>
+        <prop name="force" ns="http://fedramp.gov/ns/oscal" value="MAY" />
+      </add>
+    </alter>
+    <alter control-id="cm-7">
+      <add>
+        <prop name="force" ns="http://fedramp.gov/ns/oscal" value="MUST" />
+      </add>
+    </alter>
+    <alter control-id="cm-7.1">
+      <add>
+        <prop name="force" ns="http://fedramp.gov/ns/oscal" value="MUST" />
+      </add>
+    </alter>
+    <alter control-id="cm-7.2">
+      <add>
+        <prop name="force" ns="http://fedramp.gov/ns/oscal" value="MUST" />
+      </add>
+    </alter>
+    <alter control-id="cm-7.5">
+      <add>
+        <prop name="force" ns="http://fedramp.gov/ns/oscal" value="MUST" />
+      </add>
+    </alter>
+    <alter control-id="cm-8.1">
+      <add>
+        <prop name="force" ns="http://fedramp.gov/ns/oscal" value="MUST" />
+      </add>
+    </alter>
+    <alter control-id="cm-8.2">
+      <add>
+        <prop name="force" ns="http://fedramp.gov/ns/oscal" value="MAY" />
+      </add>
+    </alter>
+    <alter control-id="cm-8.3">
+      <add>
+        <prop name="force" ns="http://fedramp.gov/ns/oscal" value="MUST" />
+      </add>
+    </alter>
+    <alter control-id="cm-8.4">
+      <add>
+        <prop name="force" ns="http://fedramp.gov/ns/oscal" value="MAY" />
+      </add>
+    </alter>
+    <alter control-id="cm-9">
+      <add>
+        <prop name="force" ns="http://fedramp.gov/ns/oscal" value="MUST" />
+      </add>
+    </alter>
+    <alter control-id="cm-10">
+      <add>
+        <prop name="force" ns="http://fedramp.gov/ns/oscal" value="MUST" />
+      </add>
+    </alter>
+    <alter control-id="cp-7.1">
+      <add>
+        <prop name="force" ns="http://fedramp.gov/ns/oscal" value="MUST" />
+      </add>
+    </alter>
+    <alter control-id="cp-2.3">
+      <add>
+        <prop name="force" ns="http://fedramp.gov/ns/oscal" value="MUST" />
+      </add>
+    </alter>
+    <alter control-id="cp-10.4">
+      <add>
+        <prop name="force" ns="http://fedramp.gov/ns/oscal" value="MAY" />
+      </add>
+    </alter>
+    <alter control-id="cp-1">
+      <add>
+        <prop name="force" ns="http://fedramp.gov/ns/oscal" value="MUST" />
+      </add>
+    </alter>
+    <alter control-id="cp-2">
+      <add>
+        <prop name="force" ns="http://fedramp.gov/ns/oscal" value="MUST" />
+      </add>
+    </alter>
+    <alter control-id="cp-2.1">
+      <add>
+        <prop name="force" ns="http://fedramp.gov/ns/oscal" value="MUST" />
+      </add>
+    </alter>
+    <alter control-id="cp-2.2">
+      <add>
+        <prop name="force" ns="http://fedramp.gov/ns/oscal" value="MAY" />
+      </add>
+    </alter>
+    <alter control-id="cp-2.5">
+      <add>
+        <prop name="force" ns="http://fedramp.gov/ns/oscal" value="MAY" />
+      </add>
+    </alter>
+    <alter control-id="cp-2.8">
+      <add>
+        <prop name="force" ns="http://fedramp.gov/ns/oscal" value="MUST" />
+      </add>
+    </alter>
+    <alter control-id="cp-3">
+      <add>
+        <prop name="force" ns="http://fedramp.gov/ns/oscal" value="MUST" />
+      </add>
+    </alter>
+    <alter control-id="cp-3.1">
+      <add>
+        <prop name="force" ns="http://fedramp.gov/ns/oscal" value="MAY" />
+      </add>
+    </alter>
+    <alter control-id="cp-4">
+      <add>
+        <prop name="force" ns="http://fedramp.gov/ns/oscal" value="MUST" />
+      </add>
+    </alter>
+    <alter control-id="cp-4.1">
+      <add>
+        <prop name="force" ns="http://fedramp.gov/ns/oscal" value="MUST" />
+      </add>
+    </alter>
+    <alter control-id="cp-4.2">
+      <add>
+        <prop name="force" ns="http://fedramp.gov/ns/oscal" value="MAY" />
+      </add>
+    </alter>
+    <alter control-id="cp-6">
+      <add>
+        <prop name="force" ns="http://fedramp.gov/ns/oscal" value="MUST" />
+      </add>
+    </alter>
+    <alter control-id="cp-6.1">
+      <add>
+        <prop name="force" ns="http://fedramp.gov/ns/oscal" value="MUST" />
+      </add>
+    </alter>
+    <alter control-id="cp-6.2">
+      <add>
+        <prop name="force" ns="http://fedramp.gov/ns/oscal" value="MAY" />
+      </add>
+    </alter>
+    <alter control-id="cp-6.3">
+      <add>
+        <prop name="force" ns="http://fedramp.gov/ns/oscal" value="MUST" />
+      </add>
+    </alter>
+    <alter control-id="cp-7">
+      <add>
+        <prop name="force" ns="http://fedramp.gov/ns/oscal" value="MUST" />
+      </add>
+    </alter>
+    <alter control-id="cp-7.2">
+      <add>
+        <prop name="force" ns="http://fedramp.gov/ns/oscal" value="MUST" />
+      </add>
+    </alter>
+    <alter control-id="cp-7.3">
+      <add>
+        <prop name="force" ns="http://fedramp.gov/ns/oscal" value="MUST" />
+      </add>
+    </alter>
+    <alter control-id="cp-7.4">
+      <add>
+        <prop name="force" ns="http://fedramp.gov/ns/oscal" value="MAY" />
+      </add>
+    </alter>
+    <alter control-id="cp-8">
+      <add>
+        <prop name="force" ns="http://fedramp.gov/ns/oscal" value="MUST" />
+      </add>
+    </alter>
+    <alter control-id="cp-8.1">
+      <add>
+        <prop name="force" ns="http://fedramp.gov/ns/oscal" value="MUST" />
+      </add>
+    </alter>
+    <alter control-id="cp-8.2">
+      <add>
+        <prop name="force" ns="http://fedramp.gov/ns/oscal" value="MUST" />
+      </add>
+    </alter>
+    <alter control-id="cp-8.3">
+      <add>
+        <prop name="force" ns="http://fedramp.gov/ns/oscal" value="MAY" />
+      </add>
+    </alter>
+    <alter control-id="cp-8.4">
+      <add>
+        <prop name="force" ns="http://fedramp.gov/ns/oscal" value="MAY" />
+      </add>
+    </alter>
+    <alter control-id="cp-9">
+      <add>
+        <prop name="force" ns="http://fedramp.gov/ns/oscal" value="MUST" />
+      </add>
+    </alter>
+    <alter control-id="cp-9.1">
+      <add>
+        <prop name="force" ns="http://fedramp.gov/ns/oscal" value="MUST" />
+      </add>
+    </alter>
+    <alter control-id="cp-9.2">
+      <add>
+        <prop name="force" ns="http://fedramp.gov/ns/oscal" value="MAY" />
+      </add>
+    </alter>
+    <alter control-id="cp-9.3">
+      <add>
+        <prop name="force" ns="http://fedramp.gov/ns/oscal" value="MAY" />
+      </add>
+    </alter>
+    <alter control-id="cp-9.5">
+      <add>
+        <prop name="force" ns="http://fedramp.gov/ns/oscal" value="MAY" />
+      </add>
+    </alter>
+    <alter control-id="cp-9.8">
+      <add>
+        <prop name="force" ns="http://fedramp.gov/ns/oscal" value="MUST" />
+      </add>
+    </alter>
+    <alter control-id="cp-10">
+      <add>
+        <prop name="force" ns="http://fedramp.gov/ns/oscal" value="MUST" />
+      </add>
+    </alter>
+    <alter control-id="cp-10.2">
+      <add>
+        <prop name="force" ns="http://fedramp.gov/ns/oscal" value="MUST" />
+      </add>
+    </alter>
+    <alter control-id="ia-2">
+      <add>
+        <prop name="force" ns="http://fedramp.gov/ns/oscal" value="MUST" />
+      </add>
+    </alter>
+    <alter control-id="ia-2.1">
+      <add>
+        <prop name="force" ns="http://fedramp.gov/ns/oscal" value="MUST" />
+      </add>
+    </alter>
+    <alter control-id="ia-2.2">
+      <add>
+        <prop name="force" ns="http://fedramp.gov/ns/oscal" value="MUST" />
+      </add>
+    </alter>
+    <alter control-id="ia-2.8">
+      <add>
+        <prop name="force" ns="http://fedramp.gov/ns/oscal" value="MUST" />
+      </add>
+    </alter>
     <alter control-id="ia-5">
       <add position="ending">
         <part name="guidance">
@@ -376,14 +1201,1232 @@
           <p>IA-5 Guidance: FedRAMP requires that authentication assertions be encrypted when passed through third parties, such as a browser. For example, a SAML assertion can be encrypted using XML-Encryption, or an OpenID Connect ID Token can be encrypted using JSON Web Encryption (JWE).</p>
         </part>
       </add>
+      <add>
+        <prop name="force" ns="http://fedramp.gov/ns/oscal" value="MUST" />
+      </add>
+    </alter>
+    <alter control-id="ia-2.6">
+      <add>
+        <prop name="force" ns="http://fedramp.gov/ns/oscal" value="MUST" />
+      </add>
+    </alter>
+    <alter control-id="ia-4.4">
+      <add>
+        <prop name="force" ns="http://fedramp.gov/ns/oscal" value="MUST" />
+      </add>
+    </alter>
+    <alter control-id="ia-1">
+      <add>
+        <prop name="force" ns="http://fedramp.gov/ns/oscal" value="MUST" />
+      </add>
+    </alter>
+    <alter control-id="ia-2.5">
+      <add>
+        <prop name="force" ns="http://fedramp.gov/ns/oscal" value="MUST" />
+      </add>
+    </alter>
+    <alter control-id="ia-2.12">
+      <add>
+        <prop name="force" ns="http://fedramp.gov/ns/oscal" value="MUST" />
+      </add>
+    </alter>
+    <alter control-id="ia-3">
+      <add>
+        <prop name="force" ns="http://fedramp.gov/ns/oscal" value="MUST" />
+      </add>
+    </alter>
+    <alter control-id="ia-4">
+      <add>
+        <prop name="force" ns="http://fedramp.gov/ns/oscal" value="MUST" />
+      </add>
+    </alter>
+    <alter control-id="ia-5.1">
+      <add>
+        <prop name="force" ns="http://fedramp.gov/ns/oscal" value="MUST" />
+      </add>
+    </alter>
+    <alter control-id="ia-5.2">
+      <add>
+        <prop name="force" ns="http://fedramp.gov/ns/oscal" value="MUST" />
+      </add>
+    </alter>
+    <alter control-id="ia-5.6">
+      <add>
+        <prop name="force" ns="http://fedramp.gov/ns/oscal" value="MUST" />
+      </add>
+    </alter>
+    <alter control-id="ia-5.7">
+      <add>
+        <prop name="force" ns="http://fedramp.gov/ns/oscal" value="MUST" />
+      </add>
+    </alter>
+    <alter control-id="ia-5.8">
+      <add>
+        <prop name="force" ns="http://fedramp.gov/ns/oscal" value="MAY" />
+      </add>
+    </alter>
+    <alter control-id="ia-5.13">
+      <add>
+        <prop name="force" ns="http://fedramp.gov/ns/oscal" value="MAY" />
+      </add>
+    </alter>
+    <alter control-id="ia-6">
+      <add>
+        <prop name="force" ns="http://fedramp.gov/ns/oscal" value="MUST" />
+      </add>
+    </alter>
+    <alter control-id="ia-7">
+      <add>
+        <prop name="force" ns="http://fedramp.gov/ns/oscal" value="MUST" />
+      </add>
+    </alter>
+    <alter control-id="ia-8">
+      <add>
+        <prop name="force" ns="http://fedramp.gov/ns/oscal" value="MUST" />
+      </add>
+    </alter>
+    <alter control-id="ia-8.1">
+      <add>
+        <prop name="force" ns="http://fedramp.gov/ns/oscal" value="MUST" />
+      </add>
+    </alter>
+    <alter control-id="ia-8.2">
+      <add>
+        <prop name="force" ns="http://fedramp.gov/ns/oscal" value="MUST" />
+      </add>
+    </alter>
+    <alter control-id="ia-8.4">
+      <add>
+        <prop name="force" ns="http://fedramp.gov/ns/oscal" value="MUST" />
+      </add>
+    </alter>
+    <alter control-id="ia-11">
+      <add>
+        <prop name="force" ns="http://fedramp.gov/ns/oscal" value="MUST" />
+      </add>
+    </alter>
+    <alter control-id="ia-12">
+      <add>
+        <prop name="force" ns="http://fedramp.gov/ns/oscal" value="MUST" />
+      </add>
+    </alter>
+    <alter control-id="ia-12.2">
+      <add>
+        <prop name="force" ns="http://fedramp.gov/ns/oscal" value="MUST" />
+      </add>
+    </alter>
+    <alter control-id="ia-12.3">
+      <add>
+        <prop name="force" ns="http://fedramp.gov/ns/oscal" value="MUST" />
+      </add>
+    </alter>
+    <alter control-id="ia-12.4">
+      <add>
+        <prop name="force" ns="http://fedramp.gov/ns/oscal" value="MAY" />
+      </add>
+    </alter>
+    <alter control-id="ia-12.5">
+      <add>
+        <prop name="force" ns="http://fedramp.gov/ns/oscal" value="MUST" />
+      </add>
+    </alter>
+    <alter control-id="ir-1">
+      <add>
+        <prop name="force" ns="http://fedramp.gov/ns/oscal" value="MUST" />
+      </add>
+    </alter>
+    <alter control-id="ir-2">
+      <add>
+        <prop name="force" ns="http://fedramp.gov/ns/oscal" value="MUST" />
+      </add>
+    </alter>
+    <alter control-id="ir-2.1">
+      <add>
+        <prop name="force" ns="http://fedramp.gov/ns/oscal" value="MAY" />
+      </add>
+    </alter>
+    <alter control-id="ir-2.2">
+      <add>
+        <prop name="force" ns="http://fedramp.gov/ns/oscal" value="MAY" />
+      </add>
+    </alter>
+    <alter control-id="ir-3">
+      <add>
+        <prop name="force" ns="http://fedramp.gov/ns/oscal" value="MUST" />
+      </add>
+    </alter>
+    <alter control-id="ir-3.2">
+      <add>
+        <prop name="force" ns="http://fedramp.gov/ns/oscal" value="MUST" />
+      </add>
+    </alter>
+    <alter control-id="ir-4">
+      <add>
+        <prop name="force" ns="http://fedramp.gov/ns/oscal" value="MUST" />
+      </add>
+    </alter>
+    <alter control-id="ir-4.1">
+      <add>
+        <prop name="force" ns="http://fedramp.gov/ns/oscal" value="MUST" />
+      </add>
+    </alter>
+    <alter control-id="ir-4.2">
+      <add>
+        <prop name="force" ns="http://fedramp.gov/ns/oscal" value="MAY" />
+      </add>
+    </alter>
+    <alter control-id="ir-4.4">
+      <add>
+        <prop name="force" ns="http://fedramp.gov/ns/oscal" value="MAY" />
+      </add>
+    </alter>
+    <alter control-id="ir-4.6">
+      <add>
+        <prop name="force" ns="http://fedramp.gov/ns/oscal" value="MAY" />
+      </add>
+    </alter>
+    <alter control-id="ir-4.11">
+      <add>
+        <prop name="force" ns="http://fedramp.gov/ns/oscal" value="MAY" />
+      </add>
+    </alter>
+    <alter control-id="ir-5">
+      <add>
+        <prop name="force" ns="http://fedramp.gov/ns/oscal" value="MUST" />
+      </add>
+    </alter>
+    <alter control-id="ir-5.1">
+      <add>
+        <prop name="force" ns="http://fedramp.gov/ns/oscal" value="MAY" />
+      </add>
+    </alter>
+    <alter control-id="ir-6">
+      <add>
+        <prop name="force" ns="http://fedramp.gov/ns/oscal" value="MUST" />
+      </add>
+    </alter>
+    <alter control-id="ir-6.1">
+      <add>
+        <prop name="force" ns="http://fedramp.gov/ns/oscal" value="MUST" />
+      </add>
+    </alter>
+    <alter control-id="ir-6.3">
+      <add>
+        <prop name="force" ns="http://fedramp.gov/ns/oscal" value="MUST" />
+      </add>
+    </alter>
+    <alter control-id="ir-7">
+      <add>
+        <prop name="force" ns="http://fedramp.gov/ns/oscal" value="MUST" />
+      </add>
+    </alter>
+    <alter control-id="ir-7.1">
+      <add>
+        <prop name="force" ns="http://fedramp.gov/ns/oscal" value="MUST" />
+      </add>
+    </alter>
+    <alter control-id="ir-8">
+      <add>
+        <prop name="force" ns="http://fedramp.gov/ns/oscal" value="MUST" />
+      </add>
+    </alter>
+    <alter control-id="ir-9">
+      <add>
+        <prop name="force" ns="http://fedramp.gov/ns/oscal" value="MUST" />
+      </add>
+    </alter>
+    <alter control-id="ir-9.2">
+      <add>
+        <prop name="force" ns="http://fedramp.gov/ns/oscal" value="MUST" />
+      </add>
+    </alter>
+    <alter control-id="ir-9.3">
+      <add>
+        <prop name="force" ns="http://fedramp.gov/ns/oscal" value="MUST" />
+      </add>
+    </alter>
+    <alter control-id="ir-9.4">
+      <add>
+        <prop name="force" ns="http://fedramp.gov/ns/oscal" value="MUST" />
+      </add>
+    </alter>
+    <alter control-id="ma-5">
+      <add>
+        <prop name="force" ns="http://fedramp.gov/ns/oscal" value="MUST" />
+      </add>
+    </alter>
+    <alter control-id="ma-5.1">
+      <add>
+        <prop name="force" ns="http://fedramp.gov/ns/oscal" value="MUST" />
+      </add>
+    </alter>
+    <alter control-id="ma-1">
+      <add>
+        <prop name="force" ns="http://fedramp.gov/ns/oscal" value="MUST" />
+      </add>
+    </alter>
+    <alter control-id="ma-2">
+      <add>
+        <prop name="force" ns="http://fedramp.gov/ns/oscal" value="MUST" />
+      </add>
+    </alter>
+    <alter control-id="ma-2.2">
+      <add>
+        <prop name="force" ns="http://fedramp.gov/ns/oscal" value="MAY" />
+      </add>
+    </alter>
+    <alter control-id="ma-3">
+      <add>
+        <prop name="force" ns="http://fedramp.gov/ns/oscal" value="MUST" />
+      </add>
+    </alter>
+    <alter control-id="ma-3.1">
+      <add>
+        <prop name="force" ns="http://fedramp.gov/ns/oscal" value="MUST" />
+      </add>
+    </alter>
+    <alter control-id="ma-3.2">
+      <add>
+        <prop name="force" ns="http://fedramp.gov/ns/oscal" value="MUST" />
+      </add>
+    </alter>
+    <alter control-id="ma-3.3">
+      <add>
+        <prop name="force" ns="http://fedramp.gov/ns/oscal" value="MUST" />
+      </add>
+    </alter>
+    <alter control-id="ma-4">
+      <add>
+        <prop name="force" ns="http://fedramp.gov/ns/oscal" value="MUST" />
+      </add>
+    </alter>
+    <alter control-id="ma-4.3">
+      <add>
+        <prop name="force" ns="http://fedramp.gov/ns/oscal" value="MAY" />
+      </add>
+    </alter>
+    <alter control-id="ma-6">
+      <add>
+        <prop name="force" ns="http://fedramp.gov/ns/oscal" value="MUST" />
+      </add>
+    </alter>
+    <alter control-id="ps-7">
+      <add>
+        <prop name="force" ns="http://fedramp.gov/ns/oscal" value="MUST" />
+      </add>
+    </alter>
+    <alter control-id="ps-1">
+      <add>
+        <prop name="force" ns="http://fedramp.gov/ns/oscal" value="MUST" />
+      </add>
+    </alter>
+    <alter control-id="ps-2">
+      <add>
+        <prop name="force" ns="http://fedramp.gov/ns/oscal" value="MUST" />
+      </add>
+    </alter>
+    <alter control-id="ps-3">
+      <add>
+        <prop name="force" ns="http://fedramp.gov/ns/oscal" value="MUST" />
+      </add>
+    </alter>
+    <alter control-id="ps-3.3">
+      <add>
+        <prop name="force" ns="http://fedramp.gov/ns/oscal" value="MUST" />
+      </add>
+    </alter>
+    <alter control-id="ps-4">
+      <add>
+        <prop name="force" ns="http://fedramp.gov/ns/oscal" value="MUST" />
+      </add>
+    </alter>
+    <alter control-id="ps-4.2">
+      <add>
+        <prop name="force" ns="http://fedramp.gov/ns/oscal" value="MAY" />
+      </add>
+    </alter>
+    <alter control-id="ps-5">
+      <add>
+        <prop name="force" ns="http://fedramp.gov/ns/oscal" value="MUST" />
+      </add>
+    </alter>
+    <alter control-id="ps-6">
+      <add>
+        <prop name="force" ns="http://fedramp.gov/ns/oscal" value="MUST" />
+      </add>
+    </alter>
+    <alter control-id="ps-8">
+      <add>
+        <prop name="force" ns="http://fedramp.gov/ns/oscal" value="MUST" />
+      </add>
+    </alter>
+    <alter control-id="ps-9">
+      <add>
+        <prop name="force" ns="http://fedramp.gov/ns/oscal" value="MUST" />
+      </add>
+    </alter>
+    <alter control-id="ra-5">
+      <add>
+        <prop name="force" ns="http://fedramp.gov/ns/oscal" value="MUST" />
+      </add>
+    </alter>
+    <alter control-id="ra-5.2">
+      <add>
+        <prop name="force" ns="http://fedramp.gov/ns/oscal" value="MUST" />
+      </add>
+    </alter>
+    <alter control-id="ra-5.3">
+      <add>
+        <prop name="force" ns="http://fedramp.gov/ns/oscal" value="MUST" />
+      </add>
+    </alter>
+    <alter control-id="ra-5.4">
+      <add>
+        <prop name="force" ns="http://fedramp.gov/ns/oscal" value="MAY" />
+      </add>
+    </alter>
+    <alter control-id="ra-5.5">
+      <add>
+        <prop name="force" ns="http://fedramp.gov/ns/oscal" value="MUST" />
+      </add>
+    </alter>
+    <alter control-id="ra-5.8">
+      <add>
+        <prop name="force" ns="http://fedramp.gov/ns/oscal" value="MAY" />
+      </add>
+    </alter>
+    <alter control-id="ra-5.11">
+      <add>
+        <prop name="force" ns="http://fedramp.gov/ns/oscal" value="MUST" />
+      </add>
+    </alter>
+    <alter control-id="ra-7">
+      <add>
+        <prop name="force" ns="http://fedramp.gov/ns/oscal" value="MUST" />
+      </add>
+    </alter>
+    <alter control-id="ra-1">
+      <add>
+        <prop name="force" ns="http://fedramp.gov/ns/oscal" value="MUST" />
+      </add>
+    </alter>
+    <alter control-id="ra-2">
+      <add>
+        <prop name="force" ns="http://fedramp.gov/ns/oscal" value="MUST" />
+      </add>
+    </alter>
+    <alter control-id="ra-3">
+      <add>
+        <prop name="force" ns="http://fedramp.gov/ns/oscal" value="MUST" />
+      </add>
+    </alter>
+    <alter control-id="ra-3.1">
+      <add>
+        <prop name="force" ns="http://fedramp.gov/ns/oscal" value="MUST" />
+      </add>
+    </alter>
+    <alter control-id="ra-9">
+      <add>
+        <prop name="force" ns="http://fedramp.gov/ns/oscal" value="MUST" />
+      </add>
+    </alter>
+    <alter control-id="sa-5">
+      <add>
+        <prop name="force" ns="http://fedramp.gov/ns/oscal" value="MUST" />
+      </add>
+    </alter>
+    <alter control-id="sa-9.5">
+      <add>
+        <prop name="force" ns="http://fedramp.gov/ns/oscal" value="MUST" />
+      </add>
+    </alter>
+    <alter control-id="sa-9.2">
+      <add>
+        <prop name="force" ns="http://fedramp.gov/ns/oscal" value="MUST" />
+      </add>
+    </alter>
+    <alter control-id="sa-1">
+      <add>
+        <prop name="force" ns="http://fedramp.gov/ns/oscal" value="MUST" />
+      </add>
+    </alter>
+    <alter control-id="sa-2">
+      <add>
+        <prop name="force" ns="http://fedramp.gov/ns/oscal" value="MUST" />
+      </add>
+    </alter>
+    <alter control-id="sa-3">
+      <add>
+        <prop name="force" ns="http://fedramp.gov/ns/oscal" value="MUST" />
+      </add>
+    </alter>
+    <alter control-id="sa-4">
+      <add>
+        <prop name="force" ns="http://fedramp.gov/ns/oscal" value="MUST" />
+      </add>
+    </alter>
+    <alter control-id="sa-4.1">
+      <add>
+        <prop name="force" ns="http://fedramp.gov/ns/oscal" value="MUST" />
+      </add>
+    </alter>
+    <alter control-id="sa-4.2">
+      <add>
+        <prop name="force" ns="http://fedramp.gov/ns/oscal" value="MUST" />
+      </add>
+    </alter>
+    <alter control-id="sa-4.5">
+      <add>
+        <prop name="force" ns="http://fedramp.gov/ns/oscal" value="MAY" />
+      </add>
+    </alter>
+    <alter control-id="sa-4.9">
+      <add>
+        <prop name="force" ns="http://fedramp.gov/ns/oscal" value="MUST" />
+      </add>
+    </alter>
+    <alter control-id="sa-4.10">
+      <add>
+        <prop name="force" ns="http://fedramp.gov/ns/oscal" value="MUST" />
+      </add>
+    </alter>
+    <alter control-id="sa-8">
+      <add>
+        <prop name="force" ns="http://fedramp.gov/ns/oscal" value="MUST" />
+      </add>
+    </alter>
+    <alter control-id="sa-9">
+      <add>
+        <prop name="force" ns="http://fedramp.gov/ns/oscal" value="MUST" />
+      </add>
+    </alter>
+    <alter control-id="sa-9.1">
+      <add>
+        <prop name="force" ns="http://fedramp.gov/ns/oscal" value="MUST" />
+      </add>
+    </alter>
+    <alter control-id="sa-10">
+      <add>
+        <prop name="force" ns="http://fedramp.gov/ns/oscal" value="MUST" />
+      </add>
+    </alter>
+    <alter control-id="sa-11">
+      <add>
+        <prop name="force" ns="http://fedramp.gov/ns/oscal" value="MUST" />
+      </add>
+    </alter>
+    <alter control-id="sa-11.1">
+      <add>
+        <prop name="force" ns="http://fedramp.gov/ns/oscal" value="MUST" />
+      </add>
+    </alter>
+    <alter control-id="sa-11.2">
+      <add>
+        <prop name="force" ns="http://fedramp.gov/ns/oscal" value="MUST" />
+      </add>
+    </alter>
+    <alter control-id="sa-15">
+      <add>
+        <prop name="force" ns="http://fedramp.gov/ns/oscal" value="MUST" />
+      </add>
+    </alter>
+    <alter control-id="sa-15.3">
+      <add>
+        <prop name="force" ns="http://fedramp.gov/ns/oscal" value="MUST" />
+      </add>
+    </alter>
+    <alter control-id="sa-16">
+      <add>
+        <prop name="force" ns="http://fedramp.gov/ns/oscal" value="MAY" />
+      </add>
+    </alter>
+    <alter control-id="sa-17">
+      <add>
+        <prop name="force" ns="http://fedramp.gov/ns/oscal" value="MAY" />
+      </add>
+    </alter>
+    <alter control-id="sa-21">
+      <add>
+        <prop name="force" ns="http://fedramp.gov/ns/oscal" value="MAY" />
+      </add>
+    </alter>
+    <alter control-id="sa-22">
+      <add>
+        <prop name="force" ns="http://fedramp.gov/ns/oscal" value="MUST" />
+      </add>
+    </alter>
+    <alter control-id="sc-7">
+      <add>
+        <prop name="force" ns="http://fedramp.gov/ns/oscal" value="MUST" />
+      </add>
+    </alter>
+    <alter control-id="sc-13">
+      <add>
+        <prop name="force" ns="http://fedramp.gov/ns/oscal" value="MUST" />
+      </add>
+    </alter>
+    <alter control-id="sc-1">
+      <add>
+        <prop name="force" ns="http://fedramp.gov/ns/oscal" value="MUST" />
+      </add>
+    </alter>
+    <alter control-id="sc-2">
+      <add>
+        <prop name="force" ns="http://fedramp.gov/ns/oscal" value="MUST" />
+      </add>
+    </alter>
+    <alter control-id="sc-3">
+      <add>
+        <prop name="force" ns="http://fedramp.gov/ns/oscal" value="MAY" />
+      </add>
+    </alter>
+    <alter control-id="sc-4">
+      <add>
+        <prop name="force" ns="http://fedramp.gov/ns/oscal" value="MUST" />
+      </add>
+    </alter>
+    <alter control-id="sc-5">
+      <add>
+        <prop name="force" ns="http://fedramp.gov/ns/oscal" value="MUST" />
+      </add>
+    </alter>
+    <alter control-id="sc-7.3">
+      <add>
+        <prop name="force" ns="http://fedramp.gov/ns/oscal" value="MUST" />
+      </add>
+    </alter>
+    <alter control-id="sc-7.4">
+      <add>
+        <prop name="force" ns="http://fedramp.gov/ns/oscal" value="MUST" />
+      </add>
+    </alter>
+    <alter control-id="sc-7.5">
+      <add>
+        <prop name="force" ns="http://fedramp.gov/ns/oscal" value="MUST" />
+      </add>
+    </alter>
+    <alter control-id="sc-7.7">
+      <add>
+        <prop name="force" ns="http://fedramp.gov/ns/oscal" value="MUST" />
+      </add>
+    </alter>
+    <alter control-id="sc-7.8">
+      <add>
+        <prop name="force" ns="http://fedramp.gov/ns/oscal" value="MUST" />
+      </add>
+    </alter>
+    <alter control-id="sc-7.10">
+      <add>
+        <prop name="force" ns="http://fedramp.gov/ns/oscal" value="MAY" />
+      </add>
+    </alter>
+    <alter control-id="sc-7.12">
+      <add>
+        <prop name="force" ns="http://fedramp.gov/ns/oscal" value="MUST" />
+      </add>
+    </alter>
+    <alter control-id="sc-7.18">
+      <add>
+        <prop name="force" ns="http://fedramp.gov/ns/oscal" value="MUST" />
+      </add>
+    </alter>
+    <alter control-id="sc-7.20">
+      <add>
+        <prop name="force" ns="http://fedramp.gov/ns/oscal" value="MAY" />
+      </add>
+    </alter>
+    <alter control-id="sc-7.21">
+      <add>
+        <prop name="force" ns="http://fedramp.gov/ns/oscal" value="MAY" />
+      </add>
+    </alter>
+    <alter control-id="sc-8">
+      <add>
+        <prop name="force" ns="http://fedramp.gov/ns/oscal" value="MUST" />
+      </add>
+    </alter>
+    <alter control-id="sc-8.1">
+      <add>
+        <prop name="force" ns="http://fedramp.gov/ns/oscal" value="MUST" />
+      </add>
+    </alter>
+    <alter control-id="sc-10">
+      <add>
+        <prop name="force" ns="http://fedramp.gov/ns/oscal" value="MUST" />
+      </add>
+    </alter>
+    <alter control-id="sc-12">
+      <add>
+        <prop name="force" ns="http://fedramp.gov/ns/oscal" value="MUST" />
+      </add>
+    </alter>
+    <alter control-id="sc-12.1">
+      <add>
+        <prop name="force" ns="http://fedramp.gov/ns/oscal" value="MAY" />
+      </add>
+    </alter>
+    <alter control-id="sc-15">
+      <add>
+        <prop name="force" ns="http://fedramp.gov/ns/oscal" value="MUST" />
+      </add>
+    </alter>
+    <alter control-id="sc-17">
+      <add>
+        <prop name="force" ns="http://fedramp.gov/ns/oscal" value="MUST" />
+      </add>
+    </alter>
+    <alter control-id="sc-18">
+      <add>
+        <prop name="force" ns="http://fedramp.gov/ns/oscal" value="MUST" />
+      </add>
+    </alter>
+    <alter control-id="sc-20">
+      <add>
+        <prop name="force" ns="http://fedramp.gov/ns/oscal" value="MUST" />
+      </add>
+    </alter>
+    <alter control-id="sc-21">
+      <add>
+        <prop name="force" ns="http://fedramp.gov/ns/oscal" value="MUST" />
+      </add>
+    </alter>
+    <alter control-id="sc-22">
+      <add>
+        <prop name="force" ns="http://fedramp.gov/ns/oscal" value="MUST" />
+      </add>
+    </alter>
+    <alter control-id="sc-23">
+      <add>
+        <prop name="force" ns="http://fedramp.gov/ns/oscal" value="MUST" />
+      </add>
+    </alter>
+    <alter control-id="sc-24">
+      <add>
+        <prop name="force" ns="http://fedramp.gov/ns/oscal" value="MAY" />
+      </add>
+    </alter>
+    <alter control-id="sc-28">
+      <add>
+        <prop name="force" ns="http://fedramp.gov/ns/oscal" value="MUST" />
+      </add>
+    </alter>
+    <alter control-id="sc-28.1">
+      <add>
+        <prop name="force" ns="http://fedramp.gov/ns/oscal" value="MUST" />
+      </add>
+    </alter>
+    <alter control-id="sc-39">
+      <add>
+        <prop name="force" ns="http://fedramp.gov/ns/oscal" value="MUST" />
+      </add>
+    </alter>
+    <alter control-id="sc-45">
+      <add>
+        <prop name="force" ns="http://fedramp.gov/ns/oscal" value="MUST" />
+      </add>
+    </alter>
+    <alter control-id="sc-45.1">
+      <add>
+        <prop name="force" ns="http://fedramp.gov/ns/oscal" value="MUST" />
+      </add>
+    </alter>
+    <alter control-id="si-2">
+      <add>
+        <prop name="force" ns="http://fedramp.gov/ns/oscal" value="MUST" />
+      </add>
+    </alter>
+    <alter control-id="si-2.2">
+      <add>
+        <prop name="force" ns="http://fedramp.gov/ns/oscal" value="MUST" />
+      </add>
+    </alter>
+    <alter control-id="si-4">
+      <add>
+        <prop name="force" ns="http://fedramp.gov/ns/oscal" value="MUST" />
+      </add>
+    </alter>
+    <alter control-id="si-4.1">
+      <add>
+        <prop name="force" ns="http://fedramp.gov/ns/oscal" value="MUST" />
+      </add>
+    </alter>
+    <alter control-id="si-4.2">
+      <add>
+        <prop name="force" ns="http://fedramp.gov/ns/oscal" value="MUST" />
+      </add>
+    </alter>
+    <alter control-id="si-4.4">
+      <add>
+        <prop name="force" ns="http://fedramp.gov/ns/oscal" value="MUST" />
+      </add>
+    </alter>
+    <alter control-id="si-4.5">
+      <add>
+        <prop name="force" ns="http://fedramp.gov/ns/oscal" value="MUST" />
+      </add>
+    </alter>
+    <alter control-id="si-5">
+      <add>
+        <prop name="force" ns="http://fedramp.gov/ns/oscal" value="MUST" />
+      </add>
+    </alter>
+    <alter control-id="si-8">
+      <add>
+        <prop name="force" ns="http://fedramp.gov/ns/oscal" value="MUST" />
+      </add>
+    </alter>
+    <alter control-id="si-1">
+      <add>
+        <prop name="force" ns="http://fedramp.gov/ns/oscal" value="MUST" />
+      </add>
+    </alter>
+    <alter control-id="si-2.3">
+      <add>
+        <prop name="force" ns="http://fedramp.gov/ns/oscal" value="MUST" />
+      </add>
+    </alter>
+    <alter control-id="si-3">
+      <add>
+        <prop name="force" ns="http://fedramp.gov/ns/oscal" value="MUST" />
+      </add>
+    </alter>
+    <alter control-id="si-4.10">
+      <add>
+        <prop name="force" ns="http://fedramp.gov/ns/oscal" value="MAY" />
+      </add>
+    </alter>
+    <alter control-id="si-4.11">
+      <add>
+        <prop name="force" ns="http://fedramp.gov/ns/oscal" value="MAY" />
+      </add>
+    </alter>
+    <alter control-id="si-4.12">
+      <add>
+        <prop name="force" ns="http://fedramp.gov/ns/oscal" value="MAY" />
+      </add>
+    </alter>
+    <alter control-id="si-4.14">
+      <add>
+        <prop name="force" ns="http://fedramp.gov/ns/oscal" value="MAY" />
+      </add>
+    </alter>
+    <alter control-id="si-4.16">
+      <add>
+        <prop name="force" ns="http://fedramp.gov/ns/oscal" value="MUST" />
+      </add>
+    </alter>
+    <alter control-id="si-4.18">
+      <add>
+        <prop name="force" ns="http://fedramp.gov/ns/oscal" value="MUST" />
+      </add>
+    </alter>
+    <alter control-id="si-4.19">
+      <add>
+        <prop name="force" ns="http://fedramp.gov/ns/oscal" value="MAY" />
+      </add>
+    </alter>
+    <alter control-id="si-4.20">
+      <add>
+        <prop name="force" ns="http://fedramp.gov/ns/oscal" value="MAY" />
+      </add>
+    </alter>
+    <alter control-id="si-4.22">
+      <add>
+        <prop name="force" ns="http://fedramp.gov/ns/oscal" value="MAY" />
+      </add>
+    </alter>
+    <alter control-id="si-4.23">
+      <add>
+        <prop name="force" ns="http://fedramp.gov/ns/oscal" value="MUST" />
+      </add>
+    </alter>
+    <alter control-id="si-5.1">
+      <add>
+        <prop name="force" ns="http://fedramp.gov/ns/oscal" value="MAY" />
+      </add>
+    </alter>
+    <alter control-id="si-6">
+      <add>
+        <prop name="force" ns="http://fedramp.gov/ns/oscal" value="MUST" />
+      </add>
+    </alter>
+    <alter control-id="si-7">
+      <add>
+        <prop name="force" ns="http://fedramp.gov/ns/oscal" value="MUST" />
+      </add>
+    </alter>
+    <alter control-id="si-7.1">
+      <add>
+        <prop name="force" ns="http://fedramp.gov/ns/oscal" value="MUST" />
+      </add>
+    </alter>
+    <alter control-id="si-7.2">
+      <add>
+        <prop name="force" ns="http://fedramp.gov/ns/oscal" value="MAY" />
+      </add>
+    </alter>
+    <alter control-id="si-7.5">
+      <add>
+        <prop name="force" ns="http://fedramp.gov/ns/oscal" value="MAY" />
+      </add>
+    </alter>
+    <alter control-id="si-7.7">
+      <add>
+        <prop name="force" ns="http://fedramp.gov/ns/oscal" value="MUST" />
+      </add>
+    </alter>
+    <alter control-id="si-7.15">
+      <add>
+        <prop name="force" ns="http://fedramp.gov/ns/oscal" value="MAY" />
+      </add>
+    </alter>
+    <alter control-id="si-8.2">
+      <add>
+        <prop name="force" ns="http://fedramp.gov/ns/oscal" value="MUST" />
+      </add>
+    </alter>
+    <alter control-id="si-10">
+      <add>
+        <prop name="force" ns="http://fedramp.gov/ns/oscal" value="MUST" />
+      </add>
+    </alter>
+    <alter control-id="si-11">
+      <add>
+        <prop name="force" ns="http://fedramp.gov/ns/oscal" value="MUST" />
+      </add>
+    </alter>
+    <alter control-id="si-12">
+      <add>
+        <prop name="force" ns="http://fedramp.gov/ns/oscal" value="MUST" />
+      </add>
+    </alter>
+    <alter control-id="si-16">
+      <add>
+        <prop name="force" ns="http://fedramp.gov/ns/oscal" value="MUST" />
+      </add>
+    </alter>
+    <alter control-id="sr-3">
+      <add>
+        <prop name="force" ns="http://fedramp.gov/ns/oscal" value="MUST" />
+      </add>
+    </alter>
+    <alter control-id="sr-8">
+      <add>
+        <prop name="force" ns="http://fedramp.gov/ns/oscal" value="MUST" />
+      </add>
+    </alter>
+    <alter control-id="sr-1">
+      <add>
+        <prop name="force" ns="http://fedramp.gov/ns/oscal" value="MUST" />
+      </add>
+    </alter>
+    <alter control-id="sr-2">
+      <add>
+        <prop name="force" ns="http://fedramp.gov/ns/oscal" value="MUST" />
+      </add>
+    </alter>
+    <alter control-id="sr-2.1">
+      <add>
+        <prop name="force" ns="http://fedramp.gov/ns/oscal" value="MUST" />
+      </add>
+    </alter>
+    <alter control-id="sr-5">
+      <add>
+        <prop name="force" ns="http://fedramp.gov/ns/oscal" value="MUST" />
+      </add>
+    </alter>
+    <alter control-id="sr-6">
+      <add>
+        <prop name="force" ns="http://fedramp.gov/ns/oscal" value="MUST" />
+      </add>
+    </alter>
+    <alter control-id="sr-9">
+      <add>
+        <prop name="force" ns="http://fedramp.gov/ns/oscal" value="MAY" />
+      </add>
+    </alter>
+    <alter control-id="sr-9.1">
+      <add>
+        <prop name="force" ns="http://fedramp.gov/ns/oscal" value="MAY" />
+      </add>
+    </alter>
+    <alter control-id="sr-10">
+      <add>
+        <prop name="force" ns="http://fedramp.gov/ns/oscal" value="MUST" />
+      </add>
+    </alter>
+    <alter control-id="sr-11">
+      <add>
+        <prop name="force" ns="http://fedramp.gov/ns/oscal" value="MUST" />
+      </add>
+    </alter>
+    <alter control-id="sr-11.1">
+      <add>
+        <prop name="force" ns="http://fedramp.gov/ns/oscal" value="MUST" />
+      </add>
+    </alter>
+    <alter control-id="sr-11.2">
+      <add>
+        <prop name="force" ns="http://fedramp.gov/ns/oscal" value="MUST" />
+      </add>
+    </alter>
+    <alter control-id="sr-12">
+      <add>
+        <prop name="force" ns="http://fedramp.gov/ns/oscal" value="MUST" />
+      </add>
+    </alter>
+    <alter control-id="at-1">
+      <add>
+        <prop name="force" ns="http://fedramp.gov/ns/oscal" value="MUST" />
+      </add>
+    </alter>
+    <alter control-id="at-2">
+      <add>
+        <prop name="force" ns="http://fedramp.gov/ns/oscal" value="MUST" />
+      </add>
+    </alter>
+    <alter control-id="at-2.2">
+      <add>
+        <prop name="force" ns="http://fedramp.gov/ns/oscal" value="MUST" />
+      </add>
+    </alter>
+    <alter control-id="at-2.3">
+      <add>
+        <prop name="force" ns="http://fedramp.gov/ns/oscal" value="MUST" />
+      </add>
+    </alter>
+    <alter control-id="at-3">
+      <add>
+        <prop name="force" ns="http://fedramp.gov/ns/oscal" value="MUST" />
+      </add>
+    </alter>
+    <alter control-id="at-4">
+      <add>
+        <prop name="force" ns="http://fedramp.gov/ns/oscal" value="MUST" />
+      </add>
+    </alter>
+    <alter control-id="mp-1">
+      <add>
+        <prop name="force" ns="http://fedramp.gov/ns/oscal" value="MUST" />
+      </add>
+    </alter>
+    <alter control-id="mp-2">
+      <add>
+        <prop name="force" ns="http://fedramp.gov/ns/oscal" value="MUST" />
+      </add>
+    </alter>
+    <alter control-id="mp-3">
+      <add>
+        <prop name="force" ns="http://fedramp.gov/ns/oscal" value="MUST" />
+      </add>
+    </alter>
+    <alter control-id="mp-4">
+      <add>
+        <prop name="force" ns="http://fedramp.gov/ns/oscal" value="MUST" />
+      </add>
+    </alter>
+    <alter control-id="mp-5">
+      <add>
+        <prop name="force" ns="http://fedramp.gov/ns/oscal" value="MUST" />
+      </add>
+    </alter>
+    <alter control-id="mp-6">
+      <add>
+        <prop name="force" ns="http://fedramp.gov/ns/oscal" value="MUST" />
+      </add>
+    </alter>
+    <alter control-id="mp-6.1">
+      <add>
+        <prop name="force" ns="http://fedramp.gov/ns/oscal" value="MAY" />
+      </add>
+    </alter>
+    <alter control-id="mp-6.2">
+      <add>
+        <prop name="force" ns="http://fedramp.gov/ns/oscal" value="MAY" />
+      </add>
+    </alter>
+    <alter control-id="mp-6.3">
+      <add>
+        <prop name="force" ns="http://fedramp.gov/ns/oscal" value="MAY" />
+      </add>
+    </alter>
+    <alter control-id="mp-7">
+      <add>
+        <prop name="force" ns="http://fedramp.gov/ns/oscal" value="MUST" />
+      </add>
+    </alter>
+    <alter control-id="pe-1">
+      <add>
+        <prop name="force" ns="http://fedramp.gov/ns/oscal" value="MUST" />
+      </add>
+    </alter>
+    <alter control-id="pe-2">
+      <add>
+        <prop name="force" ns="http://fedramp.gov/ns/oscal" value="MUST" />
+      </add>
+    </alter>
+    <alter control-id="pe-3">
+      <add>
+        <prop name="force" ns="http://fedramp.gov/ns/oscal" value="MUST" />
+      </add>
+    </alter>
+    <alter control-id="pe-3.1">
+      <add>
+        <prop name="force" ns="http://fedramp.gov/ns/oscal" value="MAY" />
+      </add>
+    </alter>
+    <alter control-id="pe-4">
+      <add>
+        <prop name="force" ns="http://fedramp.gov/ns/oscal" value="MUST" />
+      </add>
+    </alter>
+    <alter control-id="pe-5">
+      <add>
+        <prop name="force" ns="http://fedramp.gov/ns/oscal" value="MUST" />
+      </add>
+    </alter>
+    <alter control-id="pe-6">
+      <add>
+        <prop name="force" ns="http://fedramp.gov/ns/oscal" value="MUST" />
+      </add>
+    </alter>
+    <alter control-id="pe-6.1">
+      <add>
+        <prop name="force" ns="http://fedramp.gov/ns/oscal" value="MUST" />
+      </add>
+    </alter>
+    <alter control-id="pe-6.4">
+      <add>
+        <prop name="force" ns="http://fedramp.gov/ns/oscal" value="MAY" />
+      </add>
+    </alter>
+    <alter control-id="pe-8">
+      <add>
+        <prop name="force" ns="http://fedramp.gov/ns/oscal" value="MUST" />
+      </add>
+    </alter>
+    <alter control-id="pe-8.1">
+      <add>
+        <prop name="force" ns="http://fedramp.gov/ns/oscal" value="MAY" />
+      </add>
+    </alter>
+    <alter control-id="pe-9">
+      <add>
+        <prop name="force" ns="http://fedramp.gov/ns/oscal" value="MUST" />
+      </add>
+    </alter>
+    <alter control-id="pe-10">
+      <add>
+        <prop name="force" ns="http://fedramp.gov/ns/oscal" value="MUST" />
+      </add>
+    </alter>
+    <alter control-id="pe-11">
+      <add>
+        <prop name="force" ns="http://fedramp.gov/ns/oscal" value="MUST" />
+      </add>
+    </alter>
+    <alter control-id="pe-11.1">
+      <add>
+        <prop name="force" ns="http://fedramp.gov/ns/oscal" value="MAY" />
+      </add>
+    </alter>
+    <alter control-id="pe-12">
+      <add>
+        <prop name="force" ns="http://fedramp.gov/ns/oscal" value="MUST" />
+      </add>
+    </alter>
+    <alter control-id="pe-13">
+      <add>
+        <prop name="force" ns="http://fedramp.gov/ns/oscal" value="MUST" />
+      </add>
+    </alter>
+    <alter control-id="pe-13.1">
+      <add>
+        <prop name="force" ns="http://fedramp.gov/ns/oscal" value="MUST" />
+      </add>
+    </alter>
+    <alter control-id="pe-13.2">
+      <add>
+        <prop name="force" ns="http://fedramp.gov/ns/oscal" value="MUST" />
+      </add>
+    </alter>
+    <alter control-id="pe-14">
+      <add>
+        <prop name="force" ns="http://fedramp.gov/ns/oscal" value="MUST" />
+      </add>
+    </alter>
+    <alter control-id="pe-14.2">
+      <add>
+        <prop name="force" ns="http://fedramp.gov/ns/oscal" value="MAY" />
+      </add>
+    </alter>
+    <alter control-id="pe-15">
+      <add>
+        <prop name="force" ns="http://fedramp.gov/ns/oscal" value="MUST" />
+      </add>
+    </alter>
+    <alter control-id="pe-15.1">
+      <add>
+        <prop name="force" ns="http://fedramp.gov/ns/oscal" value="MAY" />
+      </add>
+    </alter>
+    <alter control-id="pe-16">
+      <add>
+        <prop name="force" ns="http://fedramp.gov/ns/oscal" value="MUST" />
+      </add>
+    </alter>
+    <alter control-id="pe-17">
+      <add>
+        <prop name="force" ns="http://fedramp.gov/ns/oscal" value="MUST" />
+      </add>
+    </alter>
+    <alter control-id="pe-18">
+      <add>
+        <prop name="force" ns="http://fedramp.gov/ns/oscal" value="MAY" />
+      </add>
+    </alter>
+    <alter control-id="pl-1">
+      <add>
+        <prop name="force" ns="http://fedramp.gov/ns/oscal" value="MUST" />
+      </add>
+    </alter>
+    <alter control-id="pl-2">
+      <add>
+        <prop name="force" ns="http://fedramp.gov/ns/oscal" value="MUST" />
+      </add>
+    </alter>
+    <alter control-id="pl-4">
+      <add>
+        <prop name="force" ns="http://fedramp.gov/ns/oscal" value="MUST" />
+      </add>
+    </alter>
+    <alter control-id="pl-4.1">
+      <add>
+        <prop name="force" ns="http://fedramp.gov/ns/oscal" value="MUST" />
+      </add>
+    </alter>
+    <alter control-id="pl-8">
+      <add>
+        <prop name="force" ns="http://fedramp.gov/ns/oscal" value="MUST" />
+      </add>
+    </alter>
+    <alter control-id="pl-10">
+      <add>
+        <prop name="force" ns="http://fedramp.gov/ns/oscal" value="MUST" />
+      </add>
+    </alter>
+    <alter control-id="pl-11">
+      <add>
+        <prop name="force" ns="http://fedramp.gov/ns/oscal" value="MUST" />
+      </add>
     </alter>
   </modify>
   <back-matter>
-    <resource uuid="9aa4612b-b738-4e2f-ae62-6c325439e4c9">
+    <resource uuid="61bd6bf0-589d-4a49-9813-a96602ffbcc5">
       <title>FedRAMP Consolidated Rules OSCAL Catalog</title>
       <rlink href="../FedRAMP_2026_OSCAL_catalog.xml" media-type="application/xml" />
     </resource>
-    <resource uuid="3e8801cf-f590-4bdb-8a48-7425c1eb58ed">
+    <resource uuid="83ac62ce-6a54-45ad-a651-84f7efa57b6e">
       <title>FedRAMP Rev 5 Tailoring Profile</title>
       <rlink href="../FedRAMP_2026_OSCAL_profile_Rev5-Tailoring.xml" media-type="application/xml" />
     </resource>

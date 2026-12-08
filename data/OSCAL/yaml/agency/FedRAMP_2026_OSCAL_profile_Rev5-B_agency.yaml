@@ -1,10 +1,10 @@
 profile:
-  uuid: c34c5d63-99fc-41bf-92a3-d562137c83c5
+  uuid: 85fdaa75-248d-4e29-9e97-84e40ec51bc0
   metadata:
     title: "FedRAMP Rev 5 \u2014 Class B"
-    published: '2026-11-02T00:00:00Z'
-    last-modified: '2026-11-17T04:10:57Z'
-    version: 2026.11.02.01
+    published: '2026-12-03T00:00:00Z'
+    last-modified: '2026-12-08T05:56:03Z'
+    version: CR26.v33
     oscal-version: 1.2.3
     props:
     - name: presentation-id
@@ -15,9 +15,9 @@ profile:
       rel: canonical
     - href: https://www.fedramp.gov/2026/
       rel: alternate
-    remarks: Acquired 2026-11-06T14:54:09Z
+    remarks: Acquired 2026-12-08T05:46:38Z
   imports:
-  - href: '#febaab36-98bf-46d9-99a7-2f222a955097'
+  - href: '#0a63e9b5-06a8-4838-94e4-78310da3c092'
     include-controls:
     - with-ids:
       - AGU-AGC-AIP
@@ -44,7 +44,7 @@ profile:
       - CCM-AGM-ROR
       - VER-AGM-MAP
       - VER-AGM-RVR
-  - href: '#3523d179-0a0b-4017-8342-675c0235b1cd'
+  - href: '#34c917d9-2482-4f1a-9a40-efac859313d9'
     include-controls:
     - with-ids:
       - ac-1
@@ -208,6 +208,996 @@ profile:
     as-is: true
   modify:
     alters:
+    - control-id: ac-6.1
+      adds:
+      - props:
+        - name: force
+          ns: http://fedramp.gov/ns/oscal
+          value: MAY
+    - control-id: ac-20
+      adds:
+      - props:
+        - name: force
+          ns: http://fedramp.gov/ns/oscal
+          value: MUST
+    - control-id: ac-6.2
+      adds:
+      - props:
+        - name: force
+          ns: http://fedramp.gov/ns/oscal
+          value: MAY
+    - control-id: ac-6.8
+      adds:
+      - props:
+        - name: force
+          ns: http://fedramp.gov/ns/oscal
+          value: MAY
+    - control-id: ac-1
+      adds:
+      - props:
+        - name: force
+          ns: http://fedramp.gov/ns/oscal
+          value: MUST
+    - control-id: ac-2
+      adds:
+      - props:
+        - name: force
+          ns: http://fedramp.gov/ns/oscal
+          value: MUST
+    - control-id: ac-2.1
+      adds:
+      - props:
+        - name: force
+          ns: http://fedramp.gov/ns/oscal
+          value: MAY
+    - control-id: ac-2.2
+      adds:
+      - props:
+        - name: force
+          ns: http://fedramp.gov/ns/oscal
+          value: MAY
+    - control-id: ac-2.3
+      adds:
+      - props:
+        - name: force
+          ns: http://fedramp.gov/ns/oscal
+          value: MAY
+    - control-id: ac-2.4
+      adds:
+      - props:
+        - name: force
+          ns: http://fedramp.gov/ns/oscal
+          value: MAY
+    - control-id: ac-2.5
+      adds:
+      - props:
+        - name: force
+          ns: http://fedramp.gov/ns/oscal
+          value: MAY
+    - control-id: ac-2.7
+      adds:
+      - props:
+        - name: force
+          ns: http://fedramp.gov/ns/oscal
+          value: MAY
+    - control-id: ac-2.9
+      adds:
+      - props:
+        - name: force
+          ns: http://fedramp.gov/ns/oscal
+          value: MAY
+    - control-id: ac-2.11
+      adds:
+      - props:
+        - name: force
+          ns: http://fedramp.gov/ns/oscal
+          value: MAY
+    - control-id: ac-2.12
+      adds:
+      - props:
+        - name: force
+          ns: http://fedramp.gov/ns/oscal
+          value: MAY
+    - control-id: ac-2.13
+      adds:
+      - props:
+        - name: force
+          ns: http://fedramp.gov/ns/oscal
+          value: MAY
+    - control-id: ac-3
+      adds:
+      - props:
+        - name: force
+          ns: http://fedramp.gov/ns/oscal
+          value: MUST
+    - control-id: ac-4
+      adds:
+      - props:
+        - name: force
+          ns: http://fedramp.gov/ns/oscal
+          value: MAY
+    - control-id: ac-4.4
+      adds:
+      - props:
+        - name: force
+          ns: http://fedramp.gov/ns/oscal
+          value: MAY
+    - control-id: ac-4.21
+      adds:
+      - props:
+        - name: force
+          ns: http://fedramp.gov/ns/oscal
+          value: MAY
+    - control-id: ac-5
+      adds:
+      - props:
+        - name: force
+          ns: http://fedramp.gov/ns/oscal
+          value: MAY
+    - control-id: ac-6
+      adds:
+      - props:
+        - name: force
+          ns: http://fedramp.gov/ns/oscal
+          value: MAY
+    - control-id: ac-6.3
+      adds:
+      - props:
+        - name: force
+          ns: http://fedramp.gov/ns/oscal
+          value: MAY
+    - control-id: ac-6.5
+      adds:
+      - props:
+        - name: force
+          ns: http://fedramp.gov/ns/oscal
+          value: MAY
+    - control-id: ac-6.7
+      adds:
+      - props:
+        - name: force
+          ns: http://fedramp.gov/ns/oscal
+          value: MAY
+    - control-id: ac-6.9
+      adds:
+      - props:
+        - name: force
+          ns: http://fedramp.gov/ns/oscal
+          value: MAY
+    - control-id: ac-6.10
+      adds:
+      - props:
+        - name: force
+          ns: http://fedramp.gov/ns/oscal
+          value: MAY
+    - control-id: ac-7
+      adds:
+      - props:
+        - name: force
+          ns: http://fedramp.gov/ns/oscal
+          value: MUST
+    - control-id: ac-8
+      adds:
+      - props:
+        - name: force
+          ns: http://fedramp.gov/ns/oscal
+          value: MUST
+    - control-id: ac-10
+      adds:
+      - props:
+        - name: force
+          ns: http://fedramp.gov/ns/oscal
+          value: MAY
+    - control-id: ac-11
+      adds:
+      - props:
+        - name: force
+          ns: http://fedramp.gov/ns/oscal
+          value: MAY
+    - control-id: ac-11.1
+      adds:
+      - props:
+        - name: force
+          ns: http://fedramp.gov/ns/oscal
+          value: MAY
+    - control-id: ac-12
+      adds:
+      - props:
+        - name: force
+          ns: http://fedramp.gov/ns/oscal
+          value: MAY
+    - control-id: ac-14
+      adds:
+      - props:
+        - name: force
+          ns: http://fedramp.gov/ns/oscal
+          value: MUST
+    - control-id: ac-17
+      adds:
+      - props:
+        - name: force
+          ns: http://fedramp.gov/ns/oscal
+          value: MUST
+    - control-id: ac-17.1
+      adds:
+      - props:
+        - name: force
+          ns: http://fedramp.gov/ns/oscal
+          value: MAY
+    - control-id: ac-17.2
+      adds:
+      - props:
+        - name: force
+          ns: http://fedramp.gov/ns/oscal
+          value: MAY
+    - control-id: ac-17.3
+      adds:
+      - props:
+        - name: force
+          ns: http://fedramp.gov/ns/oscal
+          value: MAY
+    - control-id: ac-17.4
+      adds:
+      - props:
+        - name: force
+          ns: http://fedramp.gov/ns/oscal
+          value: MAY
+    - control-id: ac-18
+      adds:
+      - props:
+        - name: force
+          ns: http://fedramp.gov/ns/oscal
+          value: MUST
+    - control-id: ac-18.1
+      adds:
+      - props:
+        - name: force
+          ns: http://fedramp.gov/ns/oscal
+          value: MAY
+    - control-id: ac-18.3
+      adds:
+      - props:
+        - name: force
+          ns: http://fedramp.gov/ns/oscal
+          value: MAY
+    - control-id: ac-18.4
+      adds:
+      - props:
+        - name: force
+          ns: http://fedramp.gov/ns/oscal
+          value: MAY
+    - control-id: ac-18.5
+      adds:
+      - props:
+        - name: force
+          ns: http://fedramp.gov/ns/oscal
+          value: MAY
+    - control-id: ac-19
+      adds:
+      - props:
+        - name: force
+          ns: http://fedramp.gov/ns/oscal
+          value: MUST
+    - control-id: ac-19.5
+      adds:
+      - props:
+        - name: force
+          ns: http://fedramp.gov/ns/oscal
+          value: MAY
+    - control-id: ac-20.1
+      adds:
+      - props:
+        - name: force
+          ns: http://fedramp.gov/ns/oscal
+          value: MAY
+    - control-id: ac-20.2
+      adds:
+      - props:
+        - name: force
+          ns: http://fedramp.gov/ns/oscal
+          value: MAY
+    - control-id: ac-21
+      adds:
+      - props:
+        - name: force
+          ns: http://fedramp.gov/ns/oscal
+          value: MAY
+    - control-id: ac-22
+      adds:
+      - props:
+        - name: force
+          ns: http://fedramp.gov/ns/oscal
+          value: MUST
+    - control-id: au-6
+      adds:
+      - props:
+        - name: force
+          ns: http://fedramp.gov/ns/oscal
+          value: MUST
+    - control-id: au-6.5
+      adds:
+      - props:
+        - name: force
+          ns: http://fedramp.gov/ns/oscal
+          value: MAY
+    - control-id: au-10
+      adds:
+      - props:
+        - name: force
+          ns: http://fedramp.gov/ns/oscal
+          value: MAY
+    - control-id: au-12
+      adds:
+      - props:
+        - name: force
+          ns: http://fedramp.gov/ns/oscal
+          value: MUST
+    - control-id: au-1
+      adds:
+      - props:
+        - name: force
+          ns: http://fedramp.gov/ns/oscal
+          value: MUST
+    - control-id: au-2
+      adds:
+      - props:
+        - name: force
+          ns: http://fedramp.gov/ns/oscal
+          value: MUST
+    - control-id: au-3
+      adds:
+      - props:
+        - name: force
+          ns: http://fedramp.gov/ns/oscal
+          value: MUST
+    - control-id: au-3.1
+      adds:
+      - props:
+        - name: force
+          ns: http://fedramp.gov/ns/oscal
+          value: MAY
+    - control-id: au-4
+      adds:
+      - props:
+        - name: force
+          ns: http://fedramp.gov/ns/oscal
+          value: MUST
+    - control-id: au-5
+      adds:
+      - props:
+        - name: force
+          ns: http://fedramp.gov/ns/oscal
+          value: MUST
+    - control-id: au-5.1
+      adds:
+      - props:
+        - name: force
+          ns: http://fedramp.gov/ns/oscal
+          value: MAY
+    - control-id: au-5.2
+      adds:
+      - props:
+        - name: force
+          ns: http://fedramp.gov/ns/oscal
+          value: MAY
+    - control-id: au-6.1
+      adds:
+      - props:
+        - name: force
+          ns: http://fedramp.gov/ns/oscal
+          value: MAY
+    - control-id: au-6.3
+      adds:
+      - props:
+        - name: force
+          ns: http://fedramp.gov/ns/oscal
+          value: MAY
+    - control-id: au-6.4
+      adds:
+      - props:
+        - name: force
+          ns: http://fedramp.gov/ns/oscal
+          value: MAY
+    - control-id: au-6.6
+      adds:
+      - props:
+        - name: force
+          ns: http://fedramp.gov/ns/oscal
+          value: MAY
+    - control-id: au-6.7
+      adds:
+      - props:
+        - name: force
+          ns: http://fedramp.gov/ns/oscal
+          value: MAY
+    - control-id: au-7
+      adds:
+      - props:
+        - name: force
+          ns: http://fedramp.gov/ns/oscal
+          value: MAY
+    - control-id: au-7.1
+      adds:
+      - props:
+        - name: force
+          ns: http://fedramp.gov/ns/oscal
+          value: MAY
+    - control-id: au-8
+      adds:
+      - props:
+        - name: force
+          ns: http://fedramp.gov/ns/oscal
+          value: MUST
+    - control-id: au-9
+      adds:
+      - props:
+        - name: force
+          ns: http://fedramp.gov/ns/oscal
+          value: MUST
+    - control-id: au-9.2
+      adds:
+      - props:
+        - name: force
+          ns: http://fedramp.gov/ns/oscal
+          value: MAY
+    - control-id: au-9.3
+      adds:
+      - props:
+        - name: force
+          ns: http://fedramp.gov/ns/oscal
+          value: MAY
+    - control-id: au-9.4
+      adds:
+      - props:
+        - name: force
+          ns: http://fedramp.gov/ns/oscal
+          value: MAY
+    - control-id: au-11
+      adds:
+      - props:
+        - name: force
+          ns: http://fedramp.gov/ns/oscal
+          value: MUST
+    - control-id: au-12.1
+      adds:
+      - props:
+        - name: force
+          ns: http://fedramp.gov/ns/oscal
+          value: MAY
+    - control-id: au-12.3
+      adds:
+      - props:
+        - name: force
+          ns: http://fedramp.gov/ns/oscal
+          value: MAY
+    - control-id: ca-7
+      adds:
+      - props:
+        - name: force
+          ns: http://fedramp.gov/ns/oscal
+          value: MUST
+    - control-id: ca-8
+      adds:
+      - props:
+        - name: force
+          ns: http://fedramp.gov/ns/oscal
+          value: MUST
+    - control-id: ca-2
+      adds:
+      - props:
+        - name: force
+          ns: http://fedramp.gov/ns/oscal
+          value: MUST
+    - control-id: ca-2.3
+      adds:
+      - props:
+        - name: force
+          ns: http://fedramp.gov/ns/oscal
+          value: MAY
+    - control-id: ca-1
+      adds:
+      - props:
+        - name: force
+          ns: http://fedramp.gov/ns/oscal
+          value: MUST
+    - control-id: ca-2.1
+      adds:
+      - props:
+        - name: force
+          ns: http://fedramp.gov/ns/oscal
+          value: MUST
+    - control-id: ca-2.2
+      adds:
+      - props:
+        - name: force
+          ns: http://fedramp.gov/ns/oscal
+          value: MAY
+    - control-id: ca-3
+      adds:
+      - props:
+        - name: force
+          ns: http://fedramp.gov/ns/oscal
+          value: MUST
+    - control-id: ca-3.6
+      adds:
+      - props:
+        - name: force
+          ns: http://fedramp.gov/ns/oscal
+          value: MAY
+    - control-id: ca-6
+      adds:
+      - props:
+        - name: force
+          ns: http://fedramp.gov/ns/oscal
+          value: MUST
+    - control-id: ca-7.1
+      adds:
+      - props:
+        - name: force
+          ns: http://fedramp.gov/ns/oscal
+          value: MAY
+    - control-id: ca-7.4
+      adds:
+      - props:
+        - name: force
+          ns: http://fedramp.gov/ns/oscal
+          value: MUST
+    - control-id: ca-8.1
+      adds:
+      - props:
+        - name: force
+          ns: http://fedramp.gov/ns/oscal
+          value: MAY
+    - control-id: ca-8.2
+      adds:
+      - props:
+        - name: force
+          ns: http://fedramp.gov/ns/oscal
+          value: MAY
+    - control-id: ca-9
+      adds:
+      - props:
+        - name: force
+          ns: http://fedramp.gov/ns/oscal
+          value: MUST
+    - control-id: cm-1
+      adds:
+      - props:
+        - name: force
+          ns: http://fedramp.gov/ns/oscal
+          value: MUST
+    - control-id: cm-8
+      adds:
+      - props:
+        - name: force
+          ns: http://fedramp.gov/ns/oscal
+          value: MUST
+    - control-id: cm-11
+      adds:
+      - props:
+        - name: force
+          ns: http://fedramp.gov/ns/oscal
+          value: MUST
+    - control-id: cm-12
+      adds:
+      - props:
+        - name: force
+          ns: http://fedramp.gov/ns/oscal
+          value: MAY
+    - control-id: cm-12.1
+      adds:
+      - props:
+        - name: force
+          ns: http://fedramp.gov/ns/oscal
+          value: MAY
+    - control-id: cm-14
+      adds:
+      - props:
+        - name: force
+          ns: http://fedramp.gov/ns/oscal
+          value: MAY
+    - control-id: cm-2
+      adds:
+      - props:
+        - name: force
+          ns: http://fedramp.gov/ns/oscal
+          value: MUST
+    - control-id: cm-2.2
+      adds:
+      - props:
+        - name: force
+          ns: http://fedramp.gov/ns/oscal
+          value: MAY
+    - control-id: cm-2.3
+      adds:
+      - props:
+        - name: force
+          ns: http://fedramp.gov/ns/oscal
+          value: MAY
+    - control-id: cm-2.7
+      adds:
+      - props:
+        - name: force
+          ns: http://fedramp.gov/ns/oscal
+          value: MAY
+    - control-id: cm-3
+      adds:
+      - props:
+        - name: force
+          ns: http://fedramp.gov/ns/oscal
+          value: MAY
+    - control-id: cm-3.1
+      adds:
+      - props:
+        - name: force
+          ns: http://fedramp.gov/ns/oscal
+          value: MAY
+    - control-id: cm-3.2
+      adds:
+      - props:
+        - name: force
+          ns: http://fedramp.gov/ns/oscal
+          value: MAY
+    - control-id: cm-3.4
+      adds:
+      - props:
+        - name: force
+          ns: http://fedramp.gov/ns/oscal
+          value: MAY
+    - control-id: cm-3.6
+      adds:
+      - props:
+        - name: force
+          ns: http://fedramp.gov/ns/oscal
+          value: MAY
+    - control-id: cm-4
+      adds:
+      - props:
+        - name: force
+          ns: http://fedramp.gov/ns/oscal
+          value: MUST
+    - control-id: cm-4.1
+      adds:
+      - props:
+        - name: force
+          ns: http://fedramp.gov/ns/oscal
+          value: MAY
+    - control-id: cm-4.2
+      adds:
+      - props:
+        - name: force
+          ns: http://fedramp.gov/ns/oscal
+          value: MAY
+    - control-id: cm-5
+      adds:
+      - props:
+        - name: force
+          ns: http://fedramp.gov/ns/oscal
+          value: MUST
+    - control-id: cm-5.1
+      adds:
+      - props:
+        - name: force
+          ns: http://fedramp.gov/ns/oscal
+          value: MAY
+    - control-id: cm-5.5
+      adds:
+      - props:
+        - name: force
+          ns: http://fedramp.gov/ns/oscal
+          value: MAY
+    - control-id: cm-6
+      adds:
+      - props:
+        - name: force
+          ns: http://fedramp.gov/ns/oscal
+          value: MUST
+    - control-id: cm-6.1
+      adds:
+      - props:
+        - name: force
+          ns: http://fedramp.gov/ns/oscal
+          value: MAY
+    - control-id: cm-6.2
+      adds:
+      - props:
+        - name: force
+          ns: http://fedramp.gov/ns/oscal
+          value: MAY
+    - control-id: cm-7
+      adds:
+      - props:
+        - name: force
+          ns: http://fedramp.gov/ns/oscal
+          value: MUST
+    - control-id: cm-7.1
+      adds:
+      - props:
+        - name: force
+          ns: http://fedramp.gov/ns/oscal
+          value: MAY
+    - control-id: cm-7.2
+      adds:
+      - props:
+        - name: force
+          ns: http://fedramp.gov/ns/oscal
+          value: MAY
+    - control-id: cm-7.5
+      adds:
+      - props:
+        - name: force
+          ns: http://fedramp.gov/ns/oscal
+          value: MAY
+    - control-id: cm-8.1
+      adds:
+      - props:
+        - name: force
+          ns: http://fedramp.gov/ns/oscal
+          value: MAY
+    - control-id: cm-8.2
+      adds:
+      - props:
+        - name: force
+          ns: http://fedramp.gov/ns/oscal
+          value: MAY
+    - control-id: cm-8.3
+      adds:
+      - props:
+        - name: force
+          ns: http://fedramp.gov/ns/oscal
+          value: MAY
+    - control-id: cm-8.4
+      adds:
+      - props:
+        - name: force
+          ns: http://fedramp.gov/ns/oscal
+          value: MAY
+    - control-id: cm-9
+      adds:
+      - props:
+        - name: force
+          ns: http://fedramp.gov/ns/oscal
+          value: MAY
+    - control-id: cm-10
+      adds:
+      - props:
+        - name: force
+          ns: http://fedramp.gov/ns/oscal
+          value: MUST
+    - control-id: cp-7.1
+      adds:
+      - props:
+        - name: force
+          ns: http://fedramp.gov/ns/oscal
+          value: MAY
+    - control-id: cp-2.3
+      adds:
+      - props:
+        - name: force
+          ns: http://fedramp.gov/ns/oscal
+          value: MAY
+    - control-id: cp-10.4
+      adds:
+      - props:
+        - name: force
+          ns: http://fedramp.gov/ns/oscal
+          value: MAY
+    - control-id: cp-1
+      adds:
+      - props:
+        - name: force
+          ns: http://fedramp.gov/ns/oscal
+          value: MUST
+    - control-id: cp-2
+      adds:
+      - props:
+        - name: force
+          ns: http://fedramp.gov/ns/oscal
+          value: MUST
+    - control-id: cp-2.1
+      adds:
+      - props:
+        - name: force
+          ns: http://fedramp.gov/ns/oscal
+          value: MAY
+    - control-id: cp-2.2
+      adds:
+      - props:
+        - name: force
+          ns: http://fedramp.gov/ns/oscal
+          value: MAY
+    - control-id: cp-2.5
+      adds:
+      - props:
+        - name: force
+          ns: http://fedramp.gov/ns/oscal
+          value: MAY
+    - control-id: cp-2.8
+      adds:
+      - props:
+        - name: force
+          ns: http://fedramp.gov/ns/oscal
+          value: MAY
+    - control-id: cp-3
+      adds:
+      - props:
+        - name: force
+          ns: http://fedramp.gov/ns/oscal
+          value: MUST
+    - control-id: cp-3.1
+      adds:
+      - props:
+        - name: force
+          ns: http://fedramp.gov/ns/oscal
+          value: MAY
+    - control-id: cp-4
+      adds:
+      - props:
+        - name: force
+          ns: http://fedramp.gov/ns/oscal
+          value: MUST
+    - control-id: cp-4.1
+      adds:
+      - props:
+        - name: force
+          ns: http://fedramp.gov/ns/oscal
+          value: MAY
+    - control-id: cp-4.2
+      adds:
+      - props:
+        - name: force
+          ns: http://fedramp.gov/ns/oscal
+          value: MAY
+    - control-id: cp-6
+      adds:
+      - props:
+        - name: force
+          ns: http://fedramp.gov/ns/oscal
+          value: MAY
+    - control-id: cp-6.1
+      adds:
+      - props:
+        - name: force
+          ns: http://fedramp.gov/ns/oscal
+          value: MAY
+    - control-id: cp-6.2
+      adds:
+      - props:
+        - name: force
+          ns: http://fedramp.gov/ns/oscal
+          value: MAY
+    - control-id: cp-6.3
+      adds:
+      - props:
+        - name: force
+          ns: http://fedramp.gov/ns/oscal
+          value: MAY
+    - control-id: cp-7
+      adds:
+      - props:
+        - name: force
+          ns: http://fedramp.gov/ns/oscal
+          value: MAY
+    - control-id: cp-7.2
+      adds:
+      - props:
+        - name: force
+          ns: http://fedramp.gov/ns/oscal
+          value: MAY
+    - control-id: cp-7.3
+      adds:
+      - props:
+        - name: force
+          ns: http://fedramp.gov/ns/oscal
+          value: MAY
+    - control-id: cp-7.4
+      adds:
+      - props:
+        - name: force
+          ns: http://fedramp.gov/ns/oscal
+          value: MAY
+    - control-id: cp-8
+      adds:
+      - props:
+        - name: force
+          ns: http://fedramp.gov/ns/oscal
+          value: MAY
+    - control-id: cp-8.1
+      adds:
+      - props:
+        - name: force
+          ns: http://fedramp.gov/ns/oscal
+          value: MAY
+    - control-id: cp-8.2
+      adds:
+      - props:
+        - name: force
+          ns: http://fedramp.gov/ns/oscal
+          value: MAY
+    - control-id: cp-8.3
+      adds:
+      - props:
+        - name: force
+          ns: http://fedramp.gov/ns/oscal
+          value: MAY
+    - control-id: cp-8.4
+      adds:
+      - props:
+        - name: force
+          ns: http://fedramp.gov/ns/oscal
+          value: MAY
+    - control-id: cp-9
+      adds:
+      - props:
+        - name: force
+          ns: http://fedramp.gov/ns/oscal
+          value: MUST
+    - control-id: cp-9.1
+      adds:
+      - props:
+        - name: force
+          ns: http://fedramp.gov/ns/oscal
+          value: MAY
+    - control-id: cp-9.2
+      adds:
+      - props:
+        - name: force
+          ns: http://fedramp.gov/ns/oscal
+          value: MAY
+    - control-id: cp-9.3
+      adds:
+      - props:
+        - name: force
+          ns: http://fedramp.gov/ns/oscal
+          value: MAY
+    - control-id: cp-9.5
+      adds:
+      - props:
+        - name: force
+          ns: http://fedramp.gov/ns/oscal
+          value: MAY
+    - control-id: cp-9.8
+      adds:
+      - props:
+        - name: force
+          ns: http://fedramp.gov/ns/oscal
+          value: MAY
+    - control-id: cp-10
+      adds:
+      - props:
+        - name: force
+          ns: http://fedramp.gov/ns/oscal
+          value: MUST
+    - control-id: cp-10.2
+      adds:
+      - props:
+        - name: force
+          ns: http://fedramp.gov/ns/oscal
+          value: MAY
+    - control-id: ia-2
+      adds:
+      - props:
+        - name: force
+          ns: http://fedramp.gov/ns/oscal
+          value: MUST
+    - control-id: ia-2.1
+      adds:
+      - props:
+        - name: force
+          ns: http://fedramp.gov/ns/oscal
+          value: MUST
+    - control-id: ia-2.2
+      adds:
+      - props:
+        - name: force
+          ns: http://fedramp.gov/ns/oscal
+          value: MUST
+    - control-id: ia-2.8
+      adds:
+      - props:
+        - name: force
+          ns: http://fedramp.gov/ns/oscal
+          value: MUST
     - control-id: ia-5
       adds:
       - position: ending
@@ -221,14 +1211,1476 @@ profile:
             when passed through third parties, such as a browser. For example, a SAML
             assertion can be encrypted using XML-Encryption, or an OpenID Connect
             ID Token can be encrypted using JSON Web Encryption (JWE).'
+      - props:
+        - name: force
+          ns: http://fedramp.gov/ns/oscal
+          value: MUST
+    - control-id: ia-2.6
+      adds:
+      - props:
+        - name: force
+          ns: http://fedramp.gov/ns/oscal
+          value: MAY
+    - control-id: ia-4.4
+      adds:
+      - props:
+        - name: force
+          ns: http://fedramp.gov/ns/oscal
+          value: MAY
+    - control-id: ia-1
+      adds:
+      - props:
+        - name: force
+          ns: http://fedramp.gov/ns/oscal
+          value: MUST
+    - control-id: ia-2.5
+      adds:
+      - props:
+        - name: force
+          ns: http://fedramp.gov/ns/oscal
+          value: MAY
+    - control-id: ia-2.12
+      adds:
+      - props:
+        - name: force
+          ns: http://fedramp.gov/ns/oscal
+          value: MUST
+    - control-id: ia-3
+      adds:
+      - props:
+        - name: force
+          ns: http://fedramp.gov/ns/oscal
+          value: MAY
+    - control-id: ia-4
+      adds:
+      - props:
+        - name: force
+          ns: http://fedramp.gov/ns/oscal
+          value: MUST
+    - control-id: ia-5.1
+      adds:
+      - props:
+        - name: force
+          ns: http://fedramp.gov/ns/oscal
+          value: MUST
+    - control-id: ia-5.2
+      adds:
+      - props:
+        - name: force
+          ns: http://fedramp.gov/ns/oscal
+          value: MAY
+    - control-id: ia-5.6
+      adds:
+      - props:
+        - name: force
+          ns: http://fedramp.gov/ns/oscal
+          value: MAY
+    - control-id: ia-5.7
+      adds:
+      - props:
+        - name: force
+          ns: http://fedramp.gov/ns/oscal
+          value: MAY
+    - control-id: ia-5.8
+      adds:
+      - props:
+        - name: force
+          ns: http://fedramp.gov/ns/oscal
+          value: MAY
+    - control-id: ia-5.13
+      adds:
+      - props:
+        - name: force
+          ns: http://fedramp.gov/ns/oscal
+          value: MAY
+    - control-id: ia-6
+      adds:
+      - props:
+        - name: force
+          ns: http://fedramp.gov/ns/oscal
+          value: MUST
+    - control-id: ia-7
+      adds:
+      - props:
+        - name: force
+          ns: http://fedramp.gov/ns/oscal
+          value: MUST
+    - control-id: ia-8
+      adds:
+      - props:
+        - name: force
+          ns: http://fedramp.gov/ns/oscal
+          value: MUST
+    - control-id: ia-8.1
+      adds:
+      - props:
+        - name: force
+          ns: http://fedramp.gov/ns/oscal
+          value: MUST
+    - control-id: ia-8.2
+      adds:
+      - props:
+        - name: force
+          ns: http://fedramp.gov/ns/oscal
+          value: MUST
+    - control-id: ia-8.4
+      adds:
+      - props:
+        - name: force
+          ns: http://fedramp.gov/ns/oscal
+          value: MUST
+    - control-id: ia-11
+      adds:
+      - props:
+        - name: force
+          ns: http://fedramp.gov/ns/oscal
+          value: MUST
+    - control-id: ia-12
+      adds:
+      - props:
+        - name: force
+          ns: http://fedramp.gov/ns/oscal
+          value: MAY
+    - control-id: ia-12.2
+      adds:
+      - props:
+        - name: force
+          ns: http://fedramp.gov/ns/oscal
+          value: MAY
+    - control-id: ia-12.3
+      adds:
+      - props:
+        - name: force
+          ns: http://fedramp.gov/ns/oscal
+          value: MAY
+    - control-id: ia-12.4
+      adds:
+      - props:
+        - name: force
+          ns: http://fedramp.gov/ns/oscal
+          value: MAY
+    - control-id: ia-12.5
+      adds:
+      - props:
+        - name: force
+          ns: http://fedramp.gov/ns/oscal
+          value: MAY
+    - control-id: ir-1
+      adds:
+      - props:
+        - name: force
+          ns: http://fedramp.gov/ns/oscal
+          value: MUST
+    - control-id: ir-2
+      adds:
+      - props:
+        - name: force
+          ns: http://fedramp.gov/ns/oscal
+          value: MUST
+    - control-id: ir-2.1
+      adds:
+      - props:
+        - name: force
+          ns: http://fedramp.gov/ns/oscal
+          value: MAY
+    - control-id: ir-2.2
+      adds:
+      - props:
+        - name: force
+          ns: http://fedramp.gov/ns/oscal
+          value: MAY
+    - control-id: ir-3
+      adds:
+      - props:
+        - name: force
+          ns: http://fedramp.gov/ns/oscal
+          value: MAY
+    - control-id: ir-3.2
+      adds:
+      - props:
+        - name: force
+          ns: http://fedramp.gov/ns/oscal
+          value: MAY
+    - control-id: ir-4
+      adds:
+      - props:
+        - name: force
+          ns: http://fedramp.gov/ns/oscal
+          value: MUST
+    - control-id: ir-4.1
+      adds:
+      - props:
+        - name: force
+          ns: http://fedramp.gov/ns/oscal
+          value: MAY
+    - control-id: ir-4.2
+      adds:
+      - props:
+        - name: force
+          ns: http://fedramp.gov/ns/oscal
+          value: MAY
+    - control-id: ir-4.4
+      adds:
+      - props:
+        - name: force
+          ns: http://fedramp.gov/ns/oscal
+          value: MAY
+    - control-id: ir-4.6
+      adds:
+      - props:
+        - name: force
+          ns: http://fedramp.gov/ns/oscal
+          value: MAY
+    - control-id: ir-4.11
+      adds:
+      - props:
+        - name: force
+          ns: http://fedramp.gov/ns/oscal
+          value: MAY
+    - control-id: ir-5
+      adds:
+      - props:
+        - name: force
+          ns: http://fedramp.gov/ns/oscal
+          value: MUST
+    - control-id: ir-5.1
+      adds:
+      - props:
+        - name: force
+          ns: http://fedramp.gov/ns/oscal
+          value: MAY
+    - control-id: ir-6
+      adds:
+      - props:
+        - name: force
+          ns: http://fedramp.gov/ns/oscal
+          value: MUST
+    - control-id: ir-6.1
+      adds:
+      - props:
+        - name: force
+          ns: http://fedramp.gov/ns/oscal
+          value: MAY
+    - control-id: ir-6.3
+      adds:
+      - props:
+        - name: force
+          ns: http://fedramp.gov/ns/oscal
+          value: MAY
+    - control-id: ir-7
+      adds:
+      - props:
+        - name: force
+          ns: http://fedramp.gov/ns/oscal
+          value: MUST
+    - control-id: ir-7.1
+      adds:
+      - props:
+        - name: force
+          ns: http://fedramp.gov/ns/oscal
+          value: MAY
+    - control-id: ir-8
+      adds:
+      - props:
+        - name: force
+          ns: http://fedramp.gov/ns/oscal
+          value: MUST
+    - control-id: ir-9
+      adds:
+      - props:
+        - name: force
+          ns: http://fedramp.gov/ns/oscal
+          value: MAY
+    - control-id: ir-9.2
+      adds:
+      - props:
+        - name: force
+          ns: http://fedramp.gov/ns/oscal
+          value: MAY
+    - control-id: ir-9.3
+      adds:
+      - props:
+        - name: force
+          ns: http://fedramp.gov/ns/oscal
+          value: MAY
+    - control-id: ir-9.4
+      adds:
+      - props:
+        - name: force
+          ns: http://fedramp.gov/ns/oscal
+          value: MAY
+    - control-id: ma-5
+      adds:
+      - props:
+        - name: force
+          ns: http://fedramp.gov/ns/oscal
+          value: MUST
+    - control-id: ma-5.1
+      adds:
+      - props:
+        - name: force
+          ns: http://fedramp.gov/ns/oscal
+          value: MAY
+    - control-id: ma-1
+      adds:
+      - props:
+        - name: force
+          ns: http://fedramp.gov/ns/oscal
+          value: MUST
+    - control-id: ma-2
+      adds:
+      - props:
+        - name: force
+          ns: http://fedramp.gov/ns/oscal
+          value: MUST
+    - control-id: ma-2.2
+      adds:
+      - props:
+        - name: force
+          ns: http://fedramp.gov/ns/oscal
+          value: MAY
+    - control-id: ma-3
+      adds:
+      - props:
+        - name: force
+          ns: http://fedramp.gov/ns/oscal
+          value: MAY
+    - control-id: ma-3.1
+      adds:
+      - props:
+        - name: force
+          ns: http://fedramp.gov/ns/oscal
+          value: MAY
+    - control-id: ma-3.2
+      adds:
+      - props:
+        - name: force
+          ns: http://fedramp.gov/ns/oscal
+          value: MAY
+    - control-id: ma-3.3
+      adds:
+      - props:
+        - name: force
+          ns: http://fedramp.gov/ns/oscal
+          value: MAY
+    - control-id: ma-4
+      adds:
+      - props:
+        - name: force
+          ns: http://fedramp.gov/ns/oscal
+          value: MUST
+    - control-id: ma-4.3
+      adds:
+      - props:
+        - name: force
+          ns: http://fedramp.gov/ns/oscal
+          value: MAY
+    - control-id: ma-6
+      adds:
+      - props:
+        - name: force
+          ns: http://fedramp.gov/ns/oscal
+          value: MAY
+    - control-id: ps-7
+      adds:
+      - props:
+        - name: force
+          ns: http://fedramp.gov/ns/oscal
+          value: MUST
+    - control-id: ps-1
+      adds:
+      - props:
+        - name: force
+          ns: http://fedramp.gov/ns/oscal
+          value: MUST
+    - control-id: ps-2
+      adds:
+      - props:
+        - name: force
+          ns: http://fedramp.gov/ns/oscal
+          value: MUST
+    - control-id: ps-3
+      adds:
+      - props:
+        - name: force
+          ns: http://fedramp.gov/ns/oscal
+          value: MUST
+    - control-id: ps-3.3
+      adds:
+      - props:
+        - name: force
+          ns: http://fedramp.gov/ns/oscal
+          value: MAY
+    - control-id: ps-4
+      adds:
+      - props:
+        - name: force
+          ns: http://fedramp.gov/ns/oscal
+          value: MUST
+    - control-id: ps-4.2
+      adds:
+      - props:
+        - name: force
+          ns: http://fedramp.gov/ns/oscal
+          value: MAY
+    - control-id: ps-5
+      adds:
+      - props:
+        - name: force
+          ns: http://fedramp.gov/ns/oscal
+          value: MUST
+    - control-id: ps-6
+      adds:
+      - props:
+        - name: force
+          ns: http://fedramp.gov/ns/oscal
+          value: MUST
+    - control-id: ps-8
+      adds:
+      - props:
+        - name: force
+          ns: http://fedramp.gov/ns/oscal
+          value: MUST
+    - control-id: ps-9
+      adds:
+      - props:
+        - name: force
+          ns: http://fedramp.gov/ns/oscal
+          value: MUST
+    - control-id: ra-5
+      adds:
+      - props:
+        - name: force
+          ns: http://fedramp.gov/ns/oscal
+          value: MUST
+    - control-id: ra-5.2
+      adds:
+      - props:
+        - name: force
+          ns: http://fedramp.gov/ns/oscal
+          value: MUST
+    - control-id: ra-5.3
+      adds:
+      - props:
+        - name: force
+          ns: http://fedramp.gov/ns/oscal
+          value: MAY
+    - control-id: ra-5.4
+      adds:
+      - props:
+        - name: force
+          ns: http://fedramp.gov/ns/oscal
+          value: MAY
+    - control-id: ra-5.5
+      adds:
+      - props:
+        - name: force
+          ns: http://fedramp.gov/ns/oscal
+          value: MAY
+    - control-id: ra-5.8
+      adds:
+      - props:
+        - name: force
+          ns: http://fedramp.gov/ns/oscal
+          value: MAY
+    - control-id: ra-5.11
+      adds:
+      - props:
+        - name: force
+          ns: http://fedramp.gov/ns/oscal
+          value: MUST
+    - control-id: ra-7
+      adds:
+      - props:
+        - name: force
+          ns: http://fedramp.gov/ns/oscal
+          value: MUST
+    - control-id: ra-1
+      adds:
+      - props:
+        - name: force
+          ns: http://fedramp.gov/ns/oscal
+          value: MUST
+    - control-id: ra-2
+      adds:
+      - props:
+        - name: force
+          ns: http://fedramp.gov/ns/oscal
+          value: MUST
+    - control-id: ra-3
+      adds:
+      - props:
+        - name: force
+          ns: http://fedramp.gov/ns/oscal
+          value: MUST
+    - control-id: ra-3.1
+      adds:
+      - props:
+        - name: force
+          ns: http://fedramp.gov/ns/oscal
+          value: MUST
+    - control-id: ra-9
+      adds:
+      - props:
+        - name: force
+          ns: http://fedramp.gov/ns/oscal
+          value: MAY
+    - control-id: sa-5
+      adds:
+      - props:
+        - name: force
+          ns: http://fedramp.gov/ns/oscal
+          value: MUST
+    - control-id: sa-9.5
+      adds:
+      - props:
+        - name: force
+          ns: http://fedramp.gov/ns/oscal
+          value: MAY
+    - control-id: sa-9.2
+      adds:
+      - props:
+        - name: force
+          ns: http://fedramp.gov/ns/oscal
+          value: MAY
+    - control-id: sa-1
+      adds:
+      - props:
+        - name: force
+          ns: http://fedramp.gov/ns/oscal
+          value: MUST
+    - control-id: sa-2
+      adds:
+      - props:
+        - name: force
+          ns: http://fedramp.gov/ns/oscal
+          value: MUST
+    - control-id: sa-3
+      adds:
+      - props:
+        - name: force
+          ns: http://fedramp.gov/ns/oscal
+          value: MUST
+    - control-id: sa-4
+      adds:
+      - props:
+        - name: force
+          ns: http://fedramp.gov/ns/oscal
+          value: MUST
+    - control-id: sa-4.1
+      adds:
+      - props:
+        - name: force
+          ns: http://fedramp.gov/ns/oscal
+          value: MAY
+    - control-id: sa-4.2
+      adds:
+      - props:
+        - name: force
+          ns: http://fedramp.gov/ns/oscal
+          value: MAY
+    - control-id: sa-4.5
+      adds:
+      - props:
+        - name: force
+          ns: http://fedramp.gov/ns/oscal
+          value: MAY
+    - control-id: sa-4.9
+      adds:
+      - props:
+        - name: force
+          ns: http://fedramp.gov/ns/oscal
+          value: MAY
+    - control-id: sa-4.10
+      adds:
+      - props:
+        - name: force
+          ns: http://fedramp.gov/ns/oscal
+          value: MUST
+    - control-id: sa-8
+      adds:
+      - props:
+        - name: force
+          ns: http://fedramp.gov/ns/oscal
+          value: MUST
+    - control-id: sa-9
+      adds:
+      - props:
+        - name: force
+          ns: http://fedramp.gov/ns/oscal
+          value: MUST
+    - control-id: sa-9.1
+      adds:
+      - props:
+        - name: force
+          ns: http://fedramp.gov/ns/oscal
+          value: MAY
+    - control-id: sa-10
+      adds:
+      - props:
+        - name: force
+          ns: http://fedramp.gov/ns/oscal
+          value: MAY
+    - control-id: sa-11
+      adds:
+      - props:
+        - name: force
+          ns: http://fedramp.gov/ns/oscal
+          value: MAY
+    - control-id: sa-11.1
+      adds:
+      - props:
+        - name: force
+          ns: http://fedramp.gov/ns/oscal
+          value: MAY
+    - control-id: sa-11.2
+      adds:
+      - props:
+        - name: force
+          ns: http://fedramp.gov/ns/oscal
+          value: MAY
+    - control-id: sa-15
+      adds:
+      - props:
+        - name: force
+          ns: http://fedramp.gov/ns/oscal
+          value: MAY
+    - control-id: sa-15.3
+      adds:
+      - props:
+        - name: force
+          ns: http://fedramp.gov/ns/oscal
+          value: MAY
+    - control-id: sa-16
+      adds:
+      - props:
+        - name: force
+          ns: http://fedramp.gov/ns/oscal
+          value: MAY
+    - control-id: sa-17
+      adds:
+      - props:
+        - name: force
+          ns: http://fedramp.gov/ns/oscal
+          value: MAY
+    - control-id: sa-21
+      adds:
+      - props:
+        - name: force
+          ns: http://fedramp.gov/ns/oscal
+          value: MAY
+    - control-id: sa-22
+      adds:
+      - props:
+        - name: force
+          ns: http://fedramp.gov/ns/oscal
+          value: MUST
+    - control-id: sc-7
+      adds:
+      - props:
+        - name: force
+          ns: http://fedramp.gov/ns/oscal
+          value: MUST
+    - control-id: sc-13
+      adds:
+      - props:
+        - name: force
+          ns: http://fedramp.gov/ns/oscal
+          value: MUST
+    - control-id: sc-1
+      adds:
+      - props:
+        - name: force
+          ns: http://fedramp.gov/ns/oscal
+          value: MUST
+    - control-id: sc-2
+      adds:
+      - props:
+        - name: force
+          ns: http://fedramp.gov/ns/oscal
+          value: MAY
+    - control-id: sc-3
+      adds:
+      - props:
+        - name: force
+          ns: http://fedramp.gov/ns/oscal
+          value: MAY
+    - control-id: sc-4
+      adds:
+      - props:
+        - name: force
+          ns: http://fedramp.gov/ns/oscal
+          value: MAY
+    - control-id: sc-5
+      adds:
+      - props:
+        - name: force
+          ns: http://fedramp.gov/ns/oscal
+          value: MUST
+    - control-id: sc-7.3
+      adds:
+      - props:
+        - name: force
+          ns: http://fedramp.gov/ns/oscal
+          value: MAY
+    - control-id: sc-7.4
+      adds:
+      - props:
+        - name: force
+          ns: http://fedramp.gov/ns/oscal
+          value: MAY
+    - control-id: sc-7.5
+      adds:
+      - props:
+        - name: force
+          ns: http://fedramp.gov/ns/oscal
+          value: MAY
+    - control-id: sc-7.7
+      adds:
+      - props:
+        - name: force
+          ns: http://fedramp.gov/ns/oscal
+          value: MAY
+    - control-id: sc-7.8
+      adds:
+      - props:
+        - name: force
+          ns: http://fedramp.gov/ns/oscal
+          value: MAY
+    - control-id: sc-7.10
+      adds:
+      - props:
+        - name: force
+          ns: http://fedramp.gov/ns/oscal
+          value: MAY
+    - control-id: sc-7.12
+      adds:
+      - props:
+        - name: force
+          ns: http://fedramp.gov/ns/oscal
+          value: MAY
+    - control-id: sc-7.18
+      adds:
+      - props:
+        - name: force
+          ns: http://fedramp.gov/ns/oscal
+          value: MAY
+    - control-id: sc-7.20
+      adds:
+      - props:
+        - name: force
+          ns: http://fedramp.gov/ns/oscal
+          value: MAY
+    - control-id: sc-7.21
+      adds:
+      - props:
+        - name: force
+          ns: http://fedramp.gov/ns/oscal
+          value: MAY
+    - control-id: sc-8
+      adds:
+      - props:
+        - name: force
+          ns: http://fedramp.gov/ns/oscal
+          value: MUST
+    - control-id: sc-8.1
+      adds:
+      - props:
+        - name: force
+          ns: http://fedramp.gov/ns/oscal
+          value: MUST
+    - control-id: sc-10
+      adds:
+      - props:
+        - name: force
+          ns: http://fedramp.gov/ns/oscal
+          value: MAY
+    - control-id: sc-12
+      adds:
+      - props:
+        - name: force
+          ns: http://fedramp.gov/ns/oscal
+          value: MUST
+    - control-id: sc-12.1
+      adds:
+      - props:
+        - name: force
+          ns: http://fedramp.gov/ns/oscal
+          value: MAY
+    - control-id: sc-15
+      adds:
+      - props:
+        - name: force
+          ns: http://fedramp.gov/ns/oscal
+          value: MUST
+    - control-id: sc-17
+      adds:
+      - props:
+        - name: force
+          ns: http://fedramp.gov/ns/oscal
+          value: MAY
+    - control-id: sc-18
+      adds:
+      - props:
+        - name: force
+          ns: http://fedramp.gov/ns/oscal
+          value: MAY
+    - control-id: sc-20
+      adds:
+      - props:
+        - name: force
+          ns: http://fedramp.gov/ns/oscal
+          value: MUST
+    - control-id: sc-21
+      adds:
+      - props:
+        - name: force
+          ns: http://fedramp.gov/ns/oscal
+          value: MUST
+    - control-id: sc-22
+      adds:
+      - props:
+        - name: force
+          ns: http://fedramp.gov/ns/oscal
+          value: MUST
+    - control-id: sc-23
+      adds:
+      - props:
+        - name: force
+          ns: http://fedramp.gov/ns/oscal
+          value: MAY
+    - control-id: sc-24
+      adds:
+      - props:
+        - name: force
+          ns: http://fedramp.gov/ns/oscal
+          value: MAY
+    - control-id: sc-28
+      adds:
+      - props:
+        - name: force
+          ns: http://fedramp.gov/ns/oscal
+          value: MUST
+    - control-id: sc-28.1
+      adds:
+      - props:
+        - name: force
+          ns: http://fedramp.gov/ns/oscal
+          value: MUST
+    - control-id: sc-39
+      adds:
+      - props:
+        - name: force
+          ns: http://fedramp.gov/ns/oscal
+          value: MUST
+    - control-id: sc-45
+      adds:
+      - props:
+        - name: force
+          ns: http://fedramp.gov/ns/oscal
+          value: MAY
+    - control-id: sc-45.1
+      adds:
+      - props:
+        - name: force
+          ns: http://fedramp.gov/ns/oscal
+          value: MAY
+    - control-id: si-2
+      adds:
+      - props:
+        - name: force
+          ns: http://fedramp.gov/ns/oscal
+          value: MUST
+    - control-id: si-2.2
+      adds:
+      - props:
+        - name: force
+          ns: http://fedramp.gov/ns/oscal
+          value: MAY
+    - control-id: si-4
+      adds:
+      - props:
+        - name: force
+          ns: http://fedramp.gov/ns/oscal
+          value: MUST
+    - control-id: si-4.1
+      adds:
+      - props:
+        - name: force
+          ns: http://fedramp.gov/ns/oscal
+          value: MAY
+    - control-id: si-4.2
+      adds:
+      - props:
+        - name: force
+          ns: http://fedramp.gov/ns/oscal
+          value: MAY
+    - control-id: si-4.4
+      adds:
+      - props:
+        - name: force
+          ns: http://fedramp.gov/ns/oscal
+          value: MAY
+    - control-id: si-4.5
+      adds:
+      - props:
+        - name: force
+          ns: http://fedramp.gov/ns/oscal
+          value: MAY
+    - control-id: si-5
+      adds:
+      - props:
+        - name: force
+          ns: http://fedramp.gov/ns/oscal
+          value: MUST
+    - control-id: si-8
+      adds:
+      - props:
+        - name: force
+          ns: http://fedramp.gov/ns/oscal
+          value: MAY
+    - control-id: si-1
+      adds:
+      - props:
+        - name: force
+          ns: http://fedramp.gov/ns/oscal
+          value: MUST
+    - control-id: si-2.3
+      adds:
+      - props:
+        - name: force
+          ns: http://fedramp.gov/ns/oscal
+          value: MAY
+    - control-id: si-3
+      adds:
+      - props:
+        - name: force
+          ns: http://fedramp.gov/ns/oscal
+          value: MUST
+    - control-id: si-4.10
+      adds:
+      - props:
+        - name: force
+          ns: http://fedramp.gov/ns/oscal
+          value: MAY
+    - control-id: si-4.11
+      adds:
+      - props:
+        - name: force
+          ns: http://fedramp.gov/ns/oscal
+          value: MAY
+    - control-id: si-4.12
+      adds:
+      - props:
+        - name: force
+          ns: http://fedramp.gov/ns/oscal
+          value: MAY
+    - control-id: si-4.14
+      adds:
+      - props:
+        - name: force
+          ns: http://fedramp.gov/ns/oscal
+          value: MAY
+    - control-id: si-4.16
+      adds:
+      - props:
+        - name: force
+          ns: http://fedramp.gov/ns/oscal
+          value: MAY
+    - control-id: si-4.18
+      adds:
+      - props:
+        - name: force
+          ns: http://fedramp.gov/ns/oscal
+          value: MAY
+    - control-id: si-4.19
+      adds:
+      - props:
+        - name: force
+          ns: http://fedramp.gov/ns/oscal
+          value: MAY
+    - control-id: si-4.20
+      adds:
+      - props:
+        - name: force
+          ns: http://fedramp.gov/ns/oscal
+          value: MAY
+    - control-id: si-4.22
+      adds:
+      - props:
+        - name: force
+          ns: http://fedramp.gov/ns/oscal
+          value: MAY
+    - control-id: si-4.23
+      adds:
+      - props:
+        - name: force
+          ns: http://fedramp.gov/ns/oscal
+          value: MAY
+    - control-id: si-5.1
+      adds:
+      - props:
+        - name: force
+          ns: http://fedramp.gov/ns/oscal
+          value: MAY
+    - control-id: si-6
+      adds:
+      - props:
+        - name: force
+          ns: http://fedramp.gov/ns/oscal
+          value: MAY
+    - control-id: si-7
+      adds:
+      - props:
+        - name: force
+          ns: http://fedramp.gov/ns/oscal
+          value: MAY
+    - control-id: si-7.1
+      adds:
+      - props:
+        - name: force
+          ns: http://fedramp.gov/ns/oscal
+          value: MAY
+    - control-id: si-7.2
+      adds:
+      - props:
+        - name: force
+          ns: http://fedramp.gov/ns/oscal
+          value: MAY
+    - control-id: si-7.5
+      adds:
+      - props:
+        - name: force
+          ns: http://fedramp.gov/ns/oscal
+          value: MAY
+    - control-id: si-7.7
+      adds:
+      - props:
+        - name: force
+          ns: http://fedramp.gov/ns/oscal
+          value: MAY
+    - control-id: si-7.15
+      adds:
+      - props:
+        - name: force
+          ns: http://fedramp.gov/ns/oscal
+          value: MAY
+    - control-id: si-8.2
+      adds:
+      - props:
+        - name: force
+          ns: http://fedramp.gov/ns/oscal
+          value: MAY
+    - control-id: si-10
+      adds:
+      - props:
+        - name: force
+          ns: http://fedramp.gov/ns/oscal
+          value: MAY
+    - control-id: si-11
+      adds:
+      - props:
+        - name: force
+          ns: http://fedramp.gov/ns/oscal
+          value: MAY
+    - control-id: si-12
+      adds:
+      - props:
+        - name: force
+          ns: http://fedramp.gov/ns/oscal
+          value: MUST
+    - control-id: si-16
+      adds:
+      - props:
+        - name: force
+          ns: http://fedramp.gov/ns/oscal
+          value: MAY
+    - control-id: sr-3
+      adds:
+      - props:
+        - name: force
+          ns: http://fedramp.gov/ns/oscal
+          value: MUST
+    - control-id: sr-8
+      adds:
+      - props:
+        - name: force
+          ns: http://fedramp.gov/ns/oscal
+          value: MUST
+    - control-id: sr-1
+      adds:
+      - props:
+        - name: force
+          ns: http://fedramp.gov/ns/oscal
+          value: MUST
+    - control-id: sr-2
+      adds:
+      - props:
+        - name: force
+          ns: http://fedramp.gov/ns/oscal
+          value: MUST
+    - control-id: sr-2.1
+      adds:
+      - props:
+        - name: force
+          ns: http://fedramp.gov/ns/oscal
+          value: MUST
+    - control-id: sr-5
+      adds:
+      - props:
+        - name: force
+          ns: http://fedramp.gov/ns/oscal
+          value: MUST
+    - control-id: sr-6
+      adds:
+      - props:
+        - name: force
+          ns: http://fedramp.gov/ns/oscal
+          value: MAY
+    - control-id: sr-9
+      adds:
+      - props:
+        - name: force
+          ns: http://fedramp.gov/ns/oscal
+          value: MAY
+    - control-id: sr-9.1
+      adds:
+      - props:
+        - name: force
+          ns: http://fedramp.gov/ns/oscal
+          value: MAY
+    - control-id: sr-10
+      adds:
+      - props:
+        - name: force
+          ns: http://fedramp.gov/ns/oscal
+          value: MUST
+    - control-id: sr-11
+      adds:
+      - props:
+        - name: force
+          ns: http://fedramp.gov/ns/oscal
+          value: MUST
+    - control-id: sr-11.1
+      adds:
+      - props:
+        - name: force
+          ns: http://fedramp.gov/ns/oscal
+          value: MUST
+    - control-id: sr-11.2
+      adds:
+      - props:
+        - name: force
+          ns: http://fedramp.gov/ns/oscal
+          value: MUST
+    - control-id: sr-12
+      adds:
+      - props:
+        - name: force
+          ns: http://fedramp.gov/ns/oscal
+          value: MUST
+    - control-id: at-1
+      adds:
+      - props:
+        - name: force
+          ns: http://fedramp.gov/ns/oscal
+          value: MUST
+    - control-id: at-2
+      adds:
+      - props:
+        - name: force
+          ns: http://fedramp.gov/ns/oscal
+          value: MUST
+    - control-id: at-2.2
+      adds:
+      - props:
+        - name: force
+          ns: http://fedramp.gov/ns/oscal
+          value: MUST
+    - control-id: at-2.3
+      adds:
+      - props:
+        - name: force
+          ns: http://fedramp.gov/ns/oscal
+          value: MAY
+    - control-id: at-3
+      adds:
+      - props:
+        - name: force
+          ns: http://fedramp.gov/ns/oscal
+          value: MUST
+    - control-id: at-4
+      adds:
+      - props:
+        - name: force
+          ns: http://fedramp.gov/ns/oscal
+          value: MUST
+    - control-id: mp-1
+      adds:
+      - props:
+        - name: force
+          ns: http://fedramp.gov/ns/oscal
+          value: MUST
+    - control-id: mp-2
+      adds:
+      - props:
+        - name: force
+          ns: http://fedramp.gov/ns/oscal
+          value: MUST
+    - control-id: mp-3
+      adds:
+      - props:
+        - name: force
+          ns: http://fedramp.gov/ns/oscal
+          value: MAY
+    - control-id: mp-4
+      adds:
+      - props:
+        - name: force
+          ns: http://fedramp.gov/ns/oscal
+          value: MAY
+    - control-id: mp-5
+      adds:
+      - props:
+        - name: force
+          ns: http://fedramp.gov/ns/oscal
+          value: MAY
+    - control-id: mp-6
+      adds:
+      - props:
+        - name: force
+          ns: http://fedramp.gov/ns/oscal
+          value: MUST
+    - control-id: mp-6.1
+      adds:
+      - props:
+        - name: force
+          ns: http://fedramp.gov/ns/oscal
+          value: MAY
+    - control-id: mp-6.2
+      adds:
+      - props:
+        - name: force
+          ns: http://fedramp.gov/ns/oscal
+          value: MAY
+    - control-id: mp-6.3
+      adds:
+      - props:
+        - name: force
+          ns: http://fedramp.gov/ns/oscal
+          value: MAY
+    - control-id: mp-7
+      adds:
+      - props:
+        - name: force
+          ns: http://fedramp.gov/ns/oscal
+          value: MUST
+    - control-id: pe-1
+      adds:
+      - props:
+        - name: force
+          ns: http://fedramp.gov/ns/oscal
+          value: MUST
+    - control-id: pe-2
+      adds:
+      - props:
+        - name: force
+          ns: http://fedramp.gov/ns/oscal
+          value: MUST
+    - control-id: pe-3
+      adds:
+      - props:
+        - name: force
+          ns: http://fedramp.gov/ns/oscal
+          value: MUST
+    - control-id: pe-3.1
+      adds:
+      - props:
+        - name: force
+          ns: http://fedramp.gov/ns/oscal
+          value: MAY
+    - control-id: pe-4
+      adds:
+      - props:
+        - name: force
+          ns: http://fedramp.gov/ns/oscal
+          value: MAY
+    - control-id: pe-5
+      adds:
+      - props:
+        - name: force
+          ns: http://fedramp.gov/ns/oscal
+          value: MAY
+    - control-id: pe-6
+      adds:
+      - props:
+        - name: force
+          ns: http://fedramp.gov/ns/oscal
+          value: MUST
+    - control-id: pe-6.1
+      adds:
+      - props:
+        - name: force
+          ns: http://fedramp.gov/ns/oscal
+          value: MAY
+    - control-id: pe-6.4
+      adds:
+      - props:
+        - name: force
+          ns: http://fedramp.gov/ns/oscal
+          value: MAY
+    - control-id: pe-8
+      adds:
+      - props:
+        - name: force
+          ns: http://fedramp.gov/ns/oscal
+          value: MUST
+    - control-id: pe-8.1
+      adds:
+      - props:
+        - name: force
+          ns: http://fedramp.gov/ns/oscal
+          value: MAY
+    - control-id: pe-9
+      adds:
+      - props:
+        - name: force
+          ns: http://fedramp.gov/ns/oscal
+          value: MAY
+    - control-id: pe-10
+      adds:
+      - props:
+        - name: force
+          ns: http://fedramp.gov/ns/oscal
+          value: MAY
+    - control-id: pe-11
+      adds:
+      - props:
+        - name: force
+          ns: http://fedramp.gov/ns/oscal
+          value: MAY
+    - control-id: pe-11.1
+      adds:
+      - props:
+        - name: force
+          ns: http://fedramp.gov/ns/oscal
+          value: MAY
+    - control-id: pe-12
+      adds:
+      - props:
+        - name: force
+          ns: http://fedramp.gov/ns/oscal
+          value: MUST
+    - control-id: pe-13
+      adds:
+      - props:
+        - name: force
+          ns: http://fedramp.gov/ns/oscal
+          value: MUST
+    - control-id: pe-13.1
+      adds:
+      - props:
+        - name: force
+          ns: http://fedramp.gov/ns/oscal
+          value: MAY
+    - control-id: pe-13.2
+      adds:
+      - props:
+        - name: force
+          ns: http://fedramp.gov/ns/oscal
+          value: MAY
+    - control-id: pe-14
+      adds:
+      - props:
+        - name: force
+          ns: http://fedramp.gov/ns/oscal
+          value: MUST
+    - control-id: pe-14.2
+      adds:
+      - props:
+        - name: force
+          ns: http://fedramp.gov/ns/oscal
+          value: MAY
+    - control-id: pe-15
+      adds:
+      - props:
+        - name: force
+          ns: http://fedramp.gov/ns/oscal
+          value: MUST
+    - control-id: pe-15.1
+      adds:
+      - props:
+        - name: force
+          ns: http://fedramp.gov/ns/oscal
+          value: MAY
+    - control-id: pe-16
+      adds:
+      - props:
+        - name: force
+          ns: http://fedramp.gov/ns/oscal
+          value: MUST
+    - control-id: pe-17
+      adds:
+      - props:
+        - name: force
+          ns: http://fedramp.gov/ns/oscal
+          value: MAY
+    - control-id: pe-18
+      adds:
+      - props:
+        - name: force
+          ns: http://fedramp.gov/ns/oscal
+          value: MAY
+    - control-id: pl-1
+      adds:
+      - props:
+        - name: force
+          ns: http://fedramp.gov/ns/oscal
+          value: MUST
+    - control-id: pl-2
+      adds:
+      - props:
+        - name: force
+          ns: http://fedramp.gov/ns/oscal
+          value: MUST
+    - control-id: pl-4
+      adds:
+      - props:
+        - name: force
+          ns: http://fedramp.gov/ns/oscal
+          value: MUST
+    - control-id: pl-4.1
+      adds:
+      - props:
+        - name: force
+          ns: http://fedramp.gov/ns/oscal
+          value: MUST
+    - control-id: pl-8
+      adds:
+      - props:
+        - name: force
+          ns: http://fedramp.gov/ns/oscal
+          value: MUST
+    - control-id: pl-10
+      adds:
+      - props:
+        - name: force
+          ns: http://fedramp.gov/ns/oscal
+          value: MUST
+    - control-id: pl-11
+      adds:
+      - props:
+        - name: force
+          ns: http://fedramp.gov/ns/oscal
+          value: MUST
   back-matter:
     resources:
-    - uuid: febaab36-98bf-46d9-99a7-2f222a955097
+    - uuid: 0a63e9b5-06a8-4838-94e4-78310da3c092
       title: FedRAMP Consolidated Rules OSCAL Catalog
       rlinks:
       - href: ../FedRAMP_2026_OSCAL_catalog.yaml
         media-type: application/yaml
-    - uuid: 3523d179-0a0b-4017-8342-675c0235b1cd
+    - uuid: 34c917d9-2482-4f1a-9a40-efac859313d9
       title: FedRAMP Rev 5 Tailoring Profile
       rlinks:
       - href: ../FedRAMP_2026_OSCAL_profile_Rev5-Tailoring.yaml

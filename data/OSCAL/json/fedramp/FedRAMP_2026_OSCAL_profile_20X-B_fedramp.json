@@ -1,11 +1,11 @@
 {
   "profile": {
-    "uuid": "b26ce06f-e985-4b80-8cc3-f579014b74ff",
+    "uuid": "6bb9d931-83c0-41db-88d5-c58f15938588",
     "metadata": {
       "title": "FedRAMP 20X \u2014 Class B",
-      "published": "2026-11-02T00:00:00Z",
-      "last-modified": "2026-11-17T04:10:55Z",
-      "version": "2026.11.02.01",
+      "published": "2026-12-03T00:00:00Z",
+      "last-modified": "2026-12-08T05:55:56Z",
+      "version": "CR26.v33",
       "oscal-version": "1.2.3",
       "props": [
         {
@@ -24,11 +24,11 @@
           "rel": "alternate"
         }
       ],
-      "remarks": "Acquired 2026-11-06T14:54:09Z"
+      "remarks": "Acquired 2026-12-08T05:46:38Z"
     },
     "imports": [
       {
-        "href": "#fc52f680-907f-45b0-a420-5a01fc9bad0c",
+        "href": "#5762fb8a-5df3-4c61-94b6-0744731c80d8",
         "include-controls": [
           {
             "with-ids": [
@@ -62,7 +62,7 @@
     "back-matter": {
       "resources": [
         {
-          "uuid": "fc52f680-907f-45b0-a420-5a01fc9bad0c",
+          "uuid": "5762fb8a-5df3-4c61-94b6-0744731c80d8",
           "title": "FedRAMP Consolidated Rules OSCAL Catalog",
           "rlinks": [
             {
