@@ -1,12 +1,18 @@
 {
   "profile": {
-    "uuid": "9d773e01-d4a0-491f-94f9-bfbc7a269342",
+    "uuid": "43f2a662-e26f-4c45-bd17-7629710b64f3",
     "metadata": {
-      "title": "FedRAMP Rev 5 \u2014 Class B",
+      "title": "FedRAMP Agency Rev 5 Class B",
       "published": "2026-12-03T00:00:00Z",
-      "last-modified": "2026-12-08T05:55:56Z",
+      "last-modified": "2026-12-17T04:58:25Z",
       "version": "CR26.v33",
       "oscal-version": "1.2.3",
+      "document-ids": [
+        {
+          "scheme": "http://cybercraft.app",
+          "identifier": "d1990ea5-7846-5c86-9242-e1c2488e66e5"
+        }
+      ],
       "props": [
         {
           "name": "presentation-id",
@@ -28,7 +34,7 @@
     },
     "imports": [
       {
-        "href": "#f8f5734e-f5cf-4bcd-a14c-520b927827b5",
+        "href": "#5451be24-2a22-491c-a5f7-bfae78918d4f",
         "include-controls": [
           {
             "with-ids": [
@@ -61,7 +67,7 @@
         ]
       },
       {
-        "href": "#e6d219be-ea6e-4599-b78f-315c91742383",
+        "href": "#08142112-7a00-449c-b56b-4c0e6ad6bb2d",
         "include-controls": [
           {
             "with-ids": [
@@ -5973,8 +5979,15 @@
     "back-matter": {
       "resources": [
         {
-          "uuid": "f8f5734e-f5cf-4bcd-a14c-520b927827b5",
+          "uuid": "5451be24-2a22-491c-a5f7-bfae78918d4f",
           "title": "FedRAMP Consolidated Rules OSCAL Catalog",
+          "props": [
+            {
+              "name": "import-identifier",
+              "ns": "http://cybercraft.app/ns/oscal",
+              "value": "48518786-cded-5239-a9af-05a783b5bb59"
+            }
+          ],
           "rlinks": [
             {
               "href": "../FedRAMP_2026_OSCAL_catalog.json",
@@ -5983,8 +5996,15 @@
           ]
         },
         {
-          "uuid": "e6d219be-ea6e-4599-b78f-315c91742383",
+          "uuid": "08142112-7a00-449c-b56b-4c0e6ad6bb2d",
           "title": "FedRAMP Rev 5 Tailoring Profile",
+          "props": [
+            {
+              "name": "import-identifier",
+              "ns": "http://cybercraft.app/ns/oscal",
+              "value": "b144d163-9d8d-5b3c-ac7c-4a2aad2ceae0"
+            }
+          ],
           "rlinks": [
             {
               "href": "../FedRAMP_2026_OSCAL_profile_Rev5-Tailoring.json",

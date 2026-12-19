@@ -40,8 +40,16 @@ Constants:
         The Rev5 tailoring profile is produced alongside these but not listed here.
     AUDIENCE_FOLDERS (dict): Maps each source-data ``affects`` value to its output
         subfolder name within a format directory (e.g. ``"Providers" → "provider"``).
+    AUDIENCE_ROLES (dict): Maps each source-data ``affects`` value to the singular
+        role name used in audience-specific profile titles (e.g. ``"Providers" → "Provider"``).
     UNHANDLED_OUTPUT (str): Path to write any unrecognized rule keys.
     CYBERCRAFT_NAMESPACE (str): Cybercraft extension namespace URI used in OSCAL props.
+    DOCUMENT_ID_SCHEME (str): Scheme URI written to every generated document's
+        ``metadata.document-ids`` entry (``"http://cybercraft.app"``).
+    DOCUMENT_ID_NAMESPACE (uuid.UUID): Namespace for the version 5 UUIDs used as
+        document identifiers; derived as ``uuid5(NAMESPACE_URL, DOCUMENT_ID_SCHEME)``.
+    IMPORT_IDENTIFIER_PROP (str): Name of the prop (in CYBERCRAFT_NAMESPACE) added to
+        a profile's back-matter import resource to carry the imported document's ID.
 """
 
 import argparse
@@ -116,6 +124,27 @@ AUDIENCE_FOLDERS: dict = {
     "FedRAMP":   "fedramp",
     "Advisors":  "advisor",
 }
+
+# Maps source-data 'affects' values to the role name used in audience-specific profile titles.
+AUDIENCE_ROLES: dict = {
+    "Providers": "Provider",
+    "Assessors": "Assessor",
+    "Agencies":  "Agency",
+    "FedRAMP":   "PMO",
+    "Advisors":  "Advisor",
+}
+
+# Maps the path prefix of a class-based profile key to the path label used in titles.
+_PROFILE_PATH_LABELS: dict = {"20X": "20x", "Rev5": "Rev 5"}
+
+# Document identifiers: every generated document gets a stable v5 UUID derived from
+# its filename stem, so the same document carries the same ID in every format and run.
+DOCUMENT_ID_SCHEME = "http://cybercraft.app"
+DOCUMENT_ID_NAMESPACE = uuid.uuid5(uuid.NAMESPACE_URL, DOCUMENT_ID_SCHEME)
+IMPORT_IDENTIFIER_PROP = "import-identifier"
+
+# In-memory record of assigned document IDs: filename stem → identifier.
+_DOCUMENT_IDS: dict = {}
 
 UNHANDLED: list = []
 
@@ -2141,6 +2170,10 @@ def build_catalog(data: dict, details: dict | None = None) -> Catalog:
     Rev5 profiles are registered inline during FRR build whenever a class-variant
     rule contains a rev5_controls_list field. Returns the completed catalog.
 
+    The catalog is given a ``metadata.document-ids`` entry (scheme
+    DOCUMENT_ID_SCHEME) whose identifier is assigned from CATALOG_FILENAME by
+    :func:`assign_document_id`.
+
     Calls :func:`load_info` to extract and validate ``info.meta``; raises
     ``ValueError`` if the data does not meet schema version 33 requirements.
 
@@ -2189,6 +2222,7 @@ def build_catalog(data: dict, details: dict | None = None) -> Catalog:
     })
     catalog.append_child("metadata/links", {"href": SOURCE_URL, "rel": "canonical"})
     catalog.append_child("metadata/links", {"href": ALTERNATE_URL, "rel": "alternate"})
+    _add_document_id(catalog, CATALOG_FILENAME)
     presentation_id = f"fedramp-{info_meta['baseline'].lower()}"
     catalog.append_child("metadata/props", {"name": "presentation-id", "ns": CYBERCRAFT_NAMESPACE, "value": presentation_id})
     _add_catalog_contacts(catalog)
@@ -2395,6 +2429,128 @@ def _apply_class_alters(
 # Profile builder
 # =============================================================================
 
+def assign_document_id(stem: str) -> str:
+    """Assign (or look up) the document identifier for a generated document.
+
+    The identifier is a version 5 UUID of *stem* in DOCUMENT_ID_NAMESPACE, so it is
+    the same on every run and for every output format of the document.  Each
+    assignment is recorded in the module's in-memory registry (see
+    :func:`get_document_ids`).
+
+    Args:
+        stem (str, required): The document's filename stem without folder or
+            extension, e.g. ``"FedRAMP_2026_OSCAL_catalog"`` (see
+            :func:`profile_file_stem`).
+
+    Returns:
+        str: The document identifier (a UUID string).
+    """
+    if stem not in _DOCUMENT_IDS:
+        _DOCUMENT_IDS[stem] = str(uuid.uuid5(DOCUMENT_ID_NAMESPACE, stem))
+    return _DOCUMENT_IDS[stem]
+
+
+def get_document_ids() -> dict:
+    """Return the document identifiers assigned so far in this process.
+
+    Returns:
+        dict: Copy of the in-memory registry mapping filename stem (str) to
+        document identifier (str).
+    """
+    return dict(_DOCUMENT_IDS)
+
+
+def _add_document_id(oscal_obj, stem: str) -> str:
+    """Assign a document ID to *stem* and add it to the document's metadata.
+
+    Appends ``{"scheme": DOCUMENT_ID_SCHEME, "identifier": <id>}`` to
+    ``metadata.document-ids``.
+
+    Args:
+        oscal_obj (Catalog | Profile, required): The OSCAL document to update.
+        stem (str, required): The document's filename stem.
+
+    Returns:
+        str: The assigned document identifier.
+    """
+    doc_id = assign_document_id(stem)
+    oscal_obj.append_child(
+        "metadata/document-ids", {"scheme": DOCUMENT_ID_SCHEME, "identifier": doc_id}
+    )
+    return doc_id
+
+
+def _import_identifier_props(stem: str) -> list:
+    """Build the props list identifying an imported document by its document ID.
+
+    Args:
+        stem (str, required): Filename stem of the imported catalog or profile.
+
+    Returns:
+        list: A one-item list holding the ``import-identifier`` prop dict
+        (name IMPORT_IDENTIFIER_PROP, ns CYBERCRAFT_NAMESPACE, value = the
+        imported document's ID), suitable for a back-matter resource's ``props``.
+    """
+    return [{
+        "name":  IMPORT_IDENTIFIER_PROP,
+        "ns":    CYBERCRAFT_NAMESPACE,
+        "value": assign_document_id(stem),
+    }]
+
+
+def profile_file_stem(key: str, audience: str | None = None) -> str:
+    """Return the filename stem (no folder or extension) for a generated profile.
+
+    Args:
+        key (str, required): Profile key, one of PROFILE_NAMES or TAILORING_PROFILE_NAME.
+        audience (str, optional): Source-data ``affects`` value (a key of
+            AUDIENCE_FOLDERS).  Ignored for the tailoring profile.  Defaults to None.
+
+    Returns:
+        str: ``TAILORING_FILENAME`` for the tailoring profile,
+        ``"FedRAMP_2026_OSCAL_profile_<key>_<folder>"`` when an audience is given,
+        otherwise ``"FedRAMP_2026_OSCAL_profile_<key>"``.
+
+    Raises:
+        KeyError: If *audience* is not a key of AUDIENCE_FOLDERS.
+    """
+    if key == TAILORING_PROFILE_NAME:
+        return TAILORING_FILENAME
+    if audience:
+        return f"FedRAMP_2026_OSCAL_profile_{key}_{AUDIENCE_FOLDERS[audience]}"
+    return f"FedRAMP_2026_OSCAL_profile_{key}"
+
+
+def _profile_title(key: str, audience: str | None = None) -> str:
+    """Build the title for a class-based profile.
+
+    With an audience the title is ``"FedRAMP <ROLE> <PATH> Class <CLASS-ID>"``
+    (e.g. ``"FedRAMP Provider 20x Class A"``).  Without one the title is
+    ``"FedRAMP <PATH> — Class <CLASS-ID>"`` (e.g. ``"FedRAMP 20X — Class A"``),
+    with the 20x path written as ``"20X"``.
+
+    Args:
+        key (str, required): Class-based profile key such as ``"20X-A"`` or
+            ``"Rev5-B"`` (one of PROFILE_NAMES).
+        audience (str, optional): Source-data ``affects`` value (a key of
+            AUDIENCE_ROLES, e.g. ``"Providers"``).  An audience not found in
+            AUDIENCE_ROLES is used verbatim as the role.  Defaults to None.
+
+    Returns:
+        str: The profile title.
+
+    Raises:
+        KeyError: If the path prefix of *key* is not in _PROFILE_PATH_LABELS.
+    """
+    path_key, class_id = key.split("-", 1)
+    path = _PROFILE_PATH_LABELS[path_key]
+    if audience:
+        role = AUDIENCE_ROLES.get(audience, audience)
+        return f"FedRAMP {role} {path} Class {class_id}"
+    legacy_path = "20X" if path_key == "20X" else path
+    return f"FedRAMP {legacy_path} — Class {class_id}"
+
+
 def build_profiles(
     data: dict,
     details: dict | None = None,
@@ -2424,6 +2580,15 @@ def build_profiles(
     (as recorded in _CTRL_AFFECTS).  The Rev5-Tailoring profile is unaffected by
     this filter — it is always returned as-is.
 
+    Document identifiers:
+    - Every profile is given a ``metadata.document-ids`` entry (scheme
+      DOCUMENT_ID_SCHEME) assigned from its :func:`profile_file_stem`.
+    - Each back-matter resource for an import of the FedRAMP catalog or the
+      tailoring profile carries an ``import-identifier`` prop (ns
+      CYBERCRAFT_NAMESPACE) whose value is the imported document's ID.  The
+      NIST SP 800-53 import of the tailoring profile has no such prop, since
+      that catalog is not generated here.
+
     Calls :func:`load_info` to extract and validate ``info.meta``; raises
     ``ValueError`` if the data does not meet schema version 33 requirements.
 
@@ -2442,7 +2607,8 @@ def build_profiles(
         audience (str, optional): When set, restricts each class profile's FRR
             control selection to controls whose ``affects`` list contains this
             string (e.g. ``"Providers"``, ``"Assessors"``).  Defaults to None
-            (all controls included).
+            (all controls included).  Also sets the class-profile titles to
+            ``"FedRAMP <ROLE> <PATH> Class <CLASS-ID>"`` (see :func:`_profile_title`).
 
     Returns:
         dict: Mapping of profile name (str) to Profile instance.  Only profiles
@@ -2466,16 +2632,6 @@ def build_profiles(
         provenance_lines.append(f"Acquired {details['acquired']}")
     provenance = "\n".join(provenance_lines)
 
-    profile_titles = {
-        "20X-A":  "FedRAMP 20X — Class A",
-        "20X-B":  "FedRAMP 20X — Class B",
-        "20X-C":  "FedRAMP 20X — Class C",
-        "20X-D":  "FedRAMP 20X — Class D",
-        "Rev5-B": "FedRAMP Rev 5 — Class B",
-        "Rev5-C": "FedRAMP Rev 5 — Class C",
-        "Rev5-D": "FedRAMP Rev 5 — Class D",
-    }
-
     profiles = {}
 
     def _make_profile(key: str, title: str) -> Profile:
@@ -2491,6 +2647,7 @@ def build_profiles(
         p.set_metadata(meta)
         p.append_child("metadata/links", {"href": SOURCE_URL, "rel": "canonical"})
         p.append_child("metadata/links", {"href": ALTERNATE_URL, "rel": "alternate"})
+        _add_document_id(p, profile_file_stem(key, audience))
         p.append_child("metadata/props", {"name": "presentation-id", "ns": CYBERCRAFT_NAMESPACE, "value": presentation_id})
         return p
 
@@ -2502,7 +2659,11 @@ def build_profiles(
 
     def _set_frr_import(p: Profile, key: str) -> None:
         frr_ids = _filtered_frr_ids(key)
-        p.add_import(catalog_href, title="FedRAMP Consolidated Rules OSCAL Catalog")
+        p.add_import(
+            catalog_href,
+            title="FedRAMP Consolidated Rules OSCAL Catalog",
+            props=_import_identifier_props(CATALOG_FILENAME),
+        )
         if frr_ids:
             p.set_import_selection(catalog_href, include_controls=[{"with-ids": frr_ids}])
         else:
@@ -2514,7 +2675,7 @@ def build_profiles(
     for key in ("20X-A", "20X-B", "20X-C", "20X-D"):
         if key[-1].lower() not in _20x_classes:
             continue
-        p = _make_profile(key, profile_titles[key])
+        p = _make_profile(key, _profile_title(key, audience))
         _set_frr_import(p, key)
         cls = key[-1].lower()
         frr_ids = set(_filtered_frr_ids(key))
@@ -2555,11 +2716,15 @@ def build_profiles(
     for key in ("Rev5-B", "Rev5-C", "Rev5-D"):
         if key[-1] not in _rev5_active:
             continue
-        p = _make_profile(key, profile_titles[key])
+        p = _make_profile(key, _profile_title(key, audience))
         _set_frr_import(p, key)
 
         nist_ids = sorted(_PROFILE_NIST.get(key, set()))
-        p.add_import(tailoring_href, title="FedRAMP Rev 5 Tailoring Profile")
+        p.add_import(
+            tailoring_href,
+            title="FedRAMP Rev 5 Tailoring Profile",
+            props=_import_identifier_props(TAILORING_FILENAME),
+        )
         if nist_ids:
             p.set_import_selection(tailoring_href, include_controls=[{"with-ids": nist_ids}])
         else:
@@ -2661,7 +2826,7 @@ def main() -> None:
             for profile_key, profile in aud_profiles.items():
                 if profile_key == TAILORING_PROFILE_NAME:
                     continue
-                filename = f"FedRAMP_2026_OSCAL_profile_{profile_key}_{folder}.{fmt}"
+                filename = f"{profile_file_stem(profile_key, audience)}.{fmt}"
                 path = os.path.join(aud_dir, filename)
                 os.makedirs(aud_dir, exist_ok=True)
                 if profile.dump(path, format=fmt, pretty_print=True):

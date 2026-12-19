@@ -4,6 +4,7 @@ venv/
 .claude/
 .vscode/
 .nicegui/
+support/
 memory/
 appdata/
 content/

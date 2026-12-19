@@ -9,6 +9,7 @@ import json
 import sys
 import os
 import tempfile
+import uuid
 
 import pytest
 
@@ -4316,3 +4317,160 @@ class TestApplicableClassesFor:
         assert "b" in result
         assert "c" in result
 
+
+
+# ── profile titles ────────────────────────────────────────────────────────────
+
+class TestProfileTitle:
+    """Tests for _profile_title() and the titles build_profiles() assigns."""
+
+    @pytest.mark.parametrize("key, audience, expected", [
+        ("20X-A",  "Providers", "FedRAMP Provider 20x Class A"),
+        ("20X-C",  "Assessors", "FedRAMP Assessor 20x Class C"),
+        ("Rev5-B", "Agencies",  "FedRAMP Agency Rev 5 Class B"),
+        ("Rev5-D", "FedRAMP",   "FedRAMP PMO Rev 5 Class D"),
+        ("20X-B",  "Advisors",  "FedRAMP Advisor 20x Class B"),
+    ])
+    def test_audience_title(self, key, audience, expected):
+        assert frr2oscal._profile_title(key, audience) == expected
+
+    def test_every_audience_has_a_role(self):
+        assert set(frr2oscal.AUDIENCE_ROLES) == set(frr2oscal.AUDIENCE_FOLDERS)
+
+    def test_unknown_audience_used_verbatim(self):
+        assert frr2oscal._profile_title("20X-A", "Others") == "FedRAMP Others 20x Class A"
+
+    @pytest.mark.parametrize("key, expected", [
+        ("20X-A",  "FedRAMP 20X — Class A"),
+        ("Rev5-C", "FedRAMP Rev 5 — Class C"),
+    ])
+    def test_no_audience_title_unchanged(self, key, expected):
+        assert frr2oscal._profile_title(key) == expected
+
+    def test_titles_unique_across_audiences(self):
+        titles = [
+            frr2oscal._profile_title(key, aud)
+            for aud in frr2oscal.AUDIENCE_ROLES
+            for key in PROFILE_NAMES
+        ]
+        assert len(titles) == len(set(titles))
+
+    def test_build_profiles_sets_audience_titles(self):
+        _reset_profile_tracking()
+        _add_frr_to_profiles("CTRL-1", "all")
+        frr2oscal._CTRL_AFFECTS["CTRL-1"] = ["Providers"]
+        data = TestBuildProfiles()._make_data()
+        profiles = frr2oscal.build_profiles(data, audience="Providers")
+        for key in PROFILE_NAMES:
+            raw = json.loads(profiles[key].dumps("json"))
+            assert raw["profile"]["metadata"]["title"] == frr2oscal._profile_title(key, "Providers")
+        raw = json.loads(profiles[TAILORING_PROFILE_NAME].dumps("json"))
+        assert raw["profile"]["metadata"]["title"] == "FedRAMP Rev 5 — Tailoring"
+
+
+# ── document identifiers ──────────────────────────────────────────────────────
+
+class TestDocumentIds:
+    """Tests for document-id assignment and import-identifier props."""
+
+    def setup_method(self):
+        frr2oscal._DOCUMENT_IDS.clear()
+        frr2oscal.UNHANDLED.clear()
+
+    @staticmethod
+    def _doc_ids(raw: dict) -> list:
+        return next(iter(raw.values()))["metadata"].get("document-ids", [])
+
+    @staticmethod
+    def _import_resources(raw: dict) -> dict:
+        """Map each import's back-matter resource title to its props."""
+        prof = raw["profile"]
+        resources = {r["uuid"]: r for r in prof.get("back-matter", {}).get("resources", [])}
+        return {
+            resources[imp["href"][1:]]["title"]: resources[imp["href"][1:]].get("props", [])
+            for imp in prof["imports"]
+        }
+
+    def test_scheme_and_namespace(self):
+        assert frr2oscal.DOCUMENT_ID_SCHEME == "http://cybercraft.app"
+        assert frr2oscal.DOCUMENT_ID_NAMESPACE == uuid.uuid5(uuid.NAMESPACE_URL, "http://cybercraft.app")
+
+    def test_assign_is_v5_and_deterministic(self):
+        doc_id = frr2oscal.assign_document_id("X")
+        assert uuid.UUID(doc_id).version == 5
+        assert doc_id == str(uuid.uuid5(frr2oscal.DOCUMENT_ID_NAMESPACE, "X"))
+        frr2oscal._DOCUMENT_IDS.clear()
+        assert frr2oscal.assign_document_id("X") == doc_id
+
+    def test_assign_records_in_memory(self):
+        a = frr2oscal.assign_document_id("A")
+        b = frr2oscal.assign_document_id("B")
+        assert a != b
+        assert frr2oscal.get_document_ids() == {"A": a, "B": b}
+
+    def test_get_document_ids_returns_copy(self):
+        frr2oscal.assign_document_id("A")
+        frr2oscal.get_document_ids()["A"] = "changed"
+        assert frr2oscal.get_document_ids()["A"] != "changed"
+
+    @pytest.mark.parametrize("key, audience, expected", [
+        ("20X-A", "Providers", "FedRAMP_2026_OSCAL_profile_20X-A_provider"),
+        ("Rev5-B", "FedRAMP", "FedRAMP_2026_OSCAL_profile_Rev5-B_fedramp"),
+        ("Rev5-C", None, "FedRAMP_2026_OSCAL_profile_Rev5-C"),
+        (TAILORING_PROFILE_NAME, "Providers", frr2oscal.TAILORING_FILENAME),
+        (TAILORING_PROFILE_NAME, None, frr2oscal.TAILORING_FILENAME),
+    ])
+    def test_profile_file_stem(self, key, audience, expected):
+        assert frr2oscal.profile_file_stem(key, audience) == expected
+
+    def test_catalog_has_document_id(self):
+        cat = frr2oscal.build_catalog(TestCatalogNistResource()._minimal_data())
+        raw = json.loads(cat.dumps("json"))
+        assert self._doc_ids(raw) == [{
+            "scheme": "http://cybercraft.app",
+            "identifier": frr2oscal.assign_document_id(frr2oscal.CATALOG_FILENAME),
+        }]
+
+    def _profiles(self, audience="Providers"):
+        _reset_profile_tracking()
+        _add_frr_to_profiles("CTRL-1", "all")
+        _add_nist_to_profiles("AC-20", "rev5")
+        frr2oscal._CTRL_AFFECTS["CTRL-1"] = ["Providers"]
+        return frr2oscal.build_profiles(TestBuildProfiles()._make_data(), audience=audience)
+
+    @pytest.mark.parametrize("audience", ["Providers", None])
+    def test_every_profile_has_its_document_id(self, audience):
+        for key, prof in self._profiles(audience).items():
+            raw = json.loads(prof.dumps("json"))
+            expected = frr2oscal.assign_document_id(frr2oscal.profile_file_stem(key, audience))
+            assert self._doc_ids(raw) == [{"scheme": "http://cybercraft.app", "identifier": expected}]
+
+    def test_document_ids_unique_across_audiences(self):
+        ids = set()
+        for audience in frr2oscal.AUDIENCE_FOLDERS:
+            for key in PROFILE_NAMES:
+                ids.add(frr2oscal.assign_document_id(frr2oscal.profile_file_stem(key, audience)))
+        assert len(ids) == len(frr2oscal.AUDIENCE_FOLDERS) * len(PROFILE_NAMES)
+
+    def _import_prop(self, stem):
+        return {
+            "name": "import-identifier",
+            "ns": "http://cybercraft.app/ns/oscal",
+            "value": frr2oscal.assign_document_id(stem),
+        }
+
+    def test_20x_catalog_import_has_identifier_prop(self):
+        raw = json.loads(self._profiles()["20X-A"].dumps("json"))
+        res = self._import_resources(raw)
+        assert res == {"FedRAMP Consolidated Rules OSCAL Catalog": [self._import_prop(frr2oscal.CATALOG_FILENAME)]}
+
+    def test_rev5_imports_have_identifier_props(self):
+        raw = json.loads(self._profiles()["Rev5-B"].dumps("json"))
+        res = self._import_resources(raw)
+        assert res["FedRAMP Consolidated Rules OSCAL Catalog"] == [self._import_prop(frr2oscal.CATALOG_FILENAME)]
+        assert res["FedRAMP Rev 5 Tailoring Profile"] == [self._import_prop(frr2oscal.TAILORING_FILENAME)]
+
+    def test_tailoring_nist_import_has_no_identifier_prop(self):
+        raw = json.loads(self._profiles()[TAILORING_PROFILE_NAME].dumps("json"))
+        res = self._import_resources(raw)
+        assert res == {"NIST SP 800-53 Revision 5": []}

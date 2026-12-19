@@ -1,11 +1,14 @@
 profile:
-  uuid: 09e3aa26-dc4b-4c74-b547-1f024f46fa87
+  uuid: 62a138a5-82f5-4dcc-b488-c3720b052aea
   metadata:
-    title: "FedRAMP 20X \u2014 Class A"
+    title: FedRAMP Assessor 20x Class A
     published: '2026-12-03T00:00:00Z'
-    last-modified: '2026-12-08T05:56:02Z'
+    last-modified: '2026-12-17T04:58:31Z'
     version: CR26.v33
     oscal-version: 1.2.3
+    document-ids:
+    - scheme: http://cybercraft.app
+      identifier: 99653738-f7fa-5196-88c3-f8c301556117
     props:
     - name: presentation-id
       ns: http://cybercraft.app/ns/oscal
@@ -17,7 +20,7 @@ profile:
       rel: alternate
     remarks: Acquired 2026-12-08T05:46:38Z
   imports:
-  - href: '#f8678160-7b5e-4883-8042-feaf978d983f'
+  - href: '#982f7aa2-bd53-4543-8afc-0af32b66edc7'
     include-controls:
     - with-ids:
       - MKT-IAS-LRQ
@@ -42,8 +45,12 @@ profile:
     as-is: true
   back-matter:
     resources:
-    - uuid: f8678160-7b5e-4883-8042-feaf978d983f
+    - uuid: 982f7aa2-bd53-4543-8afc-0af32b66edc7
       title: FedRAMP Consolidated Rules OSCAL Catalog
+      props:
+      - name: import-identifier
+        ns: http://cybercraft.app/ns/oscal
+        value: 48518786-cded-5239-a9af-05a783b5bb59
       rlinks:
       - href: ../FedRAMP_2026_OSCAL_catalog.yaml
         media-type: application/yaml

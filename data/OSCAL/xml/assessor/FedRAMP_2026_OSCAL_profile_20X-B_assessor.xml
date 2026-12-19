@@ -1,10 +1,11 @@
-<profile xmlns="http://csrc.nist.gov/ns/oscal/1.0" uuid="53122443-0a9a-4ab1-b67b-5d5f35a34c4b">
+<profile xmlns="http://csrc.nist.gov/ns/oscal/1.0" uuid="eb082d54-737e-4278-b1b5-19007951c5f0">
   <metadata>
-    <title>FedRAMP 20X — Class B</title>
+    <title>FedRAMP Assessor 20x Class B</title>
     <published>2026-12-03T00:00:00Z</published>
-    <last-modified>2026-12-08T05:55:58Z</last-modified>
+    <last-modified>2026-12-17T04:58:28Z</last-modified>
     <version>CR26.v33</version>
     <oscal-version>1.2.3</oscal-version>
+    <document-id scheme="http://cybercraft.app">15d7f968-d762-533e-99ce-ff2d9f5f896f</document-id>
     <prop name="presentation-id" ns="http://cybercraft.app/ns/oscal" value="fedramp-cr26" />
     <link href="https://raw.githubusercontent.com/FedRAMP/rules/main/fedramp-consolidated-rules.json" rel="canonical" />
     <link href="https://www.fedramp.gov/2026/" rel="alternate" />
@@ -12,7 +13,7 @@
       <p>Acquired 2026-12-08T05:46:38Z</p>
     </remarks>
   </metadata>
-  <import href="#efaf5950-83bd-44ce-8e7c-8af9b1623205">
+  <import href="#55528f34-931b-46e2-a400-904ddc02fb04">
     <include-controls>
       <with-id>IVV-IAS-EPX</with-id>
       <with-id>IVV-IAS-OSA</with-id>
@@ -44,8 +45,9 @@
     <as-is>true</as-is>
   </merge>
   <back-matter>
-    <resource uuid="efaf5950-83bd-44ce-8e7c-8af9b1623205">
+    <resource uuid="55528f34-931b-46e2-a400-904ddc02fb04">
       <title>FedRAMP Consolidated Rules OSCAL Catalog</title>
+      <prop name="import-identifier" ns="http://cybercraft.app/ns/oscal" value="48518786-cded-5239-a9af-05a783b5bb59" />
       <rlink href="../FedRAMP_2026_OSCAL_catalog.xml" media-type="application/xml" />
     </resource>
   </back-matter>
