@@ -1,10 +1,11 @@
-<profile xmlns="http://csrc.nist.gov/ns/oscal/1.0" uuid="fdf99751-f1ca-4f5a-9d35-b474bbbd69dc">
+<profile xmlns="http://csrc.nist.gov/ns/oscal/1.0" uuid="ef6b4cd4-7231-4101-a66d-04d9fb874a08">
   <metadata>
-    <title>FedRAMP Rev 5 — Class C</title>
+    <title>FedRAMP Agency Rev 5 Class C</title>
     <published>2026-12-03T00:00:00Z</published>
-    <last-modified>2026-12-08T05:55:59Z</last-modified>
+    <last-modified>2026-12-17T04:58:28Z</last-modified>
     <version>CR26.v33</version>
     <oscal-version>1.2.3</oscal-version>
+    <document-id scheme="http://cybercraft.app">b43eaf86-983d-56af-af2a-875a7685835c</document-id>
     <prop name="presentation-id" ns="http://cybercraft.app/ns/oscal" value="fedramp-cr26" />
     <link href="https://raw.githubusercontent.com/FedRAMP/rules/main/fedramp-consolidated-rules.json" rel="canonical" />
     <link href="https://www.fedramp.gov/2026/" rel="alternate" />
@@ -12,7 +13,7 @@
       <p>Acquired 2026-12-08T05:46:38Z</p>
     </remarks>
   </metadata>
-  <import href="#3d570bf9-ced6-4749-9d1d-3b0c560be1a3">
+  <import href="#cfe3427c-ead4-4a0d-bb1a-a7a363d39bae">
     <include-controls>
       <with-id>AGU-AGC-AIP</with-id>
       <with-id>AGU-AGC-GRC</with-id>
@@ -40,7 +41,7 @@
       <with-id>VER-AGM-RVR</with-id>
     </include-controls>
   </import>
-  <import href="#f44e412f-449d-45e1-bf7e-724521376b15">
+  <import href="#4dc97184-8f04-4287-99e9-fc1cdf3fb707">
     <include-controls>
       <with-id>ac-1</with-id>
       <with-id>ac-11</with-id>
@@ -2430,12 +2431,14 @@
     </alter>
   </modify>
   <back-matter>
-    <resource uuid="3d570bf9-ced6-4749-9d1d-3b0c560be1a3">
+    <resource uuid="cfe3427c-ead4-4a0d-bb1a-a7a363d39bae">
       <title>FedRAMP Consolidated Rules OSCAL Catalog</title>
+      <prop name="import-identifier" ns="http://cybercraft.app/ns/oscal" value="48518786-cded-5239-a9af-05a783b5bb59" />
       <rlink href="../FedRAMP_2026_OSCAL_catalog.xml" media-type="application/xml" />
     </resource>
-    <resource uuid="f44e412f-449d-45e1-bf7e-724521376b15">
+    <resource uuid="4dc97184-8f04-4287-99e9-fc1cdf3fb707">
       <title>FedRAMP Rev 5 Tailoring Profile</title>
+      <prop name="import-identifier" ns="http://cybercraft.app/ns/oscal" value="b144d163-9d8d-5b3c-ac7c-4a2aad2ceae0" />
       <rlink href="../FedRAMP_2026_OSCAL_profile_Rev5-Tailoring.xml" media-type="application/xml" />
     </resource>
   </back-matter>

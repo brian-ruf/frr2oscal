@@ -1,11 +1,14 @@
 profile:
-  uuid: d900b48e-d741-4adc-90a2-a8b393972af4
+  uuid: a938eae2-5a55-4a7f-ab76-b8b85d51a83e
   metadata:
     title: "FedRAMP Rev 5 \u2014 Tailoring"
     published: '2026-12-03T00:00:00Z'
-    last-modified: '2026-12-08T05:56:01Z'
+    last-modified: '2026-12-17T04:58:30Z'
     version: CR26.v33
     oscal-version: 1.2.3
+    document-ids:
+    - scheme: http://cybercraft.app
+      identifier: b144d163-9d8d-5b3c-ac7c-4a2aad2ceae0
     props:
     - name: presentation-id
       ns: http://cybercraft.app/ns/oscal
@@ -17,7 +20,7 @@ profile:
       rel: alternate
     remarks: Acquired 2026-12-08T05:46:38Z
   imports:
-  - href: '#1993531c-907b-45a2-b7c2-8d4eef436a13'
+  - href: '#d7e13f55-b377-4198-9817-867bf1491e98'
     include-controls:
     - with-ids:
       - ac-1
@@ -7390,7 +7393,7 @@ profile:
           class: rev5-d
   back-matter:
     resources:
-    - uuid: 1993531c-907b-45a2-b7c2-8d4eef436a13
+    - uuid: d7e13f55-b377-4198-9817-867bf1491e98
       title: NIST SP 800-53 Revision 5
       rlinks:
       - href: https://raw.githubusercontent.com/usnistgov/oscal-content/refs/heads/main/nist.gov/SP800-53/rev5/json/NIST_SP-800-53_rev5_catalog.json

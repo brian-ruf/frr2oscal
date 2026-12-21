@@ -1,10 +1,11 @@
-<profile xmlns="http://csrc.nist.gov/ns/oscal/1.0" uuid="3e4222cf-4999-463a-b486-42678c585783">
+<profile xmlns="http://csrc.nist.gov/ns/oscal/1.0" uuid="fc3cd817-65ae-4f7b-b42e-91f528966cee">
   <metadata>
-    <title>FedRAMP 20X — Class C</title>
+    <title>FedRAMP PMO 20x Class C</title>
     <published>2026-12-03T00:00:00Z</published>
-    <last-modified>2026-12-08T05:55:59Z</last-modified>
+    <last-modified>2026-12-17T04:58:28Z</last-modified>
     <version>CR26.v33</version>
     <oscal-version>1.2.3</oscal-version>
+    <document-id scheme="http://cybercraft.app">8e762510-a63a-5574-8ee8-5af53cf7da8c</document-id>
     <prop name="presentation-id" ns="http://cybercraft.app/ns/oscal" value="fedramp-cr26" />
     <link href="https://raw.githubusercontent.com/FedRAMP/rules/main/fedramp-consolidated-rules.json" rel="canonical" />
     <link href="https://www.fedramp.gov/2026/" rel="alternate" />
@@ -12,7 +13,7 @@
       <p>Acquired 2026-12-08T05:46:38Z</p>
     </remarks>
   </metadata>
-  <import href="#15e80fce-26e9-4c0d-b64e-451283a4b002">
+  <import href="#a675de2f-6499-40e5-9cc4-3fe62941a01e">
     <include-controls>
       <with-id>AFC-FRP-CDS</with-id>
       <with-id>AFC-FRP-COR</with-id>
@@ -37,8 +38,9 @@
     <as-is>true</as-is>
   </merge>
   <back-matter>
-    <resource uuid="15e80fce-26e9-4c0d-b64e-451283a4b002">
+    <resource uuid="a675de2f-6499-40e5-9cc4-3fe62941a01e">
       <title>FedRAMP Consolidated Rules OSCAL Catalog</title>
+      <prop name="import-identifier" ns="http://cybercraft.app/ns/oscal" value="48518786-cded-5239-a9af-05a783b5bb59" />
       <rlink href="../FedRAMP_2026_OSCAL_catalog.xml" media-type="application/xml" />
     </resource>
   </back-matter>

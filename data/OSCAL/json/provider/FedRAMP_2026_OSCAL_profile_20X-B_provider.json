@@ -1,12 +1,18 @@
 {
   "profile": {
-    "uuid": "f28d5d9d-fdc8-4521-bc55-018a98e380ca",
+    "uuid": "ed6e4d81-a4bb-4d60-b28e-5a74d8376628",
     "metadata": {
-      "title": "FedRAMP 20X \u2014 Class B",
+      "title": "FedRAMP Provider 20x Class B",
       "published": "2026-12-03T00:00:00Z",
-      "last-modified": "2026-12-08T05:55:55Z",
+      "last-modified": "2026-12-17T04:58:24Z",
       "version": "CR26.v33",
       "oscal-version": "1.2.3",
+      "document-ids": [
+        {
+          "scheme": "http://cybercraft.app",
+          "identifier": "09026142-e4de-564c-a723-e1f7a7da7716"
+        }
+      ],
       "props": [
         {
           "name": "presentation-id",
@@ -28,7 +34,7 @@
     },
     "imports": [
       {
-        "href": "#a3b2ddae-b750-4b8f-9d4a-a810c253b1cd",
+        "href": "#73f83e82-a2f0-4f98-8db0-fce3a9d0ea30",
         "include-controls": [
           {
             "with-ids": [
@@ -2179,8 +2185,15 @@
     "back-matter": {
       "resources": [
         {
-          "uuid": "a3b2ddae-b750-4b8f-9d4a-a810c253b1cd",
+          "uuid": "73f83e82-a2f0-4f98-8db0-fce3a9d0ea30",
           "title": "FedRAMP Consolidated Rules OSCAL Catalog",
+          "props": [
+            {
+              "name": "import-identifier",
+              "ns": "http://cybercraft.app/ns/oscal",
+              "value": "48518786-cded-5239-a9af-05a783b5bb59"
+            }
+          ],
           "rlinks": [
             {
               "href": "../FedRAMP_2026_OSCAL_catalog.json",

@@ -1,11 +1,14 @@
 profile:
-  uuid: ef8268fe-c961-4ace-adfa-f5fece3371ff
+  uuid: a672911e-a4c0-4d3d-b97e-31039d46fcb6
   metadata:
-    title: "FedRAMP Rev 5 \u2014 Class B"
+    title: FedRAMP Assessor Rev 5 Class B
     published: '2026-12-03T00:00:00Z'
-    last-modified: '2026-12-08T05:56:03Z'
+    last-modified: '2026-12-17T04:58:32Z'
     version: CR26.v33
     oscal-version: 1.2.3
+    document-ids:
+    - scheme: http://cybercraft.app
+      identifier: 81e40098-8c84-5ece-aa08-1187832dac2c
     props:
     - name: presentation-id
       ns: http://cybercraft.app/ns/oscal
@@ -17,7 +20,7 @@ profile:
       rel: alternate
     remarks: Acquired 2026-12-08T05:46:38Z
   imports:
-  - href: '#c412447b-8b95-479e-95cc-52858bd0ebb0'
+  - href: '#d13d67c9-38db-488e-a4c8-33ab4a025ce7'
     include-controls:
     - with-ids:
       - IVV-IAS-EPX
@@ -43,7 +46,7 @@ profile:
       - REC-IAS-RAS
       - REC-IAS-RQU
       - REC-IAS-SEP
-  - href: '#fbb7531a-24a5-42fa-857c-d4bfba3b9a17'
+  - href: '#c377fc40-5983-439a-852a-ecf0322becf9'
     include-controls:
     - with-ids:
       - ac-1
@@ -2674,13 +2677,21 @@ profile:
           value: MUST
   back-matter:
     resources:
-    - uuid: c412447b-8b95-479e-95cc-52858bd0ebb0
+    - uuid: d13d67c9-38db-488e-a4c8-33ab4a025ce7
       title: FedRAMP Consolidated Rules OSCAL Catalog
+      props:
+      - name: import-identifier
+        ns: http://cybercraft.app/ns/oscal
+        value: 48518786-cded-5239-a9af-05a783b5bb59
       rlinks:
       - href: ../FedRAMP_2026_OSCAL_catalog.yaml
         media-type: application/yaml
-    - uuid: fbb7531a-24a5-42fa-857c-d4bfba3b9a17
+    - uuid: c377fc40-5983-439a-852a-ecf0322becf9
       title: FedRAMP Rev 5 Tailoring Profile
+      props:
+      - name: import-identifier
+        ns: http://cybercraft.app/ns/oscal
+        value: b144d163-9d8d-5b3c-ac7c-4a2aad2ceae0
       rlinks:
       - href: ../FedRAMP_2026_OSCAL_profile_Rev5-Tailoring.yaml
         media-type: application/yaml

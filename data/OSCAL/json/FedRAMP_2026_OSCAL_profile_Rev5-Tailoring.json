@@ -1,12 +1,18 @@
 {
   "profile": {
-    "uuid": "f7165bd5-d3af-4326-9ef1-d8aba1fe3110",
+    "uuid": "3a380b95-0efb-42a5-82f1-afa7aae21fd8",
     "metadata": {
       "title": "FedRAMP Rev 5 \u2014 Tailoring",
       "published": "2026-12-03T00:00:00Z",
-      "last-modified": "2026-12-08T05:55:55Z",
+      "last-modified": "2026-12-17T04:58:24Z",
       "version": "CR26.v33",
       "oscal-version": "1.2.3",
+      "document-ids": [
+        {
+          "scheme": "http://cybercraft.app",
+          "identifier": "b144d163-9d8d-5b3c-ac7c-4a2aad2ceae0"
+        }
+      ],
       "props": [
         {
           "name": "presentation-id",
@@ -28,7 +34,7 @@
     },
     "imports": [
       {
-        "href": "#a7d8781c-f97b-4a85-b1fe-e5279b283145",
+        "href": "#1d9e1b75-8ba4-4f73-b1f9-97bf08886bef",
         "include-controls": [
           {
             "with-ids": [
@@ -14774,7 +14780,7 @@
     "back-matter": {
       "resources": [
         {
-          "uuid": "a7d8781c-f97b-4a85-b1fe-e5279b283145",
+          "uuid": "1d9e1b75-8ba4-4f73-b1f9-97bf08886bef",
           "title": "NIST SP 800-53 Revision 5",
           "rlinks": [
             {

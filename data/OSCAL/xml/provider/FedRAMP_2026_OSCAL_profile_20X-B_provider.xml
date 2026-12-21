@@ -1,10 +1,11 @@
-<profile xmlns="http://csrc.nist.gov/ns/oscal/1.0" uuid="7152fd73-d1ca-4f59-83e7-3d3cd7004c9f">
+<profile xmlns="http://csrc.nist.gov/ns/oscal/1.0" uuid="f57bf64d-541c-43ce-b2cf-b32ce388683a">
   <metadata>
-    <title>FedRAMP 20X — Class B</title>
+    <title>FedRAMP Provider 20x Class B</title>
     <published>2026-12-03T00:00:00Z</published>
-    <last-modified>2026-12-08T05:55:58Z</last-modified>
+    <last-modified>2026-12-17T04:58:27Z</last-modified>
     <version>CR26.v33</version>
     <oscal-version>1.2.3</oscal-version>
+    <document-id scheme="http://cybercraft.app">09026142-e4de-564c-a723-e1f7a7da7716</document-id>
     <prop name="presentation-id" ns="http://cybercraft.app/ns/oscal" value="fedramp-cr26" />
     <link href="https://raw.githubusercontent.com/FedRAMP/rules/main/fedramp-consolidated-rules.json" rel="canonical" />
     <link href="https://www.fedramp.gov/2026/" rel="alternate" />
@@ -12,7 +13,7 @@
       <p>Acquired 2026-12-08T05:46:38Z</p>
     </remarks>
   </metadata>
-  <import href="#0be7c254-38a5-4938-a5da-d2e18528576b">
+  <import href="#1c6f382d-61a7-4887-8e72-bf93c1776f7d">
     <include-controls>
       <with-id>AFC-CSO-ACK</with-id>
       <with-id>AFC-CSO-CRA</with-id>
@@ -922,8 +923,9 @@
     </alter>
   </modify>
   <back-matter>
-    <resource uuid="0be7c254-38a5-4938-a5da-d2e18528576b">
+    <resource uuid="1c6f382d-61a7-4887-8e72-bf93c1776f7d">
       <title>FedRAMP Consolidated Rules OSCAL Catalog</title>
+      <prop name="import-identifier" ns="http://cybercraft.app/ns/oscal" value="48518786-cded-5239-a9af-05a783b5bb59" />
       <rlink href="../FedRAMP_2026_OSCAL_catalog.xml" media-type="application/xml" />
     </resource>
   </back-matter>

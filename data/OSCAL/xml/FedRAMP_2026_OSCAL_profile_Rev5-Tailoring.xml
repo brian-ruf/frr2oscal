@@ -1,10 +1,11 @@
-<profile xmlns="http://csrc.nist.gov/ns/oscal/1.0" uuid="44bf8fd3-41c7-4046-a44a-a909781431c0">
+<profile xmlns="http://csrc.nist.gov/ns/oscal/1.0" uuid="040b48b4-9df6-4739-af0b-bcdd975e2361">
   <metadata>
     <title>FedRAMP Rev 5 — Tailoring</title>
     <published>2026-12-03T00:00:00Z</published>
-    <last-modified>2026-12-08T05:55:58Z</last-modified>
+    <last-modified>2026-12-17T04:58:27Z</last-modified>
     <version>CR26.v33</version>
     <oscal-version>1.2.3</oscal-version>
+    <document-id scheme="http://cybercraft.app">b144d163-9d8d-5b3c-ac7c-4a2aad2ceae0</document-id>
     <prop name="presentation-id" ns="http://cybercraft.app/ns/oscal" value="fedramp-cr26" />
     <link href="https://raw.githubusercontent.com/FedRAMP/rules/main/fedramp-consolidated-rules.json" rel="canonical" />
     <link href="https://www.fedramp.gov/2026/" rel="alternate" />
@@ -12,7 +13,7 @@
       <p>Acquired 2026-12-08T05:46:38Z</p>
     </remarks>
   </metadata>
-  <import href="#28618de5-22ab-4b52-92a4-0bf01a80c4ae">
+  <import href="#ce368c78-6563-4cf9-bf1a-5d9cd05280ee">
     <include-controls>
       <with-id>ac-1</with-id>
       <with-id>ac-10</with-id>
@@ -4931,7 +4932,7 @@
     </alter>
   </modify>
   <back-matter>
-    <resource uuid="28618de5-22ab-4b52-92a4-0bf01a80c4ae">
+    <resource uuid="ce368c78-6563-4cf9-bf1a-5d9cd05280ee">
       <title>NIST SP 800-53 Revision 5</title>
       <rlink href="https://raw.githubusercontent.com/usnistgov/oscal-content/refs/heads/main/nist.gov/SP800-53/rev5/json/NIST_SP-800-53_rev5_catalog.json" media-type="application/json" />
     </resource>
